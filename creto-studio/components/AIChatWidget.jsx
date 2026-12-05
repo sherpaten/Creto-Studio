@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send, Sparkles, ArrowUpRight, Loader2 } from "lucide-react";
+import { Bot, X, Send, Sparkles, ArrowUpRight, Loader2 } from "lucide-react";
 
 const starters = [
   "What services do you offer?",
@@ -162,9 +162,9 @@ export default function AIChatWidget() {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "Close Creto AI chat" : "Chat with Creto AI"}
         aria-expanded={isOpen}
-        className="group flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#0878ee] to-[#004ACA] text-white shadow-[0_10px_35px_rgba(1,100,220,0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_42px_rgba(1,133,250,0.55)] focus:outline-none focus:ring-4 focus:ring-sky-300/40"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-[#168cff] via-[#0878ee] to-[#003da8] text-white shadow-[0_10px_35px_rgba(1,100,220,0.45)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_42px_rgba(1,133,250,0.55)] focus:outline-none focus:ring-4 focus:ring-sky-300/40"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={25} />}
+        {isOpen ? <X size={24} /> : <Bot size={27} strokeWidth={1.8} className="transition-transform duration-300 group-hover:scale-110" />}
         {!isOpen && <span className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-[#011032] bg-emerald-400" />}
       </button>
     </div>
