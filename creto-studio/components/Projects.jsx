@@ -144,14 +144,14 @@ function ProjectCard({ project, detailed }) {
 
 export default function Projects({ detailed = false }) {
   return (
-    <section id="projects" className="relative overflow-hidden bg-[#D8E9F3] py-24 sm:py-32">
+    <section id="projects" className={`relative overflow-hidden ${detailed ? "bg-[#D8E9F3]" : "bg-[#04132D] sm:bg-[#D8E9F3]"} py-24 sm:py-32`}>
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-[#DCEBFA]/55 blur-[100px]" />
       <div className="pointer-events-none absolute right-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[#A9CBE8]/70 to-transparent" />
       <motion.div variants={stagger} initial="show" animate="show" className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <motion.div variants={fadeUp} className="mb-12 max-w-3xl sm:mb-16">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[.25em] text-[#0878C8]">Selected work</p>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#102744] sm:text-5xl">Ideas made tangible.</h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">A selection of digital experiences across community, education, local services and commerce. Each brief brings a different audience and challenge, so we shape the structure, content and technology around what the project needs.</p>
+          <p className={`mb-4 text-xs font-bold uppercase tracking-[.25em] ${detailed ? "text-[#0878C8]" : "text-[#75C8FF] sm:text-[#0878C8]"}`}>Selected work</p>
+          <h2 className={`text-3xl font-bold leading-tight tracking-tight ${detailed ? "text-[#102744]" : "text-white sm:text-[#102744]"} sm:text-5xl`}>Ideas made tangible.</h2>
+          <p className={`mt-5 max-w-2xl text-base leading-8 ${detailed ? "text-slate-600" : "text-blue-100/70 sm:text-slate-600"} sm:text-lg`}>A selection of digital experiences across community, education, local services and commerce. Each brief brings a different audience and challenge, so we shape the structure, content and technology around what the project needs.</p>
           {detailed && <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">Some examples are live websites created for real organisations; others are independent concept demos built to explore what a focused digital product can do. Browse the work, see the thinking behind it and open the demos to experience the interfaces.</p>}
         </motion.div>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 sm:gap-8">{projects.map((project) => <ProjectCard key={project.title} project={project} detailed={detailed} />)}</div>
