@@ -29,13 +29,13 @@ export default function Hero() {
         {showHero3D && <Hero3D className="h-full w-full" />}
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pb-24 pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
         <div className="max-w-3xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#43B9FF]/25 bg-[#0A2A58]/65 px-4 py-2 text-[10px] font-bold uppercase tracking-[.23em] text-[#8BD8FF] sm:text-xs">
-            <Sparkles size={14} className="text-[#16B9FF]" /> Technology · Design · Growth
+          <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-[#43B9FF]/25 bg-[#0A2A58]/65 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-[#8BD8FF] sm:mb-7 sm:px-4 sm:text-xs sm:tracking-[.23em]">
+            <Sparkles size={14} className="shrink-0 text-[#16B9FF]" /> Technology · Design · Growth
           </div>
 
-          <h1 className="max-w-4xl text-5xl font-bold leading-[1.04] tracking-[-.055em] text-white sm:text-6xl lg:text-[5.15rem]">
+          <h1 className="max-w-4xl text-[clamp(2.65rem,10.8vw,4.25rem)] font-bold leading-[1.04] tracking-[-.055em] text-white sm:text-6xl lg:text-[5.15rem]">
             {headline.map((line, i) => (
               <span key={line} className={i === 1 ? "block bg-gradient-to-r from-[#168BFF] via-[#20B9FF] to-[#A5E8FF] bg-clip-text text-transparent" : "block"}>
                 {line}
@@ -43,20 +43,20 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-blue-100/75 sm:text-lg">
+          <p className="mt-6 max-w-xl text-[15px] leading-7 text-blue-100/75 sm:mt-7 sm:text-lg sm:leading-8">
             From high-performing websites and mobile apps to e-commerce, AI-powered software and digital growth — we turn ambitious ideas into useful digital experiences.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-7 py-4 text-sm font-bold text-white shadow-[0_12px_34px_rgba(0,111,255,.28)] transition hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(0,160,255,.35)]">
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Link href="/contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_34px_rgba(0,111,255,.28)] transition hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(0,160,255,.35)] sm:w-auto sm:px-7 sm:py-4">
               Start a project <ArrowRight size={17} className="transition group-hover:translate-x-1" />
             </Link>
-            <Link href="/projects" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.04] px-7 py-4 text-sm font-semibold text-white transition hover:border-[#39BFFF]/60 hover:bg-white/[.08]">
+            <Link href="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.04] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#39BFFF]/60 hover:bg-white/[.08] sm:w-auto sm:px-7 sm:py-4">
               Explore our work <ArrowRight size={16} />
             </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-xs font-medium text-blue-100/55">
+          <div className="mt-9 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-medium text-blue-100/55 sm:mt-12 sm:gap-x-7 sm:gap-y-3 sm:text-xs">
             <span>Web & Mobile</span><span className="text-[#20B9FF]">/</span><span>AI & Software</span><span className="text-[#20B9FF]">/</span><span>Digital Growth</span>
           </div>
         </div>
