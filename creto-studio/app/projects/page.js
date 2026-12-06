@@ -2,11 +2,12 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
 import Projects from "@/components/Projects";
+import DesignShowcase from "@/components/DesignShowcase";
 import MarketingFooter from "@/components/MarketingFooter";
 
 export const metadata = {
   title: "Our Projects",
-  description: "Explore Creto Studio's website projects, digital products and interactive demos across community, education, local services, commerce and business tools.",
+  description: "Explore Creto Studio's website projects, digital products, interactive demos and website design concepts for real-world businesses.",
 };
 
 const capabilities = [
@@ -28,6 +29,7 @@ export default function ProjectsPage() {
       />
       <main>
         <Projects detailed />
+        <DesignShowcase />
         <section className="bg-[#CFE8F7] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-3xl">
