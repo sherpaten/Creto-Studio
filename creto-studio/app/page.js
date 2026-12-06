@@ -5,6 +5,7 @@ import Hero from "../components/Hero";
 import ServicesGrid from "../components/ServicesGrid";
 import VisualShowcase from "../components/VisualShowcase";
 import Projects from "../components/Projects";
+import DesignShowcase from "../components/DesignShowcase";
 import Process from "../components/Process";
 import MarketingFooter from "../components/MarketingFooter";
 
@@ -41,6 +42,7 @@ export default function Page() {
         <ServicesGrid />
         <VisualShowcase />
         <Projects />
+        <DesignShowcase />
         <Process />
         <HomeCallout />
       </main>
