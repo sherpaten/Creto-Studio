@@ -41,8 +41,8 @@ export default function Page() {
         <Hero />
         <ServicesGrid />
         <VisualShowcase />
-        <Projects />
         <DesignShowcase />
+        <Projects />
         <Process />
         <HomeCallout />
       </main>
