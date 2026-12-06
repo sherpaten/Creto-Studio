@@ -36,9 +36,12 @@ const projects = [
   { name: "E-Learn Platform", category: "Education · Digital Platform", description: "A responsive learning experience designed to make educational content easier to discover and navigate.", url: "https://e-lern.vercel.app/", image: "/E-learn.png", type: "Live project" },
   { name: "Plumbing Kathmandu", category: "Local Services · Business Website", description: "A service-focused website that presents offerings clearly and helps local customers make enquiries.", url: "https://plumbing-kathmandu.vercel.app/", image: "/plumbing-Kathmandu.png", type: "Live project" },
   { name: "Shamu Cap Store", category: "Retail · E-commerce Concept", description: "A product-led storefront concept for presenting a focused collection and browsing products.", url: null, image: "/Shamu.png", type: "Concept preview" },
-  { name: "Ohana Cafe", category: "Restaurant · Hospitality", description: "A warm, welcoming cafe website concept exploring how a hospitality brand can present its menu, atmosphere and customer experience.", url: "https://ohanacafe-adavqb8h.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://ohanacafe-adavqb8h.manus.space", type: "Design concept" },
-  { name: "West Coast Contractors", category: "Construction · Home Services", description: "A professional contractor website concept focused on service presentation, trust and clear enquiry paths.", url: "https://westcoastroof-f2ybqgfv.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://westcoastroof-f2ybqgfv.manus.space", type: "Design concept" },
-  { name: "Chef’s Choice", category: "Food · Business Website", description: "A food business website concept designed to showcase offerings with a clear, modern customer journey.", url: "https://chefschoice-dc8k2ikd.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://chefschoice-dc8k2ikd.manus.space", type: "Design concept" },
+];
+
+const designConcepts = [
+  { name: "Ohana Cafe", category: "Restaurant · Hospitality", description: "A warm, welcoming cafe website concept exploring how a hospitality brand can present its menu, atmosphere and customer experience.", url: "https://ohanacafe-adavqb8h.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://ohanacafe-adavqb8h.manus.space" },
+  { name: "West Coast Contractors", category: "Construction · Home Services", description: "A professional contractor website concept focused on service presentation, trust and clear enquiry paths.", url: "https://westcoastroof-f2ybqgfv.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://westcoastroof-f2ybqgfv.manus.space" },
+  { name: "Chef’s Choice", category: "Food · Business Website", description: "A food business website concept designed to showcase offerings with a clear, modern customer journey.", url: "https://chefschoice-dc8k2ikd.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://chefschoice-dc8k2ikd.manus.space" },
 ];
 
 const steps = [
@@ -116,10 +119,33 @@ export default function PortfolioPage() {
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">03 · Selected work</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Work shaped around different needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">A selection of websites and digital concepts across community, hospitality, fashion, education, local services and retail.</p></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">Explore all projects <ArrowUpRight size={16}/></Link></div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project,i)=><article key={project.name} className="group overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
+              {projects.map((project)=><article key={project.name} className="group overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
                 <div className="relative overflow-hidden bg-[#EAF1F7]"><Image src={project.image} alt={project.name+" project preview"} width={900} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#102744]">{project.type}</span></div>
-                <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#0878C8]">{project.category}</p><h3 className="mt-3 text-xl font-bold text-[#102744]">{project.name}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{project.description}</p>{project.url?<a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0878C8]">{project.type === "Design concept" ? "Explore design concept" : "Visit live project"} <ArrowUpRight size={16}/></a>:<span className="mt-5 inline-flex text-sm font-semibold text-slate-500">Concept preview · Coming soon</span>}</div>
+                <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#0878C8]">{project.category}</p><h3 className="mt-3 text-xl font-bold text-[#102744]">{project.name}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{project.description}</p>{project.url?<a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0878C8]">Visit live project <ArrowUpRight size={16}/></a>:<span className="mt-5 inline-flex text-sm font-semibold text-slate-500">Concept preview · Coming soon</span>}</div>
               </article>)}
+            </div>
+            <div className="mt-20 border-t border-[#E5EAF0] pt-16">
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">Design concepts</p>
+                <h3 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Explore ideas for your business.</h3>
+                <p className="mt-4 text-sm leading-7 text-slate-600">A dedicated collection of independent website concepts across different industries. Open each preview to explore the design direction; these are illustrative concepts, not completed client projects.</p>
+              </div>
+              <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {designConcepts.map((concept)=><article key={concept.name} className="group overflow-hidden rounded-3xl border border-[#DCE5EE] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
+                  <a href={concept.url} target="_blank" rel="noreferrer" className="block">
+                    <div className="relative h-52 overflow-hidden bg-[#EAF1F7]">
+                      <img src={concept.image} alt={concept.name+" website design concept preview"} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+                      <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#102744]">Design concept</span>
+                    </div>
+                    <div className="p-6">
+                      <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#0878C8]">{concept.category}</p>
+                      <h4 className="mt-3 text-xl font-bold text-[#102744]">{concept.name}</h4>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{concept.description}</p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0878C8]">Explore design concept <ArrowUpRight size={16}/></span>
+                    </div>
+                  </a>
+                </article>)}
+              </div>
             </div>
           </div>
         </section>
