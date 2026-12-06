@@ -25,11 +25,11 @@ export default function ProjectsPage() {
         eyebrow="SELECTED WORK"
         title="Ideas made"
         accent="tangible."
-        description="Explore websites, digital products and interactive demos created around real goals. From community platforms and service websites to commerce and business tools, each example shows a different way thoughtful digital design can make work easier."
+        description="Explore websites, digital products and interactive demos created around real goals. Browse our design concepts for inspiration, then explore selected projects and capabilities."
       />
       <main>
-        <Projects detailed />
         <DesignShowcase />
+        <Projects detailed />
         <section className="bg-[#CFE8F7] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-3xl">
