@@ -69,6 +69,39 @@ const projects = [
     status: "Demo coming soon",
     action: "Demo coming soon",
   },
+  {
+    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://ohanacafe-adavqb8h.manus.space",
+    externalPreview: true,
+    title: "Ohana Cafe",
+    category: "Website Design Concept · Restaurant & Hospitality",
+    summary: "An independent restaurant website concept exploring a warm visual identity, menu discovery and reservation-focused customer journey. Use it as inspiration for a tailored hospitality website.",
+    scope: ["Restaurant-focused visual direction", "Menu and dining information structure", "Reservation-oriented customer journey"],
+    url: "https://ohanacafe-adavqb8h.manus.space",
+    action: "Explore design concept",
+    concept: true,
+  },
+  {
+    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://westcoastroof-f2ybqgfv.manus.space",
+    externalPreview: true,
+    title: "West Coast Contractors",
+    category: "Website Design Concept · Construction & Home Services",
+    summary: "An independent contractor website concept focused on service clarity, trust and quote enquiries. Its direction can be adapted to a business's own brand, services and audience.",
+    scope: ["Service-led page structure", "Trust and credibility-focused presentation", "Quote enquiry journey"],
+    url: "https://westcoastroof-f2ybqgfv.manus.space",
+    action: "Explore design concept",
+    concept: true,
+  },
+  {
+    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://chefschoice-dc8k2ikd.manus.space",
+    externalPreview: true,
+    title: "Chef's Choice",
+    category: "Website Design Concept · Business Website",
+    summary: "An independent business website concept demonstrating a tailored digital presence for an established business. It can serve as a starting point for a custom visual and content direction.",
+    scope: ["Business-specific visual direction", "Clear information and content hierarchy", "Responsive website experience"],
+    url: "https://chefschoice-dc8k2ikd.manus.space",
+    action: "Explore design concept",
+    concept: true,
+  },
 ];
 
 
@@ -119,9 +152,14 @@ function ProjectCard({ project, detailed }) {
     <motion.div variants={fadeUp} whileHover={{ y: -7 }} onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} onMouseMove={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top }); }} className={`group relative overflow-hidden rounded-3xl border bg-white shadow-[0_18px_50px_rgba(15,35,60,.09)] transition hover:-translate-y-1 hover:border-[#168BFF]/45 ${project.featured ? "border-[#168BFF]/45" : "border-[#E5EAF0]"}`}>
       <Link href={destination} target={project.url ? "_blank" : undefined} rel={project.url ? "noreferrer" : undefined} aria-label={project.url ? `Visit the ${project.title} website` : `Discuss a project like ${project.title} with Creto Studio`} className="block">
         <div className="relative overflow-hidden">
-          <Image src={project.image} alt={`${project.title} website project preview`} width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={78} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
+          {project.externalPreview ? (
+            <img src={project.image} alt={`${project.title} website design concept preview`} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
+          ) : (
+            <Image src={project.image} alt={`${project.title} website project preview`} width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={78} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#06152F]/55 via-transparent to-transparent" />
           {project.featured && <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#12345A] backdrop-blur">Featured non-profit project</span>}
+          {project.concept && <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#12345A] backdrop-blur">Design concept</span>}
           {project.status && <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-[#102744]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-white backdrop-blur">{project.status}</span>}
           {hovering && <motion.span initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} style={{ position: "absolute", left: pos.x, top: pos.y, translateX: "-50%", translateY: "-50%" }} className="pointer-events-none z-10 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-bold text-[#061A3B] shadow-xl">{project.action || "Discuss a similar project"}</motion.span>}
         </div>
