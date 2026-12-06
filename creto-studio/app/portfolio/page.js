@@ -39,9 +39,9 @@ const projects = [
 ];
 
 const designConcepts = [
-  { name: "Ohana Cafe", category: "Restaurant · Hospitality", description: "A warm, welcoming cafe website concept exploring how a hospitality brand can present its menu, atmosphere and customer experience.", url: "https://ohanacafe-adavqb8h.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://ohanacafe-adavqb8h.manus.space" },
-  { name: "West Coast Contractors", category: "Construction · Home Services", description: "A professional contractor website concept focused on service presentation, trust and clear enquiry paths.", url: "https://westcoastroof-f2ybqgfv.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://westcoastroof-f2ybqgfv.manus.space" },
-  { name: "Chef’s Choice", category: "Food · Business Website", description: "A food business website concept designed to showcase offerings with a clear, modern customer journey.", url: "https://chefschoice-dc8k2ikd.manus.space", image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://chefschoice-dc8k2ikd.manus.space" },
+  { name: "Ohana Cafe", category: "Restaurant · Hospitality", description: "A warm, welcoming cafe website concept exploring how a hospitality brand can present its menu, atmosphere and customer experience.", url: "https://ohanacafe-adavqb8h.manus.space", image: "/design-concepts/ohana-cafe.webp" },
+  { name: "West Coast Contractors", category: "Construction · Home Services", description: "A professional contractor website concept focused on service presentation, trust and clear enquiry paths.", url: "https://westcoastroof-f2ybqgfv.manus.space", image: "/design-concepts/west-coast-contractors.webp" },
+  { name: "Chef’s Choice", category: "Food · Business Website", description: "A food business website concept designed to showcase offerings with a clear, modern customer journey.", url: "https://chefschoice-dc8k2ikd.manus.space", image: "/design-concepts/chefs-choice.webp" },
 ];
 
 const steps = [
