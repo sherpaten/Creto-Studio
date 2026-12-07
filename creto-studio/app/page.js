@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
@@ -45,15 +46,23 @@ export default function Page() {
       <main>
         <Hero />
         <ScrollStory />
+        <SectionDivider variant="metal" />
         <ServicesGrid />
+        <SectionDivider variant="metal" />
         <VisualShowcase />
+        <SectionDivider variant="particles" />
         <DesignShowcase />
+        <SectionDivider variant="particles" />
         <Projects />
+        <SectionDivider variant="metal" />
         <Process />
+        <SectionDivider variant="metal" />
         <ContentGuide page="home" />
+        <SectionDivider variant="ribbon" />
         <HomeCallout />
       </main>
-      <MarketingFooter />
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }

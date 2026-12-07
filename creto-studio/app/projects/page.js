@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
@@ -32,7 +33,9 @@ export default function ProjectsPage() {
       />
       <main>
         <DesignShowcase />
+        <SectionDivider variant="metal" />
         <Projects detailed />
+        <SectionDivider variant="particles" />
         <section className="bg-[#102B4F] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-3xl">
@@ -57,8 +60,10 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section>
-      <ContentGuide page="projects"/></main>
-      <MarketingFooter />
+      <SectionDivider variant="metal" />
+        <ContentGuide page="projects"/></main>
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }

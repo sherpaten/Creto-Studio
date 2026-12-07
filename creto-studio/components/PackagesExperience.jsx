@@ -1,5 +1,7 @@
 "use client";
 
+import SectionDivider from "@/components/SectionDivider";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -67,6 +69,8 @@ export default function PackagesExperience() {
         </div>
       </section>
 
+      <SectionDivider variant="metal" />
+
       <section id="choose-market" className="scroll-mt-20 border-b border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -111,6 +115,8 @@ export default function PackagesExperience() {
         </div>
       </section>
 
+      <SectionDivider variant="metal" />
+
       <section className="border-y border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Find the right fit</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Compare the packages at a glance.</h2><p className="mt-4 text-sm leading-7 text-blue-100/65">A quick overview of how each option supports a different part of your digital presence.</p></div>
@@ -140,6 +146,8 @@ export default function PackagesExperience() {
         </div>
       </section>
 
+      <SectionDivider variant="metal" />
+
       <section className="bg-[#030B1C] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">A straightforward process</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">From first conversation to launch.</h2></div>
@@ -158,6 +166,8 @@ export default function PackagesExperience() {
         </div>
       </section>
 
+      <SectionDivider variant="particles" />
+
       <section className="bg-[#030B1C] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Frequently asked questions</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">A few things you may be wondering.</h2></div><div className="mt-9 space-y-3">{faqs.map(([q,a],i)=><details key={q} className="group rounded-2xl border border-white/10 bg-[#09172B] p-5 open:border-[#258FEA]/40"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-white"><span className="flex items-center gap-3"><CircleHelp size={17} className="shrink-0 text-[#78CCFF]"/>{q}</span><ChevronDown size={18} className="shrink-0 text-blue-100/50 transition group-open:rotate-180"/></summary><p className="mt-4 pl-8 text-sm leading-7 text-blue-100/65">{a}</p></details>)}</div></div>
       </section>
@@ -168,6 +178,8 @@ export default function PackagesExperience() {
           <div className="rounded-3xl border border-white/10 bg-white/[.04] p-7 sm:p-9"><div className="flex items-start gap-4"><div className="rounded-xl bg-[#0878E8]/20 p-3 text-[#80D2FF]"><MapPin size={22}/></div><div><h3 className="text-lg font-semibold text-white">We confirm your business location during enquiry.</h3><p className="mt-3 text-sm leading-7 text-blue-100/65">Selecting a market helps you view the relevant price list, but it does not automatically determine eligibility. Our team confirms your business location and project details before issuing a final quotation.</p></div></div><p className="mt-6 border-t border-white/10 pt-5 text-xs leading-6 text-blue-100/40">The applicable market is based on your business location, not simply the currency or market option selected on this page.</p></div>
         </div>
       </section>
+
+      <SectionDivider variant="ribbon" />
 
       <section className="relative overflow-hidden bg-gradient-to-r from-[#0648B2] via-[#0759D6] to-[#0878E8] px-6 py-16 text-white sm:py-20">
         <div aria-hidden="true" className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/15"/>

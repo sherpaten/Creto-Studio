@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Navbar from "@/components/Navbar";
@@ -16,8 +17,10 @@ export default function PackagesPage() {
       <Navbar />
       <main>
         <PackagesExperience />
-      <ContentGuide page="packages"/></main>
-      <MarketingFooter />
+      <SectionDivider variant="particles" />
+        <ContentGuide page="packages"/></main>
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }

@@ -158,3 +158,18 @@ body{color:var(--creto-text)}
 .creto-detail-chevron{font-size:20px;line-height:1;transition:transform .2s}
 .creto-service-details[open] .creto-detail-chevron{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){.creto-detail-chevron{transition:none}}
+
+/* Creto Energy Flow: decorative, viewport-aware SVG separators. */
+.creto-section-divider{position:relative;isolation:isolate;overflow:hidden;pointer-events:none;width:100%;height:48px;background:var(--creto-bg);line-height:0}
+.creto-section-divider svg{display:block;width:100%;height:100%;overflow:hidden}
+.creto-divider-ribbon{height:64px}
+.creto-divider-particles{height:40px}
+.creto-divider-metal-light{stroke-dasharray:13 87;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #008bff);animation:creto-energy-travel 5.5s linear infinite}
+.creto-divider-particle-flow{animation:creto-energy-particles 22s linear infinite}
+.creto-divider-glass-flow{animation:creto-energy-ribbon 7s ease-in-out infinite;transform-origin:center}
+.creto-section-divider:not([data-active="true"]) .creto-divider-metal-light,.creto-section-divider:not([data-active="true"]) .creto-divider-particle-flow,.creto-section-divider:not([data-active="true"]) .creto-divider-glass-flow{animation-play-state:paused}
+@keyframes creto-energy-travel{to{stroke-dashoffset:-100}}
+@keyframes creto-energy-particles{to{transform:translateX(-1200px)}}
+@keyframes creto-energy-ribbon{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media(max-width:639px){.creto-section-divider{height:30px}.creto-divider-particles{height:28px}.creto-divider-ribbon{height:42px}}
+@media(prefers-reduced-motion:reduce){.creto-section-divider *{animation:none!important}}

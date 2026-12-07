@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
@@ -82,6 +83,8 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <SectionDivider variant="particles" />
+
         <section className="border-y border-white/10 bg-[#030B1C] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
@@ -100,6 +103,8 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        <SectionDivider variant="metal" />
 
         <section className="border-y border-[#C5DCEB] bg-[#102B4F] py-20 text-[#F5F8FC] sm:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -131,6 +136,8 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <SectionDivider variant="particles" />
+
         <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 sm:py-24">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">How we work</p>
@@ -148,6 +155,8 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
+
         <section className="border-t border-white/10 bg-[#030B1C] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
@@ -158,8 +167,10 @@ export default function ServicesPage() {
             <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0878E8] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Start a conversation <ArrowUpRight size={17} /></Link>
           </div>
         </section>
-      <ContentGuide page="services"/></main>
-      <MarketingFooter />
+      <SectionDivider variant="particles" />
+        <ContentGuide page="services"/></main>
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }
