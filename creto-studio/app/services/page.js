@@ -1,13 +1,15 @@
+import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Code2, ShoppingBag, Smartphone, PanelsTopLeft, BrainCircuit, Search, Share2, Compass, Layers3, TrendingUp, Target, ShieldCheck, Gauge, Headphones } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import MarketingFooter from "@/components/MarketingFooter";
 
-export const metadata = {
-  title: "Digital Services",
-  description: "Explore Creto Studio's website development, e-commerce, mobile apps, UI/UX design, AI software, SEO and social media services.",
-};
+export const metadata = pageMetadata({
+  "title": "Digital Services",
+  "description": "Explore website development, e-commerce, mobile apps, UI/UX design, AI and software, SEO and social media services.",
+  "path": "/services"
+});
 
 const services = [
   { slug: "web-development", icon: Code2, title: "Website Development", text: "A clear, credible online presence that helps people understand your business and take the next step.", detail: "We plan and build responsive business websites, landing pages and custom web applications, with thoughtful structure, accessible interfaces and dependable functionality.", includes: ["Business and marketing websites", "Custom web applications", "Responsive development", "Performance and technical foundations"], bestFor: "Businesses launching, refreshing or scaling their digital presence.", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=75" },

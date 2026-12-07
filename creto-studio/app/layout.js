@@ -59,6 +59,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-K7NPXSLJ');`}
         </Script>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"Organization","@id":"https://cretostudio.com/#organization","name":"Creto Studio","url":"https://cretostudio.com/","logo":"https://cretostudio.com/logo.png","email":"info@cretostudio.com"}) }} />
         <SoundProvider>
           <TechWorldIntro />
           <CustomCursor />

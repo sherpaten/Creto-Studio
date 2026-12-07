@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
@@ -5,10 +6,11 @@ import Projects from "@/components/Projects";
 import DesignShowcase from "@/components/DesignShowcase";
 import MarketingFooter from "@/components/MarketingFooter";
 
-export const metadata = {
-  title: "Our Projects",
-  description: "Explore Creto Studio's website projects, digital products, interactive demos and website design concepts for real-world businesses.",
-};
+export const metadata = pageMetadata({
+  "title": "Selected Projects & Digital Demos",
+  "description": "Explore Creto Studio's selected website projects, digital product demos and independent website design concepts.",
+  "path": "/projects"
+});
 
 const capabilities = [
   { title: "Websites & digital platforms", text: "Responsive, content-rich websites that communicate your value, make information easy to find and guide visitors towards meaningful action." },
