@@ -29,10 +29,12 @@ const projects = [
     image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85",
     title: "RipTides Grill & Bar",
     category: "Hospitality · Restaurant Website & Membership",
-    summary: "A digital experience for a restaurant and bar, bringing its online presence and customer membership journey together with a dedicated portal for member registration, secure sign-in and membership management.",
+    summary: "A restaurant website prototype and membership solution, developed to support member registration, sign-in and account management. Integration into the restaurant’s existing website is a separate step.",
     scope: ["Restaurant website and customer information", "Membership registration and secure member login", "Member account, access and membership management"],
     url: "https://riptidesgrillandbar.com/",
-    action: "Visit live website",
+    status: "Website prototype",
+    action: "Explore website preview",
+    illustrativeImage: true,
   },
   {
     image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85",
@@ -42,6 +44,7 @@ const projects = [
     scope: ["Custom garment transformation", "Hand painting, patchwork and embroidery", "A visual showcase for personalised wearable art"],
     url: "https://customizeans.vercel.app/",
     action: "Visit live website",
+    illustrativeImage: true,
   },
   {
     image: "/E-learn.png",
@@ -158,7 +161,7 @@ function ProjectCard({ project, detailed }) {
           {project.externalPreview ? (
             <img src={project.image} alt={`${project.title} website design concept preview`} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
           ) : (
-            <Image src={project.image} alt={`${project.title} website project preview`} width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={78} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
+            <Image src={project.image} alt={project.illustrativeImage ? `${project.category} illustrative photograph` : `${project.title} website project preview`} width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={78} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#06152F]/55 via-transparent to-transparent" />
           {project.featured && <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#12345A] backdrop-blur">Featured non-profit project</span>}

@@ -28,7 +28,7 @@ export default function MarketingFooter() {
             <Image src="/logo.png" alt="Creto Studio" width={144} height={96} sizes="144px" className="mb-3 h-10 w-auto rounded bg-white p-1" />
           </Link>
           <p className="max-w-sm text-sm leading-6 text-slate-700">
-            We design and build thoughtful digital products that help ambitious businesses move forward.
+            Your vision, our innovation. Strategy, design, development and digital growth, built around your business.
           </p>
           <a href="https://wa.me/9779747457986" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0759D6] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0878E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67C5FF]">
             Start a conversation <ArrowUpRight size={16} aria-hidden="true" />

@@ -95,7 +95,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
         <div className="max-w-3xl">
           <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-[#43B9FF]/25 bg-[#0A2A58]/65 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-[#8BD8FF] sm:mb-7 sm:px-4 sm:text-xs sm:tracking-[.23em]">
-            <Sparkles size={14} className="shrink-0 text-[#16B9FF]" /> Technology · Design · Growth
+            <Sparkles size={14} className="shrink-0 text-[#16B9FF]" /> Your vision, our innovation
           </div>
 
           <h1 className="max-w-4xl text-[clamp(2.65rem,10.8vw,4.25rem)] font-bold leading-[1.04] tracking-[-.055em] text-white sm:text-6xl lg:text-[5.15rem]">
@@ -107,7 +107,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-[15px] leading-7 text-blue-100/75 sm:mt-7 sm:text-lg sm:leading-8">
-            From high-performing websites and mobile apps to e-commerce, AI-powered software and digital growth — we turn ambitious ideas into useful digital experiences.
+            We design and develop websites, mobile apps, online stores and intelligent software, with digital marketing that supports your business goals.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
