@@ -9,24 +9,24 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="relative overflow-hidden bg-[#011032] py-24 sm:py-32">
+    <section id="process" className="creto-process relative overflow-hidden bg-[#011032] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
+        <div className="mb-14 max-w-4xl">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#79ABCF]">How we work</p>
-          <h2 className="font-display text-3xl font-bold text-white sm:text-5xl">A clear path from idea to impact.</h2>
+          <h2 className="creto-display font-display text-4xl font-bold text-white sm:text-6xl">A clear path from idea to impact.</h2>
           <p className="mt-5 font-mono text-base leading-relaxed text-[#C7DDF2] sm:text-lg">
             A collaborative process keeps the work focused, transparent, and moving forward.
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="creto-process-track grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ number, icon: Icon, title, description }) => (
             <article
               key={number}
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7"
+              className="creto-story-panel creto-process-card relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7"
             >
               <div className="mb-7 flex items-center justify-between">
-                <span className="font-display text-2xl font-bold text-[#3DA3FF]">{number}</span>
+                <span className="creto-step-number font-display text-5xl font-bold text-[#3DA3FF]">{number}</span>
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#004ACA]/30 text-[#79ABCF]">
                   <Icon size={21} />
                 </span>

@@ -21,8 +21,8 @@ const serviceLinks = [
 
 export default function MarketingFooter() {
   return (
-    <footer className="border-t border-[#E7E1D6] bg-[#F8F5EE] text-[#172033]">
-      <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+    <footer className="creto-finish-footer border-t border-[#E7E1D6] bg-[#F8F5EE] text-[#172033]">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
           <Link href="/">
             <Image src="/logo.png" alt="Creto Studio" width={144} height={96} sizes="144px" className="mb-3 h-10 w-auto rounded bg-white p-1" />
