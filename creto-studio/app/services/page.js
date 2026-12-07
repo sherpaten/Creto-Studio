@@ -1,6 +1,6 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Code2, ShoppingBag, Smartphone, PanelsTopLeft, BrainCircuit, Search, Share2, Compass, Layers3, TrendingUp, Target, ShieldCheck, Gauge, Headphones } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import MarketingFooter from "@/components/MarketingFooter";
@@ -37,10 +37,10 @@ const process = [
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-[#050B18]">
+    <div className="min-h-screen bg-[#030B1C]">
       <Navbar />
       <header className="relative isolate flex min-h-[590px] items-center overflow-hidden border-b border-white/10 sm:min-h-[650px]">
-        <Image src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85" alt="A bright, modern creative workspace" fill priority sizes="100vw" quality={85} className="absolute inset-0 -z-30 object-cover" />
+        <div aria-hidden="true" className="creto-brand-atmosphere absolute inset-0 -z-30"/>
         <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[#041126]/75" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#041126] via-[#041126]/85 to-[#041126]/35" />
         <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-8">
@@ -64,10 +64,10 @@ export default function ServicesPage() {
             <p className="mt-5 text-base leading-8 text-blue-100/70">Every business has a different challenge. Choose a focused service or combine capabilities into one connected project. Each service below outlines what we can help you plan, create and improve.</p>
           </div>
           <div className="grid w-full min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ slug, icon: Icon, title, text, detail, includes, bestFor, image }, i) => (
-              <article key={slug} className="group relative isolate flex min-w-0 w-full min-h-[610px] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#09172D] shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#36B9FF]/65 hover:shadow-[0_20px_55px_rgba(0,100,220,.22)]">
+            {services.map(({ slug, icon: Icon, title, text, detail, includes, bestFor }, i) => (
+              <article key={slug} className="group relative isolate flex min-w-0 w-full min-h-[610px] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#07182F] shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#36B9FF]/65 hover:shadow-[0_20px_55px_rgba(0,100,220,.22)]">
                 <div className="relative h-48 overflow-hidden">
-                  <Image src={image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={72} loading="lazy" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div aria-hidden="true" className="creto-service-graphic"><span/><span/><span/><Icon size={64} strokeWidth={1.15}/></div>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09172D] to-transparent" />
                   <span className="absolute left-6 top-5 rounded-full border border-white/20 bg-[#041126]/65 px-3 py-1.5 text-[11px] font-semibold tracking-[.16em] text-[#C3E9FF] backdrop-blur">0{i + 1} / SERVICE</span>
                 </div>
@@ -90,7 +90,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 bg-[#07152B] py-20 sm:py-24">
+        <section className="border-y border-white/10 bg-[#030B1C] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">The Creto difference</p>
@@ -109,12 +109,12 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="border-y border-[#C5DCEB] bg-[#D8E9F3] py-20 text-[#102744] sm:py-24">
+        <section className="border-y border-[#C5DCEB] bg-[#102B4F] py-20 text-[#F5F8FC] sm:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">What we bring to a project</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#102744] sm:text-4xl">More than a good-looking interface.</h2>
-              <p className="mt-5 text-base leading-8 text-slate-700">A successful digital project needs to work for the people using it and the people running it. We consider the full experience, from structure and content to responsive design, performance, maintainability and the actions visitors need to take. The goal is not simply to launch another website; it is to create a useful digital experience that supports the organisation behind it.</p>
+              <p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">What we bring to a project</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight text-[#F5F8FC] sm:text-4xl">More than a good-looking interface.</h2>
+              <p className="mt-5 text-base leading-8 text-[#B7CAE4]">A successful digital project needs to work for the people using it and the people running it. We consider the full experience, from structure and content to responsive design, performance, maintainability and the actions visitors need to take. The goal is not simply to launch another website; it is to create a useful digital experience that supports the organisation behind it.</p>
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -123,16 +123,16 @@ export default function ServicesPage() {
                 ["Business tools & dashboards", "Practical digital workspaces that bring information, operational views and everyday workflows into a more organised experience."],
                 ["Product design & development", "Purpose-built interfaces and applications shaped around the needs of a particular audience, organisation or service."],
               ].map(([title, text]) => (
-                <article key={title} className="rounded-2xl border border-[#D5E2EA] bg-white p-6 shadow-sm">
-                  <h3 className="text-lg font-semibold text-[#102744]">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+                <article key={title} className="rounded-2xl border border-[#D5E2EA] bg-[#102B4F] p-6 shadow-sm">
+                  <h3 className="text-lg font-semibold text-[#F5F8FC]">{title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{text}</p>
                 </article>
               ))}
             </div>
-            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#C5DCEB] bg-white p-7 sm:flex-row sm:items-center sm:p-9">
+            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#C5DCEB] bg-[#102B4F] p-7 sm:flex-row sm:items-center sm:p-9">
               <div>
-                <h3 className="text-xl font-semibold text-[#102744]">Your project could be next.</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
+                <h3 className="text-xl font-semibold text-[#F5F8FC]">Your project could be next.</h3>
+                <p className="mt-2 text-sm leading-7 text-[#B7CAE4]">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
               </div>
               <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0878E8]">Discuss your project <ArrowUpRight size={16} /></Link>
             </div>
@@ -156,7 +156,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/10 bg-[#07152B] py-16 sm:py-20">
+        <section className="border-t border-white/10 bg-[#030B1C] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Let&apos;s talk</p>
@@ -166,7 +166,7 @@ export default function ServicesPage() {
             <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0878E8] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Start a conversation <ArrowUpRight size={17} /></Link>
           </div>
         </section>
-      </main>
+      <ContentGuide page="services"/></main>
       <MarketingFooter />
     </div>
   );

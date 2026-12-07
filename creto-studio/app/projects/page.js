@@ -1,3 +1,4 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -21,7 +22,7 @@ const capabilities = [
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#050B18]">
+    <div className="min-h-screen bg-[#030B1C]">
       <Navbar />
       <PageIntro
         eyebrow="SELECTED WORK"
@@ -32,31 +33,31 @@ export default function ProjectsPage() {
       <main>
         <DesignShowcase />
         <Projects detailed />
-        <section className="bg-[#CFE8F7] py-20 sm:py-28">
+        <section className="bg-[#102B4F] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-3xl">
-              <p className="mb-3 text-xs tracking-[.22em] text-[#0878C8]">WHAT WE BRING TO A PROJECT</p>
-              <h2 className="text-3xl leading-tight text-[#102744] sm:text-4xl">More than a good-looking interface.</h2>
-              <p className="mt-5 text-base leading-8 text-slate-600">A successful digital project needs to work for the people using it and the people running it. We consider the full experience, from structure and content to responsive design, performance, maintainability and the actions visitors need to take. The goal is not simply to launch another website; it is to create a useful digital experience that supports the organisation behind it.</p>
+              <p className="mb-3 text-xs tracking-[.22em] text-[#8BD8FF]">WHAT WE BRING TO A PROJECT</p>
+              <h2 className="text-3xl leading-tight text-[#F5F8FC] sm:text-4xl">More than a good-looking interface.</h2>
+              <p className="mt-5 text-base leading-8 text-[#B7CAE4]">A successful digital project needs to work for the people using it and the people running it. We consider the full experience, from structure and content to responsive design, performance, maintainability and the actions visitors need to take. The goal is not simply to launch another website; it is to create a useful digital experience that supports the organisation behind it.</p>
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {capabilities.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-[#E0E6EC] bg-white p-6 shadow-sm sm:p-8">
-                  <h3 className="text-lg text-[#102744]">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+                <article key={item.title} className="rounded-2xl border border-[#375573] bg-[#102B4F] p-6 shadow-sm sm:p-8">
+                  <h3 className="text-lg text-[#F5F8FC]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{item.text}</p>
                 </article>
               ))}
             </div>
-            <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DDE5EC] bg-white p-7 shadow-sm sm:flex-row sm:items-center sm:p-10">
+            <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#375573] bg-[#102B4F] p-7 shadow-sm sm:flex-row sm:items-center sm:p-10">
               <div>
-                <h3 className="text-2xl text-[#102744]">Your project could be next.</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
+                <h3 className="text-2xl text-[#F5F8FC]">Your project could be next.</h3>
+                <p className="mt-2 text-sm leading-7 text-[#B7CAE4]">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
               </div>
               <Link href="/contact" className="inline-flex shrink-0 rounded-full bg-[#0878E8] px-6 py-3 text-sm text-white transition hover:bg-[#20B9FF]">Discuss a project <span className="ml-2" aria-hidden="true">→</span></Link>
             </div>
           </div>
         </section>
-      </main>
+      <ContentGuide page="projects"/></main>
       <MarketingFooter />
     </div>
   );

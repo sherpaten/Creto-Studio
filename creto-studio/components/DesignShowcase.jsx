@@ -50,7 +50,7 @@ function DepthArticle({ children, index, ...props }) {
 
 export default function DesignShowcase() {
   return (
-    <section id="design-showcase" className="relative overflow-hidden bg-[#06152D] py-24 text-white sm:py-32">
+    <section id="design-showcase" className="relative overflow-hidden bg-[#030B1C] py-24 text-white sm:py-32">
       <div className="pointer-events-none absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-[#0759D6]/15 blur-[110px]" />
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[25rem] w-[25rem] rounded-full bg-[#20B9FF]/10 blur-[100px]" />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
@@ -67,7 +67,7 @@ export default function DesignShowcase() {
             <DepthArticle
               key={design.name}
               index={index}
-              className="creto-premium-card group overflow-hidden rounded-3xl border border-white/10 bg-[#0B1D38] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition-colors duration-300 hover:border-[#20B9FF]/40"
+              className="creto-premium-card group overflow-hidden rounded-3xl border border-white/10 bg-[#102B4F] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition-colors duration-300 hover:border-[#20B9FF]/40"
             >
               <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the ${design.name} website design concept preview`} className="block">
                 <div className="creto-concept-mockup"><div className="creto-browser-bar"><span className="creto-browser-dots"><i/><i/><i/></span><span>CONCEPT / 0{index+1}</span><span>↗</span></div><div className="relative aspect-[1.55/1] overflow-hidden rounded-b-xl bg-[#102744]">
@@ -78,7 +78,7 @@ export default function DesignShowcase() {
                     className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#06152D]/55 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#06152D]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.12em] text-white backdrop-blur">
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#030B1C]/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.12em] text-white backdrop-blur">
                     <Monitor size={12} /> Design concept
                   </span>
                   <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition group-hover:bg-[#0878E8]">

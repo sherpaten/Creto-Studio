@@ -1,3 +1,4 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Navbar from "@/components/Navbar";
 import MarketingFooter from "@/components/MarketingFooter";
@@ -11,11 +12,11 @@ export const metadata = pageMetadata({
 
 export default function PackagesPage() {
   return (
-    <div className="min-h-screen bg-[#050B18]">
+    <div className="min-h-screen bg-[#030B1C]">
       <Navbar />
       <main>
         <PackagesExperience />
-      </main>
+      <ContentGuide page="packages"/></main>
       <MarketingFooter />
     </div>
   );

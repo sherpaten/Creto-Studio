@@ -14,7 +14,7 @@ const members = [
 
 export default function Team() {
   return (
-    <section id="team" className="relative scroll-mt-24 overflow-hidden bg-[#080F1E] py-24 sm:py-32">
+    <section id="team" className="relative scroll-mt-24 overflow-hidden bg-[#030B1C] py-24 sm:py-32">
       <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#0759D6]/15 blur-[110px]" />
       <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: .15 }} className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
@@ -24,7 +24,7 @@ export default function Team() {
         </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {members.map((m) => (
-            <motion.article key={m.name} variants={fadeUp} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0D1A2E] shadow-[0_18px_55px_rgba(0,0,0,.2)] transition duration-300 hover:-translate-y-1 hover:border-[#278FEA]/50">
+            <motion.article key={m.name} variants={fadeUp} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#102B4F] shadow-[0_18px_55px_rgba(0,0,0,.2)] transition duration-300 hover:-translate-y-1 hover:border-[#278FEA]/50">
               <div className="relative aspect-[4/5] overflow-hidden bg-[#102746]">
                 <Image src={m.photo} alt={m.name} width={640} height={800} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} loading="lazy" className="h-full w-full object-cover object-[center_15%] grayscale transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
               </div>

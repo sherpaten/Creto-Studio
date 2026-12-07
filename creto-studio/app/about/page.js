@@ -1,3 +1,4 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,7 @@ const commitments = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#050B18]">
+    <div className="min-h-screen bg-[#030B1C]">
       <Navbar />
       <PageIntro
         eyebrow="ABOUT CRETO STUDIO"
@@ -31,7 +32,7 @@ export default function AboutPage() {
         description="We bring strategy, design and engineering together to turn business ideas into useful digital experiences. From a first website to a custom platform, we help organisations make thoughtful decisions and move forward with confidence."
       />
       <main>
-        <section className="relative overflow-hidden bg-[#050B18] py-16 sm:py-24">
+        <section className="relative overflow-hidden bg-[#030B1C] py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:px-8">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-[#6DCBFF]">Who we are</p>
@@ -44,7 +45,7 @@ export default function AboutPage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-4 rounded-[2rem] border border-[#38AFFF]/20" />
-              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-white/10 bg-[#0D1A2E]">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-white/10 bg-[#102B4F]">
                 <Image
                   src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80"
                   alt="A collaborative team working together around a table"
@@ -65,7 +66,7 @@ export default function AboutPage() {
 
         <About />
 
-        <section className="relative overflow-hidden bg-[#050B18] py-20 sm:py-28">
+        <section className="relative overflow-hidden bg-[#030B1C] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-[#6DCBFF]">Working with Creto</p>
@@ -74,7 +75,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {commitments.map((item) => (
-                <article key={item.number} className="rounded-2xl border border-white/10 bg-[#0A1428] p-6 sm:p-8">
+                <article key={item.number} className="rounded-2xl border border-white/10 bg-[#07182F] p-6 sm:p-8">
                   <p className="text-sm font-semibold text-[#63C5FF]">{item.number}</p>
                   <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-blue-100/65">{item.text}</p>
@@ -86,7 +87,7 @@ export default function AboutPage() {
 
         <Team />
 
-        <section className="bg-[#061A3B] py-16 sm:py-20">
+        <section className="bg-[#07182F] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-[.2em] text-[#83D4FF]">Let&apos;s build something useful</p>
@@ -96,7 +97,7 @@ export default function AboutPage() {
             <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0878E8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Start a conversation <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
-      </main>
+      <ContentGuide page="about"/></main>
       <MarketingFooter />
     </div>
   );
