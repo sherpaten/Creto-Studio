@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import logo from "../public/logo.png";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -70,8 +72,7 @@ export default function Footer() {
           {/* Brand Message */}
           <div className="flex items-center gap-6">
 
-            <img
-              src="/logo.png"
+            <Image src={logo}
               alt="Creto Studio"
               className="h-12 w-auto"
             />
@@ -144,8 +145,7 @@ export default function Footer() {
 
           <div className="lg:col-span-1">
 
-            <img
-              src="/logo.png"
+            <Image src={logo}
               alt="Creto Studio"
               className="h-10 w-auto mb-6"
             />
