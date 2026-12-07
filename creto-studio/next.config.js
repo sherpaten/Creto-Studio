@@ -11,6 +11,7 @@ const nextConfig = {
     }];
   },
   images: {
+    qualities: [70, 72, 75, 78, 82, 85],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
