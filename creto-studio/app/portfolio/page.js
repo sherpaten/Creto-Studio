@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import { serviceContent } from "@/app/services/service-content";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
@@ -90,6 +91,7 @@ export default function PortfolioPage() {
           </div>
         </nav>
 
+        <SectionDivider variant="metal" />
         <section id="studio" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">01 · The studio</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-[#F5F8FC] sm:text-4xl">A flexible digital partner for your next stage.</h2></div>
@@ -99,6 +101,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
         <section id="services" className="scroll-mt-32 bg-[#102B4F] px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-[#B7CAE4]">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
@@ -117,6 +120,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <SectionDivider variant="particles" />
         <section id="selected-work" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">03 · Selected work</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Work shaped around different needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#B7CAE4]">A selection of websites and digital concepts across community, hospitality, fashion, education, local services and retail.</p></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore all projects <ArrowUpRight size={16}/></Link></div>
@@ -152,6 +156,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
         <section id="approach" className="scroll-mt-32 bg-[#030B1C] px-6 py-20 text-white sm:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#75C8FF]">04 · Our approach</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">A clear process. Thoughtful delivery.</h2><p className="mt-4 text-sm leading-7 text-blue-100/65">Good collaboration starts with shared expectations and a practical plan.</p></div>
@@ -159,6 +164,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
         <section id="enquire" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">05 · Working together</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Let&apos;s make the next step clear.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#B7CAE4]">Tell us what you want to build, improve or grow. We review each enquiry to understand the requested service, business location, project scope and timeline, then confirm a suitable proposal and applicable pricing before work begins.</p><div className="mt-7 space-y-3 text-sm text-[#B7CAE4]">{["Project scope and deliverables are agreed in writing before commencement.","Pricing is confirmed according to business location and project requirements.","Payment schedule, timelines and any third-party costs are outlined in the proposal."].map(x=><p key={x} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-[#8BD8FF]" size={17}/>{x}</p>)}</div></div>
@@ -166,11 +172,14 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        <SectionDivider variant="ribbon" />
         <section className="bg-gradient-to-r from-[#0648B2] via-[#0759D6] to-[#0878E8] px-6 py-16 text-white sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-7 lg:flex-row lg:items-center"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-blue-100">Have a project in mind?</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Let&apos;s start with a conversation.</h2><p className="mt-4 text-sm leading-7 text-blue-50/85">Share your idea and we&apos;ll help define a practical way forward.</p></div><Link href="/contact?source=portfolio" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#102B4F] px-7 py-3.5 text-sm font-bold text-[#8BD8FF]">Start an enquiry <ArrowUpRight size={17}/></Link></div>
         </section>
-      <ContentGuide page="portfolio"/></main>
-      <MarketingFooter />
+      <SectionDivider variant="metal" />
+        <ContentGuide page="portfolio"/></main>
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Navbar from "@/components/Navbar";
@@ -10,5 +11,8 @@ export const metadata = pageMetadata({
   "path": "/contact"
 });
 export default function ContactPage() {
-  return <div className="min-h-screen bg-[#030B1C]"><Navbar/><main><PageIntro eyebrow="LET'S BUILD SOMETHING USEFUL" title="Have an idea?" accent="Let's talk." description="Tell us what you're planning, what you want to improve or where you need a hand. We'll help you work out a sensible next step."/><Contact/><ContentGuide page="contact"/></main><MarketingFooter/></div>;
+  return <div className="min-h-screen bg-[#030B1C]"><Navbar/><main><PageIntro eyebrow="LET'S BUILD SOMETHING USEFUL" title="Have an idea?" accent="Let's talk." description="Tell us what you're planning, what you want to improve or where you need a hand. We'll help you work out a sensible next step."/><SectionDivider variant="ribbon" />
+        <Contact/><SectionDivider variant="particles" />
+        <ContentGuide page="contact"/></main><SectionDivider variant="metal" />
+        <MarketingFooter/></div>;
 }

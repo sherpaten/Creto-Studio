@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Image from "next/image";
@@ -64,8 +65,10 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
         <About />
 
+        <SectionDivider variant="particles" />
         <section className="relative overflow-hidden bg-[#030B1C] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
@@ -85,8 +88,10 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <SectionDivider variant="metal" />
         <Team />
 
+        <SectionDivider variant="metal" />
         <section className="bg-[#07182F] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
             <div>
@@ -97,8 +102,10 @@ export default function AboutPage() {
             <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0878E8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Start a conversation <span aria-hidden="true">↗</span></Link>
           </div>
         </section>
-      <ContentGuide page="about"/></main>
-      <MarketingFooter />
+      <SectionDivider variant="particles" />
+        <ContentGuide page="about"/></main>
+      <SectionDivider variant="metal" />
+        <MarketingFooter />
     </div>
   );
 }
