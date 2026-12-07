@@ -10,24 +10,23 @@ const designs = [
     category: "Restaurant · Hospitality",
     description: "A warm, editorial restaurant experience with premium food imagery, clear menu discovery and reservation-focused calls to action.",
     url: "https://ohanacafe-adavqb8h.manus.space",
+    image: "/design-concepts/ohana-cafe.webp",
   },
   {
     name: "West Coast Contractors",
     category: "Construction · Home services",
     description: "A confident service-business layout built around trust, clear service information, credibility signals and quote enquiries.",
     url: "https://westcoastroof-f2ybqgfv.manus.space",
+    image: "/design-concepts/west-coast-contractors.webp",
   },
   {
     name: "Chef's Choice",
     category: "Business website",
     description: "A tailored website concept designed around the identity and needs of an established real-world business.",
     url: "https://chefschoice-dc8k2ikd.manus.space",
+    image: "/design-concepts/chefs-choice.webp",
   },
 ];
-
-function previewUrl(url) {
-  return `https://image.thum.io/get/width/1400/crop/820/noanimate/${url}`;
-}
 
 function DepthArticle({ children, index, ...props }) {
   const depth = usePointerDepth(2.5);
@@ -72,7 +71,7 @@ export default function DesignShowcase() {
               <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the ${design.name} website design concept preview`} className="block">
                 <div className="relative aspect-[1.55/1] overflow-hidden bg-[#102744]">
                   <img
-                    src={previewUrl(design.url)}
+                    src={design.image}
                     alt={`${design.name} website design concept preview`}
                     loading="lazy"
                     className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.035]"

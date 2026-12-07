@@ -71,7 +71,7 @@ const projects = [
     action: "Demo coming soon",
   },
   {
-    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://ohanacafe-adavqb8h.manus.space",
+    image: "/design-concepts/ohana-cafe.webp",
     externalPreview: true,
     title: "Ohana Cafe",
     category: "Website Design Concept · Restaurant & Hospitality",
@@ -82,7 +82,7 @@ const projects = [
     concept: true,
   },
   {
-    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://westcoastroof-f2ybqgfv.manus.space",
+    image: "/design-concepts/west-coast-contractors.webp",
     externalPreview: true,
     title: "West Coast Contractors",
     category: "Website Design Concept · Construction & Home Services",
@@ -93,7 +93,7 @@ const projects = [
     concept: true,
   },
   {
-    image: "https://image.thum.io/get/width/1400/crop/820/noanimate/https://chefschoice-dc8k2ikd.manus.space",
+    image: "/design-concepts/chefs-choice.webp",
     externalPreview: true,
     title: "Chef's Choice",
     category: "Website Design Concept · Business Website",
