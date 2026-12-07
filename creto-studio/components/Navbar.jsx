@@ -55,17 +55,17 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-[70] border-b border-[#294564] transition-shadow ${open ? "bg-[#07182F]" : "bg-[#030B1C]/95 backdrop-blur-2xl"} ${scrolled && !open ? "shadow-[0_10px_35px_rgba(5,11,24,.10)]" : ""}`}>
+      <header data-creto-navbar className={`fixed inset-x-0 top-0 z-[70] border-b border-[#E5DED3] transition-shadow ${open ? "bg-[#FCFAF6]" : "bg-[#FCFAF6]"} ${scrolled && !open ? "shadow-[0_10px_35px_rgba(5,11,24,.10)]" : ""}`}>
         <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="Creto Studio home" onClick={() => setOpen(false)} className="shrink-0">
-            <Image src="/logo.png" alt="Creto Studio" width={144} height={96} priority sizes="144px" className="h-12 w-auto rounded-md bg-white p-1 object-contain" />
+            <Image src="/logo.png" alt="Creto Studio" width={144} height={96} priority sizes="144px" className="h-12 w-auto object-contain mix-blend-multiply" />
           </Link>
 
           <div className="hidden items-center gap-6 xl:flex">
             {links.map((link) => {
               const active = pathname === link.href || (link.href === "/services" && pathname.startsWith("/services/"));
               return (
-                <Link key={link.href} href={link.href} className={`text-[15px] font-bold transition-colors ${active ? "text-[#8BD8FF]" : "text-[#D7E6F6] hover:text-[#8BD8FF]"}`}>
+                <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={`text-[15px] font-bold transition-colors ${active ? "text-[#0759D6]" : "text-[#26354A] hover:text-[#0759D6]"}`}>
                   {link.label}
                 </Link>
               );
@@ -73,7 +73,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button onClick={toggleMusic} aria-label={musicMuted ? "Play background music" : "Pause background music"} className="text-[#D7E6F6] transition hover:text-[#8BD8FF]">
+            <button onClick={toggleMusic} aria-label={musicMuted ? "Play background music" : "Pause background music"} className="text-[#26354A] transition hover:text-[#0759D6]">
               {musicMuted ? <Music2 size={19} /> : <Music size={19} />}
             </button>
             <MagneticButton>
@@ -87,7 +87,7 @@ export default function Navbar() {
               aria-label="Open navigation"
               aria-expanded={open}
               aria-controls="creto-mobile-navigation"
-              className="rounded-lg p-2 text-[#F5F8FC] xl:hidden"
+              className="rounded-lg p-2 text-[#17243A] xl:hidden"
             >
               <Menu size={25} />
             </button>
@@ -101,16 +101,16 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 flex h-[100dvh] w-screen flex-col overflow-y-auto bg-[#07182F] px-6 pb-8 pt-5 text-[#F5F8FC] sm:px-8 xl:hidden"
-          style={{ zIndex: 2147483647, backgroundColor: "#FFFFFF", opacity: 1, isolation: "isolate", pointerEvents: "auto", overscrollBehavior: "contain" }}
+          className="fixed inset-0 flex h-[100dvh] w-screen flex-col overflow-y-auto bg-[#FCFAF6] px-6 pb-8 pt-5 text-[#17243A] sm:px-8 xl:hidden"
+          style={{ zIndex: 2147483647, backgroundColor: "#FCFAF6", opacity: 1, isolation: "isolate", pointerEvents: "auto", overscrollBehavior: "contain" }}
         >
-          <div className="flex h-[68px] min-h-[68px] shrink-0 items-center justify-between border-b border-[#294564] pb-4">
-            <Image src="/logo.png" alt="Creto Studio" width={144} height={96} priority sizes="144px" className="h-11 w-auto rounded-md bg-white p-1 object-contain" />
+          <div className="flex h-[68px] min-h-[68px] shrink-0 items-center justify-between border-b border-[#E5DED3] pb-4">
+            <Image src="/logo.png" alt="Creto Studio" width={144} height={96} priority sizes="144px" className="h-11 w-auto object-contain mix-blend-multiply" />
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close navigation"
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#375573] bg-[#07182F] text-[#F5F8FC] transition hover:border-[#54B8FF] hover:bg-[#102B4F] hover:text-[#8BD8FF]"
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-[#DCD5CA] bg-[#FCFAF6] text-[#17243A] transition hover:border-[#54B8FF] hover:bg-[#F0EBE2] hover:text-[#0759D6]"
             >
               <X size={22} />
             </button>
@@ -125,18 +125,18 @@ export default function Navbar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex w-full items-center justify-between border-b border-[#294564] py-3 text-[clamp(1.65rem,7vw,2.5rem)] font-semibold tracking-tight transition-colors ${active ? "text-[#8BD8FF]" : "text-[#F5F8FC] hover:text-[#8BD8FF]"}`}
+                  className={`flex w-full items-center justify-between border-b border-[#E5DED3] py-3 text-[clamp(1.65rem,7vw,2.5rem)] font-semibold tracking-tight transition-colors ${active ? "text-[#0759D6]" : "text-[#17243A] hover:text-[#0759D6]"}`}
                 >
                   {link.label}
-                  <span aria-hidden="true" className="mr-1 text-xl text-[#8BD8FF]">↗</span>
+                  <span aria-hidden="true" className="mr-1 text-xl text-[#0759D6]">↗</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-auto shrink-0 border-t border-[#294564] pt-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#B7CAE4]">Technology · Design · Growth</p>
-            <Link href="/contact" onClick={() => setOpen(false)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#8BD8FF]">
+          <div className="mt-auto shrink-0 border-t border-[#E5DED3] pt-5">
+            <p className="text-[10px] font-semibold uppercase tracking-[.22em] text-[#526278]">Technology · Design · Growth</p>
+            <Link href="/contact" onClick={() => setOpen(false)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#0759D6]">
               Start a project <span aria-hidden="true">↗</span>
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import { serviceContent } from "@/app/services/service-content";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
@@ -101,12 +102,16 @@ export default function PortfolioPage() {
         <section id="services" className="scroll-mt-32 bg-[#102B4F] px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-[#B7CAE4]">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {services.map(({title,text:body,Icon,group},i)=><article key={title} className="group rounded-2xl border border-[#375573] bg-[#102B4F] p-6 shadow-[0_8px_28px_rgba(15,35,60,.035)] transition hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,35,60,.09)]">
-                <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-[#8BD8FF]">{group}</span><span className="text-xs font-semibold text-slate-300">0{i+1}</span></div>
-                <div className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#102B4F] text-[#8BD8FF]"><Icon size={22}/></div>
-                <h3 className="mt-5 text-lg font-bold text-[#F5F8FC]">{title}</h3><p className="mt-2 text-sm leading-7 text-[#B7CAE4]">{body}</p>
-              </article>)}
+            <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {services.map(({title,text:body,Icon,group},i)=>{
+                const slug=["web-development","ecommerce","mobile-app-development","ui-ux-design","ai-software","digital-marketing","social-media-management"][i];
+                const detail=serviceContent[slug];
+                return <article key={title} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-5">
+                  <div className="flex items-center justify-between gap-2"><span className="creto-compact-icon"><Icon size={22} aria-hidden="true"/></span><span className="text-[10px] font-bold uppercase tracking-wider text-[#8BD8FF]">{group}</span></div>
+                  <h3 className="mt-4 text-lg font-bold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-[#B7CAE4]">{body}</p>
+                  <details className="creto-service-details mt-4"><summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary><div className="border-t border-white/10 pt-4"><p className="text-sm leading-6 text-[#B7CAE4]">{detail.desc}</p><ul className="mt-3 space-y-2">{detail.items.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#B7CAE4]"><span aria-hidden="true" className="text-[#62C6FF]">•</span>{item}</li>)}</ul><Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#9DDEFF]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link></div></details>
+                </article>;
+              })}
             </div>
             <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore detailed services <ArrowUpRight size={16}/></Link>
           </div>
