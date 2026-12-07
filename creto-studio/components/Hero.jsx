@@ -4,11 +4,37 @@ import dynamic from "next/dynamic";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { allowsPointerMotion } from "./usePointerMotion";
 
 const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
+
+// Isolate GPU/driver failures to the decorative canvas, never the page.
+class HeroGraphicsBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function canRenderWebGL() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2", { alpha: true });
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const headline = ["Digital Products.", "Built for What's Next."];
 
@@ -23,8 +49,10 @@ export default function Hero() {
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let supported;
     const update = () => {
-      setShowHero3D(media.matches);
+      if (media.matches && supported === undefined) supported = canRenderWebGL();
+      setShowHero3D(media.matches && supported === true);
       lightOpacity.set(0);
       glowOpacity.jump(0);
     };
@@ -59,7 +87,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-40 top-1/3 h-80 w-80 rounded-full bg-[#0759D6]/20 blur-[100px]" />
       <div className="pointer-events-none absolute right-[-10rem] top-1/4 h-[34rem] w-[34rem] rounded-full border border-[#20A8FF]/20 bg-[radial-gradient(circle,rgba(0,119,255,.13),transparent_68%)]" />
       <div className="pointer-events-none absolute right-[-6rem] top-[18%] h-[30rem] w-[30rem] opacity-60 sm:right-[1%] lg:right-[3%]">
-        {showHero3D && <Hero3D className="h-full w-full" />}
+        {showHero3D && <HeroGraphicsBoundary><Hero3D className="h-full w-full" /></HeroGraphicsBoundary>}
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
