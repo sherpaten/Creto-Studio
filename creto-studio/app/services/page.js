@@ -63,30 +63,22 @@ export default function ServicesPage() {
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">The right expertise, for your next step.</h2>
             <p className="mt-5 text-base leading-8 text-blue-100/70">Every business has a different challenge. Choose a focused service or combine capabilities into one connected project. Each service below outlines what we can help you plan, create and improve.</p>
           </div>
-          <div className="grid w-full min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ slug, icon: Icon, title, text, detail, includes, bestFor }, i) => (
-              <article key={slug} className="group relative isolate flex min-w-0 w-full min-h-[610px] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#07182F] shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#36B9FF]/65 hover:shadow-[0_20px_55px_rgba(0,100,220,.22)]">
-                <div className="relative h-48 overflow-hidden">
-                  <div aria-hidden="true" className="creto-service-graphic"><span/><span/><span/><Icon size={64} strokeWidth={1.15}/></div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09172D] to-transparent" />
-                  <span className="absolute left-6 top-5 rounded-full border border-white/20 bg-[#041126]/65 px-3 py-1.5 text-[11px] font-semibold tracking-[.16em] text-[#C3E9FF] backdrop-blur">0{i + 1} / SERVICE</span>
+          <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map(({slug,icon:Icon,title,text,detail,includes,bestFor},i)=><article key={slug} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-5 sm:p-6">
+              <div className="flex items-center justify-between"><span className="creto-compact-icon"><Icon size={25} aria-hidden="true"/></span><span className="text-xs font-medium text-[#8BD8FF]">0{i+1} / SERVICE</span></div>
+              <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#B7CAE4]">{text}</p>
+              <details className="creto-service-details mt-4">
+                <summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary>
+                <div className="border-t border-white/10 pt-4">
+                  <p className="text-sm leading-7 text-[#B7CAE4]">{detail}</p>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-[.16em] text-[#8DD8FF]">What we can deliver</p>
+                  <ul className="mt-3 space-y-2">{includes.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#B7CAE4]"><span className="text-[#62C6FF]" aria-hidden="true">•</span>{item}</li>)}</ul>
+                  <p className="mt-4 text-sm leading-6 text-[#B7CAE4]"><strong className="text-white">A good fit for: </strong>{bestFor}</p>
+                  <Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#9DDEFF]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link>
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col px-6 pb-7 sm:px-7">
-                  <div className="-mt-7 mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-[#0878E8] text-white shadow-lg shadow-blue-950/40"><Icon size={22} /></div>
-                  <h3 className="text-xl font-semibold text-white">{title}</h3>
-                  <p className="mt-3 text-sm font-medium leading-7 text-blue-50/90">{text}</p>
-                  <p className="mt-3 text-sm leading-7 text-blue-100/65">{detail}</p>
-                  <div className="mt-5 border-t border-white/10 pt-5">
-                    <p className="text-xs font-bold uppercase tracking-[.16em] text-[#8DD8FF]">What we can deliver</p>
-                    <ul className="mt-3 space-y-2">
-                      {includes.map((item) => <li key={item} className="flex gap-2 text-xs leading-5 text-blue-100/75"><span className="mt-1 text-[#62C6FF]">•</span><span>{item}</span></li>)}
-                    </ul>
-                  </div>
-                  <p className="mt-5 text-xs leading-6 text-blue-100/65"><span className="font-semibold text-white">A good fit for: </span>{bestFor}</p>
-                  <Link href={`/services/${slug}`} className="mt-6 inline-flex items-center gap-2 border-t border-white/10 pt-5 text-sm font-semibold text-[#9DDEFF] transition hover:text-white">Explore service <ArrowUpRight size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>
-                </div>
-              </article>
-            ))}
+              </details>
+            </article>)}
           </div>
         </section>
 

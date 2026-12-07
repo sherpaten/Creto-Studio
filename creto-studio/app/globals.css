@@ -145,3 +145,16 @@ body{color:var(--creto-text)}
 .creto-process-card{background:linear-gradient(145deg,#102b4f,#07182f)}
 .creto-premium-card .creto-service-graphic{align-items:start;padding-top:38px}
 .creto-premium-card .creto-service-graphic span{top:5%}
+
+/* Compact discovery cards and accessible native expansion. */
+.creto-compact-card{background:linear-gradient(145deg,#102b4f,#07182f);border-color:#375573;min-width:0}
+.creto-compact-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#0759d62e;color:#8bd8ff;border:1px solid #75c8ff40;flex-shrink:0}
+.creto-read-link{min-height:44px;color:#9ddeff;font-size:.875rem;font-weight:650;outline-offset:4px}
+.creto-read-link:focus-visible{outline:2px solid #8bd8ff;border-radius:4px}
+.creto-service-details>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.creto-service-details>summary::-webkit-details-marker{display:none}
+.creto-service-details .creto-read-less,.creto-service-details[open] .creto-read-more{display:none}
+.creto-service-details[open] .creto-read-less{display:inline}
+.creto-detail-chevron{font-size:20px;line-height:1;transition:transform .2s}
+.creto-service-details[open] .creto-detail-chevron{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.creto-detail-chevron{transition:none}}
