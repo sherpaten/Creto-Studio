@@ -49,3 +49,8 @@ img, video, canvas, svg { max-width: 100%; }
   .group:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Motion Sense is decorative. A changed OS motion preference takes effect immediately. */
+@media (prefers-reduced-motion: reduce) {
+  [data-creto-parallax] { transform: none !important; }
+}

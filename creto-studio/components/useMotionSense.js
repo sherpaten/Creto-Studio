@@ -19,9 +19,10 @@ export default function useMotionSense() {
   const smoothX = useSpring(tiltX, { stiffness: 120, damping: 25 });
   const smoothY = useSpring(tiltY, { stiffness: 120, damping: 25 });
   const smoothScroll = useSpring(scrollY, { stiffness: 140, damping: 30 });
-  const decorY = useTransform(() => smoothY.get() + smoothScroll.get());
-  const oppositeX = useTransform(smoothX, value => -value * 0.55);
-  const oppositeY = useTransform(() => -smoothY.get() * 0.55 - smoothScroll.get() * 0.5);
+  const decorY = useTransform(() => clamp(smoothY.get(), 20) + clamp(smoothScroll.get(), 24));
+  const decorX = useTransform(smoothX, value => clamp(value, 20));
+  const oppositeX = useTransform(smoothX, value => -clamp(value, 20) * 0.55);
+  const oppositeY = useTransform(() => -clamp(smoothY.get(), 20) * 0.55 - clamp(smoothScroll.get(), 24) * 0.5);
 
   useEffect(() => {
     const mobile = window.matchMedia(mobileQuery);
@@ -36,6 +37,7 @@ export default function useMotionSense() {
     update();
     mobile.addEventListener("change", update);
     return () => {
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- Invalidate the latest in-flight permission request on unmount.
       permissionRun.current++;
       mobile.removeEventListener("change", update);
     };
@@ -139,6 +141,6 @@ export default function useMotionSense() {
   }, [scrollY, smoothScroll]);
 
   return { heroRef, available, status, toggle,
-    near: { x: smoothX, y: decorY },
+    near: { x: decorX, y: decorY },
     far: { x: oppositeX, y: oppositeY } };
 }
