@@ -14,7 +14,7 @@ export default function CustomCursor() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Detect the client pointer capability only after hydration.
-    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+    setIsTouch(window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches);
 
     const move = (e) => {
       x.set(e.clientX);
