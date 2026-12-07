@@ -48,7 +48,7 @@ export default function ProjectsPage() {
             <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DDE5EC] bg-white p-7 shadow-sm sm:flex-row sm:items-center sm:p-10">
               <div>
                 <h3 className="text-2xl text-[#102744]">Your project could be next.</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let's explore what a useful, well-built solution could look like.</p>
+                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
               </div>
               <Link href="/contact" className="inline-flex shrink-0 rounded-full bg-[#0878E8] px-6 py-3 text-sm text-white transition hover:bg-[#20B9FF]">Discuss a project <span className="ml-2" aria-hidden="true">→</span></Link>
             </div>

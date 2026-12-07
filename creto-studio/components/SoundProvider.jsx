@@ -15,6 +15,7 @@ export function SoundProvider({ children }) {
     const savedMuted = localStorage.getItem("creto-music-muted");
     const wasMuted = savedMuted === "true";
     userMutedRef.current = wasMuted;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the browser-only saved audio preference after hydration.
     setMusicMuted(wasMuted);
 
     const audio = new Audio("/sounds/ambient.mp3");

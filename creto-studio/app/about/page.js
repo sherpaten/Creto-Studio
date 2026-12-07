@@ -87,7 +87,7 @@ export default function AboutPage() {
         <section className="bg-[#061A3B] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#83D4FF]">Let's build something useful</p>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#83D4FF]">Let&apos;s build something useful</p>
               <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Have a project in mind?</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100/70">Tell us what you are working towards. We can help you explore the right scope, priorities and next steps.</p>
             </div>

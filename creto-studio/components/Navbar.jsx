@@ -49,6 +49,7 @@ export default function Navbar() {
 
   // Close the menu after Next.js completes a route change.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Close the mobile drawer when the external route changes.
     setOpen(false);
   }, [pathname]);
 
