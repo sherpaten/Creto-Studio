@@ -4,29 +4,90 @@ import dynamic from "next/dynamic";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { allowsPointerMotion } from "./usePointerMotion";
 
 const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
+
+// Isolate GPU/driver failures to the decorative canvas, never the page.
+class HeroGraphicsBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function canRenderWebGL() {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2", { alpha: true });
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const headline = ["Digital Products.", "Built for What's Next."];
 
 export default function Hero() {
   const [showHero3D, setShowHero3D] = useState(false);
+  const lightX = useMotionValue(0);
+  const lightY = useMotionValue(0);
+  const lightOpacity = useMotionValue(0);
+  const glowX = useSpring(lightX, { stiffness: 140, damping: 25 });
+  const glowY = useSpring(lightY, { stiffness: 140, damping: 25 });
+  const glowOpacity = useSpring(lightOpacity, { stiffness: 150, damping: 25 });
+
   useEffect(() => {
-    const update = () => setShowHero3D(window.innerWidth >= 1024);
+    const media = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let supported;
+    const update = () => {
+      if (media.matches && supported === undefined) supported = canRenderWebGL();
+      setShowHero3D(media.matches && supported === true);
+      lightOpacity.set(0);
+      glowOpacity.jump(0);
+    };
+    const clear = () => { lightOpacity.set(0); glowOpacity.jump(0); };
     update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
+    media.addEventListener("change", update);
+    window.addEventListener("blur", clear);
+    return () => {
+      media.removeEventListener("change", update);
+      window.removeEventListener("blur", clear);
+    };
+  }, [lightOpacity, glowOpacity]);
+
+  function moveLight(event) {
+    if (!allowsPointerMotion(event)) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (lightOpacity.get() === 0) { glowX.jump(x); glowY.jump(y); }
+    lightX.set(x);
+    lightY.set(y);
+    lightOpacity.set(1);
+  }
 
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#04132D] pt-24 sm:pt-28">
+    <section data-creto-motion="hero" onPointerMove={moveLight} onPointerLeave={() => lightOpacity.set(0)} onPointerCancel={() => lightOpacity.set(0)} className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#04132D] pt-24 sm:pt-28">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(0,91,220,.30),transparent_45%),radial-gradient(ellipse_at_85%_72%,rgba(0,190,255,.12),transparent_38%),linear-gradient(120deg,#04132D_0%,#061D46_58%,#03112A_100%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(93,177,255,.22) 1px, transparent 1px),linear-gradient(90deg,rgba(93,177,255,.22) 1px,transparent 1px)", backgroundSize: "64px 64px", maskImage: "linear-gradient(to bottom,black,transparent 90%)" }} />
+      <motion.div aria-hidden="true" data-creto-motion-light className="pointer-events-none absolute left-0 top-0" style={{ x: glowX, y: glowY, opacity: glowOpacity }}>
+        <div className="h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(circle, rgba(32,185,255,.16) 0%, rgba(7,89,214,.08) 35%, transparent 70%)" }} />
+      </motion.div>
       <div className="pointer-events-none absolute -left-40 top-1/3 h-80 w-80 rounded-full bg-[#0759D6]/20 blur-[100px]" />
       <div className="pointer-events-none absolute right-[-10rem] top-1/4 h-[34rem] w-[34rem] rounded-full border border-[#20A8FF]/20 bg-[radial-gradient(circle,rgba(0,119,255,.13),transparent_68%)]" />
       <div className="pointer-events-none absolute right-[-6rem] top-[18%] h-[30rem] w-[30rem] opacity-60 sm:right-[1%] lg:right-[3%]">
-        {showHero3D && <Hero3D className="h-full w-full" />}
+        {showHero3D && <HeroGraphicsBoundary><Hero3D className="h-full w-full" /></HeroGraphicsBoundary>}
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">

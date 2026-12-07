@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { allowsPointerMotion, usePointerDepth } from "./usePointerMotion";
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 
@@ -145,11 +146,13 @@ const demoProjects = [
 ];
 
 function ProjectCard({ project, detailed }) {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const depth = usePointerDepth();
+  const reduced = useReducedMotion();
   const [hovering, setHovering] = useState(false);
+  const leave = () => { depth.reset(); setHovering(false); };
   const destination = project.url || "/contact";
   return (
-    <motion.div variants={fadeUp} whileHover={{ y: -7 }} onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)} onMouseMove={(e) => { const rect = e.currentTarget.getBoundingClientRect(); setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top }); }} className={`group relative overflow-hidden rounded-3xl border bg-white shadow-[0_18px_50px_rgba(15,35,60,.09)] transition hover:-translate-y-1 hover:border-[#168BFF]/45 ${project.featured ? "border-[#168BFF]/45" : "border-[#E5EAF0]"}`}>
+    <motion.div data-creto-motion="card" variants={fadeUp} style={depth.style} whileHover={reduced ? undefined : { y: -4 }} onPointerEnter={(event) => { if (!reduced && allowsPointerMotion(event)) setHovering(true); }} onPointerLeave={leave} onPointerCancel={leave} onPointerMove={depth.move} className={`group relative overflow-hidden rounded-3xl border bg-white shadow-[0_18px_50px_rgba(15,35,60,.09)] transition-colors hover:border-[#168BFF]/45 ${project.featured ? "border-[#168BFF]/45" : "border-[#E5EAF0]"}`}>
       <Link href={destination} target={project.url ? "_blank" : undefined} rel={project.url ? "noreferrer" : undefined} aria-label={project.url ? `Visit the ${project.title} website` : `Discuss a project like ${project.title} with Creto Studio`} className="block">
         <div className="relative overflow-hidden">
           {project.externalPreview ? (
@@ -161,7 +164,7 @@ function ProjectCard({ project, detailed }) {
           {project.featured && <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#12345A] backdrop-blur">Featured non-profit project</span>}
           {project.concept && <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#12345A] backdrop-blur">Design concept</span>}
           {project.status && <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-[#102744]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-white backdrop-blur">{project.status}</span>}
-          {hovering && <motion.span initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} style={{ position: "absolute", left: pos.x, top: pos.y, translateX: "-50%", translateY: "-50%" }} className="pointer-events-none z-10 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-bold text-[#061A3B] shadow-xl">{project.action || "Discuss a similar project"}</motion.span>}
+          {hovering && !reduced && <motion.span initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} style={{ position: "absolute", left: 0, top: 0, x: depth.x, y: depth.y, translateX: "-50%", translateY: "-50%" }} className="pointer-events-none z-10 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-bold text-[#061A3B] shadow-xl">{project.action || "Discuss a similar project"}</motion.span>}
         </div>
         <div className="p-6 sm:p-7">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#0878C8]">{project.category}</p>

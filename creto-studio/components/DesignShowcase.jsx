@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { usePointerDepth } from "./usePointerMotion";
 import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
 
 const designs = [
@@ -28,6 +29,25 @@ function previewUrl(url) {
   return `https://image.thum.io/get/width/1400/crop/820/noanimate/${url}`;
 }
 
+function DepthArticle({ children, index, ...props }) {
+  const depth = usePointerDepth(2.5);
+  const reduced = useReducedMotion();
+  return (
+    <motion.article
+      {...props}
+      data-creto-motion="card"
+      style={depth.style}
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : index * 0.08 }}
+      onPointerMove={depth.move}
+      onPointerLeave={depth.reset}
+      onPointerCancel={depth.reset}
+    >{children}</motion.article>
+  );
+}
+
 export default function DesignShowcase() {
   return (
     <section id="design-showcase" className="relative overflow-hidden bg-[#06152D] py-24 text-white sm:py-32">
@@ -44,13 +64,10 @@ export default function DesignShowcase() {
 
         <div className="grid gap-7 lg:grid-cols-3">
           {designs.map((design, index) => (
-            <motion.article
+            <DepthArticle
               key={design.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#0B1D38] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition duration-300 hover:-translate-y-1 hover:border-[#20B9FF]/40"
+              index={index}
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#0B1D38] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition-colors duration-300 hover:border-[#20B9FF]/40"
             >
               <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the ${design.name} website design concept preview`} className="block">
                 <div className="relative aspect-[1.55/1] overflow-hidden bg-[#102744]">
@@ -77,7 +94,7 @@ export default function DesignShowcase() {
                   </span>
                 </div>
               </a>
-            </motion.article>
+            </DepthArticle>
           ))}
         </div>
 
