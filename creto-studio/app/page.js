@@ -19,12 +19,12 @@ export const metadata = pageMetadata({
 
 function HomeCallout() {
   return (
-    <section className="relative overflow-hidden bg-[#04132D] px-6 py-24 text-white sm:py-32">
+    <section className="creto-premium-callout relative overflow-hidden bg-[#04132D] px-6 py-24 text-white sm:py-32">
       <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[#36A9FF]/20 bg-[#0878E8]/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.24em] text-[#75C8FF]">A better next step starts here</p>
-          <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">Have an idea worth building?</h2>
+          <h2 className="creto-display mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">Have an idea worth building?</h2>
           <p className="mt-6 max-w-xl text-base leading-8 text-blue-100/70">Tell us what you want to create or improve. We’ll help you shape the idea into a practical plan.</p>
         </div>
         <div className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[.045] p-7 sm:p-9">
