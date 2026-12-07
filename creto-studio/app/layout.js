@@ -1,6 +1,7 @@
 import "./globals.css";
 import Script from "next/script";
 import ScrollProgress from "@/components/ScrollProgress";
+import RouteMotion from "@/components/RouteMotion";
 import CustomCursor from "@/components/CustomCursor";
 import TechWorldIntro from "@/components/TechWorldIntro";
 import { SoundProvider } from "@/components/SoundProvider";
@@ -62,6 +63,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <TechWorldIntro />
           <CustomCursor />
           <ScrollProgress />
+          <RouteMotion />
           {children}
           <AIChatWidget />
         </SoundProvider>

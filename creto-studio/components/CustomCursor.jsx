@@ -13,21 +13,26 @@ export default function CustomCursor() {
   const springY = useSpring(y, { stiffness: 500, damping: 40 });
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Detect the client pointer capability only after hydration.
-    setIsTouch(window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches);
+    const preference = window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)");
+    const sync = () => { setIsTouch(preference.matches); };
+    sync();
+    preference.addEventListener("change", sync);
 
     const move = (e) => {
+      if (preference.matches) return;
       x.set(e.clientX);
       y.set(e.clientY);
     };
 
     const over = (e) => {
+      if (preference.matches) return;
       setIsHovering(!!e.target.closest("a, button, [data-cursor-hover]"));
     };
 
     window.addEventListener("mousemove", move);
     window.addEventListener("mouseover", over);
     return () => {
+      preference.removeEventListener("change", sync);
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", over);
     };
