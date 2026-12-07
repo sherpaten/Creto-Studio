@@ -1,38 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { usePointerDepth } from "./usePointerMotion";
 
 export default function TiltCard({ children, className = "" }) {
-  const ref = useRef(null);
-  const [style, setStyle] = useState({ rotateX: 0, rotateY: 0 });
-
-  function handleMouseMove(e) {
-    const rect = ref.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateY = ((x - centerX) / centerX) * 8;
-    const rotateX = -((y - centerY) / centerY) * 8;
-
-    setStyle({ rotateX, rotateY });
-  }
-
-  function handleMouseLeave() {
-    setStyle({ rotateX: 0, rotateY: 0 });
-  }
-
+  const { style, move, reset } = usePointerDepth(4);
   return (
     <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      animate={{ rotateX: style.rotateX, rotateY: style.rotateY }}
-      transition={{ type: "spring", stiffness: 200, damping: 20 }}
-      style={{ transformStyle: "preserve-3d", perspective: 800 }}
+      onPointerMove={move}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      style={style}
       className={className}
     >
       {children}

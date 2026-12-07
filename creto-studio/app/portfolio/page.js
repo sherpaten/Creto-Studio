@@ -130,7 +130,7 @@ export default function PortfolioPage() {
                 {designConcepts.map((concept)=><article key={concept.name} className="group overflow-hidden rounded-3xl border border-[#DCE5EE] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
                   <a href={concept.url} target="_blank" rel="noreferrer" className="block">
                     <div className="relative h-52 overflow-hidden bg-[#EAF1F7]">
-                      <img src={concept.image} alt={concept.name+" website design concept preview"} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+                      <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75}  src={concept.image} alt={concept.name+" website design concept preview"} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
                       <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#102744]">Design concept</span>
                     </div>
                     <div className="p-6">

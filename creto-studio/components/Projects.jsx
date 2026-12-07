@@ -159,7 +159,7 @@ function ProjectCard({ project, detailed }) {
       <Link href={destination} target={project.url ? "_blank" : undefined} rel={project.url ? "noreferrer" : undefined} aria-label={project.url ? `Visit the ${project.title} website` : `Discuss a project like ${project.title} with Creto Studio`} className="block">
         <div className="relative overflow-hidden">
           {project.externalPreview ? (
-            <img src={project.image} alt={`${project.title} website design concept preview`} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
+            <Image width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={75}  src={project.image} alt={`${project.title} website design concept preview`} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
           ) : (
             <Image src={project.image} alt={project.illustrativeImage ? `${project.category} illustrative photograph` : `${project.title} website project preview`} width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={78} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
           )}

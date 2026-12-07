@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -13,7 +14,7 @@ export default function MarketingHero({ eyebrow = "CRETO STUDIO · TECHNOLOGY ·
         <Link href="/contact" className="mt-9 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-7 py-4 text-sm font-bold shadow-[0_12px_34px_rgba(0,93,220,.3)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,160,255,.28)]">{cta}<ArrowUpRight size={17}/></Link>
       </div>
       <div className="group relative min-h-[250px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0B1A30] shadow-[0_30px_90px_rgba(0,0,0,.35)] sm:min-h-[340px] lg:min-h-[410px]">
-        <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" />
+        <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75}  src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050B18]/75 via-[#050B18]/10 to-[#050B18]/10" />
         <div className="absolute bottom-5 left-5 rounded-full border border-white/15 bg-[#050B18]/65 px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#B9E8FF] backdrop-blur-xl">Technology · Design · Growth</div>
         <div className="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10" />

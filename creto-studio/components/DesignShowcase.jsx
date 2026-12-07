@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { usePointerDepth } from "./usePointerMotion";
@@ -70,7 +71,7 @@ export default function DesignShowcase() {
             >
               <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the ${design.name} website design concept preview`} className="block">
                 <div className="relative aspect-[1.55/1] overflow-hidden bg-[#102744]">
-                  <img
+                  <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75} 
                     src={design.image}
                     alt={`${design.name} website design concept preview`}
                     loading="lazy"

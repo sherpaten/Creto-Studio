@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import logo from "../public/logo.png";
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -74,7 +76,7 @@ export default function About() {
           </div>
 
           <div className="flex items-center gap-3 rounded-2xl bg-white shadow-lg px-5 py-4 w-fit shrink-0">
-            <img src="/logo.png" alt="Creto Studio" className="w-10 h-10 object-contain" />
+            <Image src={logo} alt="Creto Studio" className="w-10 h-10 object-contain" />
             <div>
               <p className="font-display text-sm sm:text-base font-bold text-[#011032] leading-tight">Creto Studio</p>
               <p className="font-mono text-xs sm:text-sm text-[#4A5C7A]">Built for long-term growth.</p>

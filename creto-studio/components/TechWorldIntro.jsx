@@ -29,9 +29,11 @@ export default function TechWorldIntro() {
     let completed = false;
     let exitTimer;
     let hideTimer;
+    let autoExitTimer;
 
     const triggerExit = () => {
       if (completed) return;
+      window.clearTimeout(autoExitTimer);
       completed = true;
       setExiting(true);
       window.removeEventListener("wheel", onWheel);
@@ -49,6 +51,8 @@ export default function TechWorldIntro() {
       if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) triggerExit();
     };
 
+    // Preserve the welcome animation but never trap a visitor behind it.
+    autoExitTimer = window.setTimeout(triggerExit, 4000);
     window.addEventListener("wheel", onWheel, { passive: true });
     window.addEventListener("touchstart", triggerExit, { passive: true });
     window.addEventListener("keydown", onKeyDown);
@@ -56,6 +60,7 @@ export default function TechWorldIntro() {
 
     return () => {
       timers.forEach(window.clearTimeout);
+      window.clearTimeout(autoExitTimer);
       window.clearTimeout(exitTimer);
       window.clearTimeout(hideTimer);
       window.removeEventListener("wheel", onWheel);
@@ -70,7 +75,7 @@ export default function TechWorldIntro() {
 
   return (
     <div
-      aria-label="Welcome to Creto Studio"
+      aria-hidden="true"
       className={`fixed inset-0 z-[9999] max-md:hidden flex flex-col items-center justify-center overflow-hidden bg-[#011032] transition-opacity duration-500 ${exiting ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,119,255,.28),transparent_42%),radial-gradient(ellipse_at_15%_20%,rgba(32,185,255,.15),transparent_35%),linear-gradient(135deg,#011032,#041a40_55%,#010b20)]" />
@@ -93,9 +98,9 @@ export default function TechWorldIntro() {
             <p className="mb-3 font-mono text-xs uppercase tracking-[.35em] text-[#9FD1FF]">
               Welcome to
             </p>
-            <h1 className="mb-8 px-4 font-display text-3xl font-semibold leading-tight text-white sm:mb-10 sm:text-6xl">
+            <p className="mb-8 px-4 font-display text-3xl font-semibold leading-tight text-white sm:mb-10 sm:text-6xl">
               Creto Studio Tech World
-            </h1>
+            </p>
           </div>
         )}
         {stage === "scroll" && (
