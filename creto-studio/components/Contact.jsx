@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { markets } from "@/lib/packages";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Loader2, User, Mail, Briefcase, MessageSquare, Zap, Award, Lock, Send, ChevronDown, ClipboardList, MessagesSquare, Rocket, Globe2 } from "lucide-react";
 
@@ -17,40 +18,53 @@ export default function Contact() {
  const [form,setForm]=useState({name:"",email:"",capability:"",country:"",business_location:"",message:""});
  const [status,setStatus]=useState("idle");
  const [packageContext,setPackageContext]=useState("");
+ const inFlight=useRef(false);
 
  useEffect(()=>{
   const params=new URLSearchParams(window.location.search);
   const selected=params.get("package");
   const market=params.get("market");
-  const currency=params.get("currency");
-  const price=params.get("price");
-  if(selected){
-   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the package query only after hydration; no server-side window access.
-   setPackageContext([selected,market==="nepal"?"Nepal market":"International market",currency&&price?currency+" "+price:""].filter(Boolean).join(" · "));
-   const capability=selected.includes("Website")?"Web Development":selected==="Social Media Management"?"Social Media Management":selected==="Video Editing & Content Creation"?"Video Editing & Content Creation":"SEO & Digital Marketing";
-   setForm(current=>({...current,capability}));
-  }
+  if(market!=="nepal"&&market!=="international")return;
+  const region=markets[market];
+  const item=region.packages.find(p=>p.name===selected);
+  if(!item)return;
+  // Use the published package catalogue, never a price supplied in the URL.
+  const context=[item.name,region.label+" market",region.currency+" "+item.price,item.unit].join(" · ");
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the package query after hydration.
+  setPackageContext(context);
+  const capability=item.id==="starter-website"||item.id==="business-website"?"Web Development":item.id==="social-media"?"Social Media Management":item.id==="video-content"?"Video Editing & Content Creation":"SEO & Digital Marketing";
+  setForm(current=>({...current,capability}));
  },[]);
 
  const handleSubmit=async e=>{
   e.preventDefault();
+  if(inFlight.current)return;
+  const element=e.currentTarget;
+  if(!element.reportValidity())return;
+  const formData=new FormData(element);
+  for(const name of ["name","email","country","business_location","message"]){
+   const value=String(formData.get(name)||"").trim();
+   if(!value){element.elements.namedItem(name)?.focus();setStatus("invalid");return;}
+   formData.set(name,value);
+  }
+  if(formData.get("botcheck"))return;
+  inFlight.current=true;
   setStatus("sending");
-  const formData=new FormData(e.target);
   formData.append("access_key","ec609227-9290-48a0-8436-fa5f358ea7d7");
   try{
-   const response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:formData});
+   const response=await fetch("https://api.web3forms.com/submit",{method:"POST",body:formData,signal:AbortSignal.timeout(20000)});
    const data=await response.json();
-   if(data.success){
-    setStatus("sent");
-    setForm({name:"",email:"",capability:"",country:"",business_location:"",message:""});
-    setTimeout(()=>setStatus("idle"),3000);
-   }else throw new Error(data.message);
-  }catch(error){
-   console.error("Form submission error:",error);
+   if(!response.ok||!data.success)throw new Error("Submission not confirmed");
+   setStatus("sent");
+   setForm({name:"",email:"",capability:"",country:"",business_location:"",message:""});
+  }catch{
    setStatus("error");
-   setTimeout(()=>setStatus("idle"),3000);
+  }finally{
+   inFlight.current=false;
   }
  };
+
+ const onEdit=()=>{if(status==="sent"||status==="error"||status==="invalid")setStatus("idle");};
 
  const inputClass="w-full rounded-xl border border-white/10 bg-[#07111F] p-4 pl-12 text-slate-100 placeholder-slate-500 outline-none transition focus:border-[#248FEA] focus:ring-2 focus:ring-[#0878E8]/25 disabled:opacity-50";
 
@@ -76,15 +90,16 @@ export default function Contact() {
      </div>
     </motion.div>
 
-    <motion.form variants={fadeUp} onSubmit={handleSubmit} className="rounded-3xl border border-white/10 bg-[#0D1A2E] p-6 shadow-[0_30px_90px_rgba(0,0,0,.3)] sm:p-10">
+    <motion.form variants={fadeUp} onSubmit={handleSubmit} onChange={onEdit} aria-busy={status==="sending"} className="rounded-3xl border border-white/10 bg-[#0D1A2E] p-6 shadow-[0_30px_90px_rgba(0,0,0,.3)] sm:p-10">
      <div className="mb-7 h-36 overflow-hidden rounded-2xl"><Image width={900} height={600} sizes="(max-width: 768px) 100vw, 50vw" quality={72}  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Collaborative office space for planning a project" loading="lazy" className="h-full w-full object-cover"/></div><h2 className="mb-1 text-2xl font-bold text-white">SEND US A MESSAGE</h2><p className="mb-8 text-sm text-slate-400">Share a few details and we’ll get back to you. We typically respond within 24 hours.</p>
      {packageContext&&<div className="mb-6 rounded-xl border border-[#248FEA]/30 bg-[#0878E8]/10 p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-[#79CFFF]">Package enquiry</p><p className="mt-1 text-sm font-semibold text-white">{packageContext}</p><input type="hidden" name="selected_package" value={packageContext}/></div>}
-     <div className="mb-6 grid gap-5 md:grid-cols-2"><div className="relative"><User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><input type="text" name="name" placeholder="Your Name" required className={inputClass} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="relative"><Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><input type="email" name="email" placeholder="Your Email" required className={inputClass} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div></div>
-     <div className="relative mb-6"><Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><select name="capability" required className={`${inputClass} appearance-none`} value={form.capability} onChange={e=>setForm({...form,capability:e.target.value})}><option value="">Choose a service channel...</option><option value="Web Development">Web Development</option><option value="Mobile App Development">Mobile App Development</option><option value="E-Commerce Solutions">E-Commerce Solutions</option><option value="UI/UX Design">UI/UX Design</option><option value="AI & Software Solutions">AI & Software Solutions</option><option value="Brand Identity">Brand Identity</option><option value="SEO & Digital Marketing">SEO & Digital Marketing</option><option value="Social Media Management">Social Media Management</option><option value="Video Editing & Content Creation">Video Editing & Content Creation</option></select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={20}/></div>
-     <div className="mb-6 grid gap-5 md:grid-cols-2"><div><label htmlFor="contact-country" className="mb-2 block text-xs font-semibold text-slate-300">Country of business</label><input id="contact-country" type="text" name="country" autoComplete="country-name" placeholder="e.g. Nepal, United States" required className={inputClass.replace("p-4 pl-12","p-4")} value={form.country} onChange={e=>setForm({...form,country:e.target.value})}/></div><div><label htmlFor="contact-location" className="mb-2 block text-xs font-semibold text-slate-300">Business location</label><input id="contact-location" type="text" name="business_location" placeholder="City / region" required className={inputClass.replace("p-4 pl-12","p-4")} value={form.business_location} onChange={e=>setForm({...form,business_location:e.target.value})}/></div></div>
-     <div className="relative mb-8"><MessageSquare className="absolute left-4 top-6 h-5 w-5 text-slate-500"/><textarea name="message" placeholder="Tell us about your project, goals, budget range and timeline..." rows="5" required className={`${inputClass} resize-none pt-4`} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div>
-     <button type="submit" disabled={status!=="idle"} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0759D6] to-[#0878E8] py-4 font-bold text-white transition hover:shadow-[0_12px_35px_rgba(0,120,232,.3)] disabled:bg-slate-700"><AnimatePresence mode="wait">{status==="idle"&&<><Send size={18}/> SEND ENQUIRY</>}{status==="sending"&&<><Loader2 className="animate-spin" size={18}/> SENDING...</>}{status==="sent"&&<><Check size={18}/> MESSAGE SENT</>}{status==="error"&&<span>ERROR - TRY AGAIN</span>}</AnimatePresence></button>
-     <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">By submitting this form, you’re sharing your details so we can respond to your enquiry.</p>
+     <div className="mb-6 grid gap-5 md:grid-cols-2"><div className="relative"><User className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><label htmlFor="contact-name" className="sr-only">Your name</label><input id="contact-name" type="text" name="name" autoComplete="name" maxLength={120} placeholder="Your Name" required className={inputClass} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></div><div className="relative"><Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><label htmlFor="contact-email" className="sr-only">Your email</label><input id="contact-email" type="email" name="email" autoComplete="email" maxLength={254} placeholder="Your Email" required className={inputClass} value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></div></div>
+     <div className="relative mb-6"><Briefcase className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"/><label htmlFor="contact-capability" className="sr-only">Service</label><select id="contact-capability" name="capability" required className={`${inputClass} appearance-none`} value={form.capability} onChange={e=>setForm({...form,capability:e.target.value})}><option value="">Choose a service channel...</option><option value="Web Development">Web Development</option><option value="Mobile App Development">Mobile App Development</option><option value="E-Commerce Solutions">E-Commerce Solutions</option><option value="UI/UX Design">UI/UX Design</option><option value="AI & Software Solutions">AI & Software Solutions</option><option value="Brand Identity">Brand Identity</option><option value="SEO & Digital Marketing">SEO & Digital Marketing</option><option value="Social Media Management">Social Media Management</option><option value="Video Editing & Content Creation">Video Editing & Content Creation</option></select><ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" size={20}/></div>
+     <div className="mb-6 grid gap-5 md:grid-cols-2"><div><label htmlFor="contact-country" className="mb-2 block text-xs font-semibold text-slate-300">Country of business</label><input id="contact-country" type="text" name="country" maxLength={100} autoComplete="country-name" placeholder="e.g. Nepal, United States" required className={inputClass.replace("p-4 pl-12","p-4")} value={form.country} onChange={e=>setForm({...form,country:e.target.value})}/></div><div><label htmlFor="contact-location" className="mb-2 block text-xs font-semibold text-slate-300">Business location</label><input id="contact-location" type="text" name="business_location" maxLength={160} autoComplete="address-level2" placeholder="City / region" required className={inputClass.replace("p-4 pl-12","p-4")} value={form.business_location} onChange={e=>setForm({...form,business_location:e.target.value})}/></div></div>
+     <div className="relative mb-8"><MessageSquare className="absolute left-4 top-6 h-5 w-5 text-slate-500"/><label htmlFor="contact-message" className="sr-only">Project message</label><textarea id="contact-message" name="message" maxLength={4000} placeholder="Tell us about your project, goals, budget range and timeline..." rows="5" required className={`${inputClass} resize-none pt-4`} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></div>
+     <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off"/><button type="submit" disabled={status==="sending"||status==="sent"} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0759D6] to-[#0878E8] py-4 font-bold text-white transition hover:shadow-[0_12px_35px_rgba(0,120,232,.3)] disabled:bg-slate-700"><AnimatePresence mode="wait">{(status==="idle"||status==="invalid")&&<><Send size={18}/> SEND ENQUIRY</>}{status==="sending"&&<><Loader2 className="animate-spin" size={18}/> SENDING...</>}{status==="sent"&&<><Check size={18}/> MESSAGE SENT</>}{status==="error"&&<span>ERROR - TRY AGAIN</span>}</AnimatePresence></button>
+     <p role="status" aria-live="polite" className="sr-only">{status==="sent"?"Your enquiry was submitted successfully.":status==="error"?"Submission could not be confirmed. Please retry or email us directly.":status==="invalid"?"Please complete all required fields.":status==="sending"?"Submitting your enquiry.":""}</p>
+     <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">Your enquiry is processed through Web3Forms so we can respond to you. Please do not include passwords or sensitive information.</p>
     </motion.form>
    </div>
 
