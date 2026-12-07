@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/siteMetadata";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -6,10 +7,11 @@ import About from "@/components/About";
 import Team from "@/components/Team";
 import MarketingFooter from "@/components/MarketingFooter";
 
-export const metadata = {
-  title: "About Creto Studio",
-  description: "Meet Creto Studio: a digital partner bringing strategy, design and technology together, and get to know the team behind the work.",
-};
+export const metadata = pageMetadata({
+  "title": "About Us",
+  "description": "Meet Creto Studio, an independent digital services studio bringing strategy, design and technology together.",
+  "path": "/about"
+});
 
 const commitments = [
   { number: "01", title: "Understand the real need", text: "We begin by learning about your business, your audience and the challenge you want to solve. That context helps us focus on the work that will make a meaningful difference." },

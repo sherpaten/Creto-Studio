@@ -1,20 +1,8 @@
-const baseUrl = "https://cretostudio.com";
+import { SITE_URL } from "@/lib/siteMetadata";
+import { serviceContent } from "./services/service-content";
 
 export default function sitemap() {
-  const routes = [
-    "",
-    "/about",
-    "/services",
-    "/projects",
-    "/packages",
-    "/portfolio",
-    "/contact",
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/services" || route === "/projects" || route === "/packages" ? 0.9 : 0.8,
-  }));
+  const routes = ["/", "/about", "/services", "/projects", "/packages", "/portfolio", "/contact",
+    ...Object.keys(serviceContent).map(slug => `/services/${slug}`)];
+  return routes.map(path => ({ url: new URL(path, SITE_URL).href }));
 }

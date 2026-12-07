@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -8,16 +9,11 @@ import {
 import Navbar from "@/components/Navbar";
 import MarketingFooter from "@/components/MarketingFooter";
 
-export const metadata = {
-  title: "Creto Studio | Business Portfolio",
-  description: "Explore Creto Studio's digital services, selected projects, capabilities and collaborative process.",
-  alternates: { canonical: "/portfolio" },
-  openGraph: {
-    title: "Creto Studio | Business Portfolio",
-    description: "An independent digital services studio working across web, commerce, mobile, design and digital growth.",
-    url: "https://cretostudio.com/portfolio",
-  },
-};
+export const metadata = pageMetadata({
+  "title": "Business Portfolio",
+  "description": "Explore Creto Studio's digital services, selected projects, independent concepts and collaborative process.",
+  "path": "/portfolio"
+});
 
 const services = [
   { title: "Website Development", text: "Responsive business websites and tailored web experiences built around your goals.", Icon: Code2, group: "Digital products" },

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "../components/Navbar";
@@ -9,10 +10,12 @@ import DesignShowcase from "../components/DesignShowcase";
 import Process from "../components/Process";
 import MarketingFooter from "../components/MarketingFooter";
 
-export const metadata = {
-  title: "Creto Studio | Digital Products Built for What's Next",
-  description: "Creto Studio creates websites, mobile apps, e-commerce experiences, custom software and digital growth solutions for ambitious businesses.",
-};
+export const metadata = pageMetadata({
+  "title": "Creto Studio | Web Development, Mobile Apps & Digital Solutions",
+  "description": "Creto Studio designs and develops websites, mobile apps, online stores, custom software and digital marketing solutions for businesses.",
+  "path": "/",
+  "home": true
+});
 
 function HomeCallout() {
   return (
