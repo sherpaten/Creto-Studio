@@ -1,3 +1,4 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import Image from "next/image";
@@ -55,10 +56,10 @@ const principles = [
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-[#FFFCF5] text-[#172033]">
+    <div className="min-h-screen bg-[#102B4F] text-[#F5F8FC]">
       <Navbar />
       <main className="pt-[76px]">
-        <section className="relative isolate overflow-hidden bg-[#04132D] px-6 py-20 text-white sm:py-28">
+        <section className="relative isolate overflow-hidden bg-[#030B1C] px-6 py-20 text-white sm:py-28">
           <div className="pointer-events-none absolute -right-28 -top-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#0878E8]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-48 left-1/4 -z-10 h-96 w-96 rounded-full bg-[#20B9FF]/10 blur-3xl" />
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
@@ -82,62 +83,62 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        <nav aria-label="Portfolio sections" className="sticky top-[76px] z-30 border-b border-[#E5EAF0] bg-[#FFFCF5]/95 backdrop-blur">
-          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-xs font-semibold text-slate-600 sm:gap-8">
-            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#0759D6]">{label}</a>)}
+        <nav aria-label="Portfolio sections" className="sticky top-[76px] z-30 border-b border-[#375573] bg-[#102B4F] backdrop-blur">
+          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-xs font-semibold text-[#B7CAE4] sm:gap-8">
+            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#8BD8FF]">{label}</a>)}
           </div>
         </nav>
 
         <section id="studio" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.85fr_1.15fr]">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">01 · The studio</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-[#102744] sm:text-4xl">A flexible digital partner for your next stage.</h2></div>
-            <div><p className="text-base leading-8 text-slate-600">Creto Studio is an independently operated digital services studio working with businesses and organisations on their online presence and digital initiatives. We bring different disciplines together, starting with a clear understanding of the requirement and agreeing a realistic scope before delivery.</p>
-              <div className="mt-8 grid gap-5 sm:grid-cols-3">{principles.map(([title,body])=><div key={title} className="border-t-2 border-[#20B9FF] pt-4"><h3 className="text-base font-bold text-[#102744]">{title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{body}</p></div>)}</div>
+            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">01 · The studio</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-[#F5F8FC] sm:text-4xl">A flexible digital partner for your next stage.</h2></div>
+            <div><p className="text-base leading-8 text-[#B7CAE4]">Creto Studio is an independently operated digital services studio working with businesses and organisations on their online presence and digital initiatives. We bring different disciplines together, starting with a clear understanding of the requirement and agreeing a realistic scope before delivery.</p>
+              <div className="mt-8 grid gap-5 sm:grid-cols-3">{principles.map(([title,body])=><div key={title} className="border-t-2 border-[#20B9FF] pt-4"><h3 className="text-base font-bold text-[#F5F8FC]">{title}</h3><p className="mt-2 text-sm leading-7 text-[#B7CAE4]">{body}</p></div>)}</div>
             </div>
           </div>
         </section>
 
-        <section id="services" className="scroll-mt-32 bg-[#F0F5FA] px-6 py-20 sm:py-24">
+        <section id="services" className="scroll-mt-32 bg-[#102B4F] px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-slate-600">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
+            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-[#B7CAE4]">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {services.map(({title,text:body,Icon,group},i)=><article key={title} className="group rounded-2xl border border-[#E8DDC8] bg-[#FFF8E9] p-6 shadow-[0_8px_28px_rgba(15,35,60,.035)] transition hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,35,60,.09)]">
-                <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-[#0878C8]">{group}</span><span className="text-xs font-semibold text-slate-300">0{i+1}</span></div>
-                <div className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#0759D6]"><Icon size={22}/></div>
-                <h3 className="mt-5 text-lg font-bold text-[#102744]">{title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{body}</p>
+              {services.map(({title,text:body,Icon,group},i)=><article key={title} className="group rounded-2xl border border-[#375573] bg-[#102B4F] p-6 shadow-[0_8px_28px_rgba(15,35,60,.035)] transition hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,35,60,.09)]">
+                <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-[.16em] text-[#8BD8FF]">{group}</span><span className="text-xs font-semibold text-slate-300">0{i+1}</span></div>
+                <div className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#102B4F] text-[#8BD8FF]"><Icon size={22}/></div>
+                <h3 className="mt-5 text-lg font-bold text-[#F5F8FC]">{title}</h3><p className="mt-2 text-sm leading-7 text-[#B7CAE4]">{body}</p>
               </article>)}
             </div>
-            <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">Explore detailed services <ArrowUpRight size={16}/></Link>
+            <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore detailed services <ArrowUpRight size={16}/></Link>
           </div>
         </section>
 
         <section id="selected-work" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">03 · Selected work</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Work shaped around different needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">A selection of websites and digital concepts across community, hospitality, fashion, education, local services and retail.</p></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">Explore all projects <ArrowUpRight size={16}/></Link></div>
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">03 · Selected work</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Work shaped around different needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#B7CAE4]">A selection of websites and digital concepts across community, hospitality, fashion, education, local services and retail.</p></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore all projects <ArrowUpRight size={16}/></Link></div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project)=><article key={project.name} className="group overflow-hidden rounded-3xl border border-[#E5EAF0] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
-                <div className="relative overflow-hidden bg-[#EAF1F7]"><Image src={project.image} alt={project.illustrativeImage ? project.category+" illustrative photograph" : project.name+" project preview"} width={900} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#102744]">{project.type}</span></div>
-                <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#0878C8]">{project.category}</p><h3 className="mt-3 text-xl font-bold text-[#102744]">{project.name}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{project.description}</p>{project.url?<a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0878C8]">{project.type==="Website prototype"?"Explore website preview":"Visit live project"} <ArrowUpRight size={16}/></a>:<span className="mt-5 inline-flex text-sm font-semibold text-slate-500">Concept preview · Coming soon</span>}</div>
+              {projects.map((project)=><article key={project.name} className="group overflow-hidden rounded-3xl border border-[#375573] bg-[#102B4F] shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
+                <div className="relative overflow-hidden bg-[#102B4F]"><Image src={project.image} alt={project.illustrativeImage ? project.category+" illustrative photograph" : project.name+" project preview"} width={900} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-4 top-4 rounded-full border border-white/70 bg-[#07182F]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F5F8FC]">{project.type}</span></div>
+                <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#8BD8FF]">{project.category}</p><h3 className="mt-3 text-xl font-bold text-[#F5F8FC]">{project.name}</h3><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{project.description}</p>{project.url?<a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8BD8FF]">{project.type==="Website prototype"?"Explore website preview":"Visit live project"} <ArrowUpRight size={16}/></a>:<span className="mt-5 inline-flex text-sm font-semibold text-[#B7CAE4]">Concept preview · Coming soon</span>}</div>
               </article>)}
             </div>
-            <div className="mt-20 border-t border-[#E5EAF0] pt-16">
+            <div className="mt-20 border-t border-[#375573] pt-16">
               <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">Design concepts</p>
-                <h3 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Explore ideas for your business.</h3>
-                <p className="mt-4 text-sm leading-7 text-slate-600">A dedicated collection of independent website concepts across different industries. Open each preview to explore the design direction; these are illustrative concepts, not completed client projects.</p>
+                <p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">Design concepts</p>
+                <h3 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Explore ideas for your business.</h3>
+                <p className="mt-4 text-sm leading-7 text-[#B7CAE4]">A dedicated collection of independent website concepts across different industries. Open each preview to explore the design direction; these are illustrative concepts, not completed client projects.</p>
               </div>
               <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {designConcepts.map((concept)=><article key={concept.name} className="group overflow-hidden rounded-3xl border border-[#DCE5EE] bg-white shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
+                {designConcepts.map((concept)=><article key={concept.name} className="group overflow-hidden rounded-3xl border border-[#375573] bg-[#102B4F] shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
                   <a href={concept.url} target="_blank" rel="noreferrer" className="block">
-                    <div className="relative h-52 overflow-hidden bg-[#EAF1F7]">
+                    <div className="relative h-52 overflow-hidden bg-[#102B4F]">
                       <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75}  src={concept.image} alt={concept.name+" website design concept preview"} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
-                      <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#102744]">Design concept</span>
+                      <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-[#07182F]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F5F8FC]">Design concept</span>
                     </div>
                     <div className="p-6">
-                      <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#0878C8]">{concept.category}</p>
-                      <h4 className="mt-3 text-xl font-bold text-[#102744]">{concept.name}</h4>
-                      <p className="mt-3 text-sm leading-7 text-slate-600">{concept.description}</p>
-                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#0878C8]">Explore design concept <ArrowUpRight size={16}/></span>
+                      <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#8BD8FF]">{concept.category}</p>
+                      <h4 className="mt-3 text-xl font-bold text-[#F5F8FC]">{concept.name}</h4>
+                      <p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{concept.description}</p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Explore design concept <ArrowUpRight size={16}/></span>
                     </div>
                   </a>
                 </article>)}
@@ -146,7 +147,7 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        <section id="approach" className="scroll-mt-32 bg-[#04132D] px-6 py-20 text-white sm:py-24">
+        <section id="approach" className="scroll-mt-32 bg-[#030B1C] px-6 py-20 text-white sm:py-24">
           <div className="mx-auto max-w-7xl">
             <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#75C8FF]">04 · Our approach</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">A clear process. Thoughtful delivery.</h2><p className="mt-4 text-sm leading-7 text-blue-100/65">Good collaboration starts with shared expectations and a practical plan.</p></div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,title,body])=><div key={n} className="border-t border-[#248FEA]/50 pt-5"><p className="text-sm font-bold tracking-[.18em] text-[#67C5FF]">{n}</p><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-3 text-sm leading-7 text-blue-100/65">{body}</p></div>)}</div>
@@ -155,15 +156,15 @@ export default function PortfolioPage() {
 
         <section id="enquire" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0878C8]">05 · Working together</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Let&apos;s make the next step clear.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-slate-600">Tell us what you want to build, improve or grow. We review each enquiry to understand the requested service, business location, project scope and timeline, then confirm a suitable proposal and applicable pricing before work begins.</p><div className="mt-7 space-y-3 text-sm text-slate-600">{["Project scope and deliverables are agreed in writing before commencement.","Pricing is confirmed according to business location and project requirements.","Payment schedule, timelines and any third-party costs are outlined in the proposal."].map(x=><p key={x} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-[#0878C8]" size={17}/>{x}</p>)}</div></div>
-            <div className="rounded-3xl border border-[#E5EAF0] bg-[#F7FAFC] p-8 sm:p-10"><ShieldCheck size={27} className="text-[#0878C8]"/><h3 className="mt-5 text-xl font-bold text-[#102744]">An independent digital studio</h3><p className="mt-3 text-sm leading-7 text-slate-600">Creto Studio currently operates independently during its initial trial period. This portfolio does not present the studio as an incorporated company or imply certifications, partnerships or endorsements that have not been stated.</p><Link href="/packages" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">View service packages & pricing <ArrowUpRight size={16}/></Link></div>
+            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">05 · Working together</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Let&apos;s make the next step clear.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#B7CAE4]">Tell us what you want to build, improve or grow. We review each enquiry to understand the requested service, business location, project scope and timeline, then confirm a suitable proposal and applicable pricing before work begins.</p><div className="mt-7 space-y-3 text-sm text-[#B7CAE4]">{["Project scope and deliverables are agreed in writing before commencement.","Pricing is confirmed according to business location and project requirements.","Payment schedule, timelines and any third-party costs are outlined in the proposal."].map(x=><p key={x} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-[#8BD8FF]" size={17}/>{x}</p>)}</div></div>
+            <div className="rounded-3xl border border-[#375573] bg-[#102B4F] p-8 sm:p-10"><ShieldCheck size={27} className="text-[#8BD8FF]"/><h3 className="mt-5 text-xl font-bold text-[#F5F8FC]">An independent digital studio</h3><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">Creto Studio currently operates independently during its initial trial period. This portfolio does not present the studio as an incorporated company or imply certifications, partnerships or endorsements that have not been stated.</p><Link href="/packages" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">View service packages & pricing <ArrowUpRight size={16}/></Link></div>
           </div>
         </section>
 
         <section className="bg-gradient-to-r from-[#0648B2] via-[#0759D6] to-[#0878E8] px-6 py-16 text-white sm:py-20">
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-7 lg:flex-row lg:items-center"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-blue-100">Have a project in mind?</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Let&apos;s start with a conversation.</h2><p className="mt-4 text-sm leading-7 text-blue-50/85">Share your idea and we&apos;ll help define a practical way forward.</p></div><Link href="/contact?source=portfolio" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0759D6]">Start an enquiry <ArrowUpRight size={17}/></Link></div>
+          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-7 lg:flex-row lg:items-center"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-blue-100">Have a project in mind?</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">Let&apos;s start with a conversation.</h2><p className="mt-4 text-sm leading-7 text-blue-50/85">Share your idea and we&apos;ll help define a practical way forward.</p></div><Link href="/contact?source=portfolio" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#102B4F] px-7 py-3.5 text-sm font-bold text-[#8BD8FF]">Start an enquiry <ArrowUpRight size={17}/></Link></div>
         </section>
-      </main>
+      <ContentGuide page="portfolio"/></main>
       <MarketingFooter />
     </div>
   );

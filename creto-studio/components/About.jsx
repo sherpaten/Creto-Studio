@@ -51,7 +51,7 @@ export default function About() {
   ];
 
   return (
-    <section ref={sectionRef} id="about" className="relative pt-28 pb-24 sm:pt-40 sm:pb-32 bg-[#011032] overflow-hidden">
+    <section ref={sectionRef} id="about" className="relative pt-28 pb-24 sm:pt-40 sm:pb-32 bg-[#030B1C] overflow-hidden">
       <motion.div
         style={{ y: bgY }}
         className="absolute w-64 h-64 sm:w-[32rem] sm:h-[32rem] rounded-full blur-3xl opacity-20 -right-24 sm:-right-40 top-10 sm:top-20 gradient-vibrant"

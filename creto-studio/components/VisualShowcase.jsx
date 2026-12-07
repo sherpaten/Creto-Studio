@@ -40,7 +40,7 @@ const visuals = [
 
 export default function VisualShowcase() {
   return (
-    <section className="relative overflow-hidden bg-[#04132D] py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[#030B1C] py-24 sm:py-32">
       <div className="pointer-events-none absolute right-0 top-16 h-96 w-96 rounded-full bg-[#0759D6]/15 blur-[110px]" />
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 max-w-3xl sm:mb-16">
@@ -64,7 +64,7 @@ export default function VisualShowcase() {
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#03112A] via-[#03112A]/55 to-[#03112A]/5" />
               <div className="flex h-full min-h-[330px] flex-col justify-between p-6 sm:p-8 lg:min-h-[360px]">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-white/20 bg-[#061A3B]/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9DDEFF] backdrop-blur">{item.category}</span>
+                  <span className="rounded-full border border-white/20 bg-[#07182F]/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9DDEFF] backdrop-blur">{item.category}</span>
                   <span className="creto-story-number text-4xl font-semibold text-white/80">{item.number}</span>
                 </div>
                 <div className="max-w-xl">

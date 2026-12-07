@@ -9,7 +9,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="creto-process relative overflow-hidden bg-[#011032] py-24 sm:py-32">
+    <section id="process" className="creto-process relative overflow-hidden bg-[#030B1C] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14 max-w-4xl">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#79ABCF]">How we work</p>

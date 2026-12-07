@@ -80,8 +80,8 @@ export default function Hero() {
   }
 
   return (
-    <section ref={heroRef} data-creto-motion="hero" onPointerMove={moveLight} onPointerLeave={() => lightOpacity.set(0)} onPointerCancel={() => lightOpacity.set(0)} className="creto-premium-hero relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#04132D] pt-24 sm:pt-28">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(0,91,220,.30),transparent_45%),radial-gradient(ellipse_at_85%_72%,rgba(0,190,255,.12),transparent_38%),linear-gradient(120deg,#04132D_0%,#061D46_58%,#03112A_100%)]" />
+    <section ref={heroRef} data-creto-motion="hero" onPointerMove={moveLight} onPointerLeave={() => lightOpacity.set(0)} onPointerCancel={() => lightOpacity.set(0)} className="creto-premium-hero relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#030B1C] pt-24 sm:pt-28">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(0,91,220,.30),transparent_45%),radial-gradient(ellipse_at_85%_72%,rgba(0,190,255,.12),transparent_38%),linear-gradient(120deg,#030B1C_0%,#07182F_58%,#030B1C_100%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(93,177,255,.22) 1px, transparent 1px),linear-gradient(90deg,rgba(93,177,255,.22) 1px,transparent 1px)", backgroundSize: "64px 64px", maskImage: "linear-gradient(to bottom,black,transparent 90%)" }} />
       <motion.div aria-hidden="true" data-creto-motion-light className="pointer-events-none absolute left-0 top-0" style={{ x: glowX, y: glowY, opacity: glowOpacity }}>
         <div className="h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(circle, rgba(32,185,255,.16) 0%, rgba(7,89,214,.08) 35%, transparent 70%)" }} />

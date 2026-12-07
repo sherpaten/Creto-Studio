@@ -1,3 +1,4 @@
+import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -20,7 +21,7 @@ export const metadata = pageMetadata({
 
 function HomeCallout() {
   return (
-    <section className="creto-premium-callout relative overflow-hidden bg-[#04132D] px-6 py-24 text-white sm:py-32">
+    <section className="creto-premium-callout relative overflow-hidden bg-[#030B1C] px-6 py-24 text-white sm:py-32">
       <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[#36A9FF]/20 bg-[#0878E8]/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
         <div>
@@ -39,7 +40,7 @@ function HomeCallout() {
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#04132D]">
+    <div className="min-h-screen bg-[#030B1C]">
       <Navbar />
       <main>
         <Hero />
@@ -49,6 +50,7 @@ export default function Page() {
         <DesignShowcase />
         <Projects />
         <Process />
+        <ContentGuide page="home" />
         <HomeCallout />
       </main>
       <MarketingFooter />
