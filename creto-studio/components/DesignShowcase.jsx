@@ -67,10 +67,10 @@ export default function DesignShowcase() {
             <DepthArticle
               key={design.name}
               index={index}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#0B1D38] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition-colors duration-300 hover:border-[#20B9FF]/40"
+              className="creto-premium-card group overflow-hidden rounded-3xl border border-white/10 bg-[#0B1D38] shadow-[0_24px_70px_rgba(0,0,0,.22)] transition-colors duration-300 hover:border-[#20B9FF]/40"
             >
               <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the ${design.name} website design concept preview`} className="block">
-                <div className="relative aspect-[1.55/1] overflow-hidden bg-[#102744]">
+                <div className="creto-concept-mockup"><div className="creto-browser-bar"><span className="creto-browser-dots"><i/><i/><i/></span><span>CONCEPT / 0{index+1}</span><span>↗</span></div><div className="relative aspect-[1.55/1] overflow-hidden rounded-b-xl bg-[#102744]">
                   <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75} 
                     src={design.image}
                     alt={`${design.name} website design concept preview`}
@@ -84,7 +84,7 @@ export default function DesignShowcase() {
                   <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur transition group-hover:bg-[#0878E8]">
                     <ArrowUpRight size={18} />
                   </span>
-                </div>
+                </div></div>
                 <div className="p-6 sm:p-7">
                   <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#75C8FF]">{design.category}</p>
                   <h3 className="mt-3 text-xl font-bold text-white">{design.name}</h3>

@@ -155,9 +155,9 @@ function ProjectCard({ project, detailed }) {
   const leave = () => { depth.reset(); setHovering(false); };
   const destination = project.url || "/contact";
   return (
-    <motion.div data-creto-motion="card" variants={fadeUp} style={depth.style} whileHover={reduced ? undefined : { y: -4 }} onPointerEnter={(event) => { if (!reduced && allowsPointerMotion(event)) setHovering(true); }} onPointerLeave={leave} onPointerCancel={leave} onPointerMove={depth.move} className={`group relative overflow-hidden rounded-3xl border bg-white shadow-[0_18px_50px_rgba(15,35,60,.09)] transition-colors hover:border-[#168BFF]/45 ${project.featured ? "border-[#168BFF]/45" : "border-[#E5EAF0]"}`}>
-      <Link href={destination} target={project.url ? "_blank" : undefined} rel={project.url ? "noreferrer" : undefined} aria-label={project.url ? `Visit the ${project.title} website` : `Discuss a project like ${project.title} with Creto Studio`} className="block">
-        <div className="relative overflow-hidden">
+    <motion.div data-creto-motion="card" variants={fadeUp} style={depth.style} whileHover={reduced ? undefined : { y: -4 }} onPointerEnter={(event) => { if (!reduced && allowsPointerMotion(event)) setHovering(true); }} onPointerLeave={leave} onPointerCancel={leave} onPointerMove={depth.move} className={`group relative overflow-hidden rounded-3xl border bg-white shadow-[0_18px_50px_rgba(15,35,60,.09)] transition-colors hover:border-[#168BFF]/45 ${project.featured ? "border-[#168BFF]/45 md:col-span-2 xl:col-span-3 creto-featured-project" : "border-[#E5EAF0]"}`}>
+      <Link href={destination} target={project.url ? "_blank" : undefined} rel={project.url ? "noreferrer" : undefined} aria-label={project.url ? `Visit the ${project.title} website` : `Discuss a project like ${project.title} with Creto Studio`} className={project.featured ? "grid items-center lg:grid-cols-[1.18fr_.82fr]" : "block"}>
+        <div className={project.featured ? "creto-featured-image relative overflow-hidden" : "relative overflow-hidden"}>
           {project.externalPreview ? (
             <Image width={900} height={600} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={75}  src={project.image} alt={`${project.title} website design concept preview`} loading="lazy" className="h-56 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] sm:h-64" />
           ) : (
@@ -169,9 +169,9 @@ function ProjectCard({ project, detailed }) {
           {project.status && <span className="absolute right-4 top-4 rounded-full border border-white/70 bg-[#102744]/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-white backdrop-blur">{project.status}</span>}
           {hovering && !reduced && <motion.span initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} style={{ position: "absolute", left: 0, top: 0, x: depth.x, y: depth.y, translateX: "-50%", translateY: "-50%" }} className="pointer-events-none z-10 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-bold text-[#061A3B] shadow-xl">{project.action || "Discuss a similar project"}</motion.span>}
         </div>
-        <div className="p-6 sm:p-7">
+        <div className={project.featured ? "p-7 sm:p-10 lg:p-12" : "p-6 sm:p-7"}>
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#0878C8]">{project.category}</p>
-          <div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold text-[#102744]">{project.title}</h3>{project.url ? <ExternalLink size={18} className="mt-1 shrink-0 text-[#0878C8] transition group-hover:-translate-y-1 group-hover:translate-x-1" /> : <ArrowUpRight size={19} className="mt-1 shrink-0 text-[#65C9FF] transition group-hover:-translate-y-1 group-hover:translate-x-1" />}</div>
+          <div className="flex items-start justify-between gap-3"><h3 className={project.featured ? "text-3xl font-bold leading-tight text-[#102744] sm:text-4xl" : "text-xl font-bold text-[#102744]"}>{project.title}</h3>{project.url ? <ExternalLink size={18} className="mt-1 shrink-0 text-[#0878C8] transition group-hover:-translate-y-1 group-hover:translate-x-1" /> : <ArrowUpRight size={19} className="mt-1 shrink-0 text-[#65C9FF] transition group-hover:-translate-y-1 group-hover:translate-x-1" />}</div>
           <p className="mt-3 text-sm leading-7 text-slate-600">{project.summary}</p>
           {detailed && <div className="mt-5 border-t border-slate-200 pt-5">
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#0878C8]">Project focus</p>

@@ -37,7 +37,7 @@ function canRenderWebGL() {
   }
 }
 
-const headline = ["Digital Products.", "Built for What's Next."];
+const headline = ["Digital products.", "Built for what’s next."];
 
 export default function Hero() {
   const [showHero3D, setShowHero3D] = useState(false);
@@ -80,7 +80,7 @@ export default function Hero() {
   }
 
   return (
-    <section ref={heroRef} data-creto-motion="hero" onPointerMove={moveLight} onPointerLeave={() => lightOpacity.set(0)} onPointerCancel={() => lightOpacity.set(0)} className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#04132D] pt-24 sm:pt-28">
+    <section ref={heroRef} data-creto-motion="hero" onPointerMove={moveLight} onPointerLeave={() => lightOpacity.set(0)} onPointerCancel={() => lightOpacity.set(0)} className="creto-premium-hero relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#04132D] pt-24 sm:pt-28">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_18%,rgba(0,91,220,.30),transparent_45%),radial-gradient(ellipse_at_85%_72%,rgba(0,190,255,.12),transparent_38%),linear-gradient(120deg,#04132D_0%,#061D46_58%,#03112A_100%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(93,177,255,.22) 1px, transparent 1px),linear-gradient(90deg,rgba(93,177,255,.22) 1px,transparent 1px)", backgroundSize: "64px 64px", maskImage: "linear-gradient(to bottom,black,transparent 90%)" }} />
       <motion.div aria-hidden="true" data-creto-motion-light className="pointer-events-none absolute left-0 top-0" style={{ x: glowX, y: glowY, opacity: glowOpacity }}>
@@ -92,13 +92,13 @@ export default function Hero() {
         {showHero3D && <HeroGraphicsBoundary><Hero3D className="h-full w-full" /></HeroGraphicsBoundary>}
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-10 lg:grid-cols-[.95fr_1.05fr] lg:px-8 lg:py-24">
         <div className="max-w-3xl">
           <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-[#43B9FF]/25 bg-[#0A2A58]/65 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-[#8BD8FF] sm:mb-7 sm:px-4 sm:text-xs sm:tracking-[.23em]">
             <Sparkles size={14} className="shrink-0 text-[#16B9FF]" /> Your vision, our innovation
           </div>
 
-          <h1 className="max-w-4xl text-[clamp(2.65rem,10.8vw,4.25rem)] font-bold leading-[1.04] tracking-[-.055em] text-white sm:text-6xl lg:text-[5.15rem]">
+          <h1 className="creto-display max-w-4xl text-[clamp(2.8rem,10vw,4.5rem)] font-bold leading-[.99] tracking-[-.065em] text-white sm:text-6xl lg:text-[clamp(4rem,5.5vw,6rem)]">
             {headline.map((line, i) => (
               <span key={line} className={i === 1 ? "block bg-gradient-to-r from-[#168BFF] via-[#20B9FF] to-[#A5E8FF] bg-clip-text text-transparent" : "block"}>
                 {line}
@@ -111,7 +111,7 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <Link href="/contact" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_34px_rgba(0,111,255,.28)] transition hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(0,160,255,.35)] sm:w-auto sm:px-7 sm:py-4">
+            <Link href="/contact" className="creto-primary-button group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_34px_rgba(0,111,255,.28)] transition hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(0,160,255,.35)] sm:w-auto sm:px-7 sm:py-4">
               Start a project <ArrowRight size={17} className="transition group-hover:translate-x-1" />
             </Link>
             <Link href="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.04] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#39BFFF]/60 hover:bg-white/[.08] sm:w-auto sm:px-7 sm:py-4">
@@ -132,23 +132,23 @@ export default function Hero() {
           )}
         </div>
 
-        <div className="relative hidden min-h-[430px] items-center justify-center lg:flex">
-          <div className="absolute h-[360px] w-[360px] rounded-full border border-[#27B7FF]/25 shadow-[0_0_90px_rgba(0,119,255,.12)]" />
-          <div className="absolute h-[290px] w-[290px] rounded-full border border-dashed border-[#54C7FF]/30" />
-          <div className="absolute h-[220px] w-[220px] rounded-full bg-gradient-to-br from-[#0878E8]/25 to-[#13D4F5]/10 blur-2xl" />
-          <div className="relative flex h-52 w-52 items-center justify-center rounded-[2.5rem] border border-[#62CFFF]/30 bg-gradient-to-br from-[#0C4EAA]/55 via-[#061E48]/90 to-[#04132D]/90 shadow-[0_30px_100px_rgba(0,120,255,.25)] backdrop-blur-xl">
-            <Image src="/logo.png" alt="Creto Studio logo" width={160} height={107} sizes="160px" loading="lazy" className="w-40 rounded-xl bg-white p-2 shadow-2xl" />
-            <span className="absolute -right-7 top-7 h-3 w-3 rounded-full bg-[#17C7FF] shadow-[0_0_24px_#17C7FF]" />
-            <span className="absolute -bottom-4 left-8 h-2 w-2 rounded-full bg-[#0878E8] shadow-[0_0_20px_#0878E8]" />
-          </div>
-          <div className="absolute right-0 top-12 rounded-2xl border border-white/10 bg-[#071D43]/80 px-4 py-3 shadow-xl backdrop-blur-xl">
-            <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#6CCEFF]">Our focus</p>
-            <p className="mt-1 text-sm font-semibold text-white">Ideas into impact.</p>
-          </div>
-          <div className="absolute bottom-10 left-0 rounded-2xl border border-white/10 bg-[#071D43]/80 px-4 py-3 shadow-xl backdrop-blur-xl">
-            <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#6CCEFF]">Built around you</p>
-            <p className="mt-1 text-sm font-semibold text-white">Design · Build · Grow</p>
-          </div>
+        <div className="creto-hero-stage relative mx-auto w-full max-w-[620px]" data-creto-premium="hero-stage">
+          <div aria-hidden="true" className="creto-stage-orbit" />
+          <div className="creto-stage-top"><span><i/> CRETO / DIGITAL STUDIO</span><span>01 — EXPLORE</span></div>
+          <motion.div style={near} className="creto-stage-content">
+            <div className="creto-device-browser">
+              <div className="creto-browser-bar"><span className="creto-browser-dots"><i/><i/><i/></span><span>DESIGN CONCEPT / 01</span><span>↗</span></div>
+              <div className="relative aspect-[1.62/1] overflow-hidden rounded-b-xl bg-[#102744]">
+                <Image src="/design-concepts/ohana-cafe.webp" alt="Ohana Cafe independent website design concept" fill sizes="(max-width: 1023px) 90vw, 40vw" quality={78} className="object-cover object-top" />
+              </div>
+            </div>
+            <div aria-hidden="true" className="creto-device-phone">
+              <div className="creto-phone-notch"/>
+              <div className="creto-phone-content"><span>CRETO</span><div className="creto-phone-art"><i/><i/><i/></div><b>Ideas into<br/>impact.</b><div className="creto-phone-line"/><div className="creto-phone-line short"/><div className="creto-phone-cta">DESIGN / BUILD</div></div>
+            </div>
+          </motion.div>
+          <div className="creto-stage-label"><span className="creto-stage-dot"/><div><strong>Designed to connect.</strong><small>Web · Mobile · Digital products</small></div></div>
+          <div className="creto-stage-bottom"><span>INDEPENDENT DESIGN CONCEPT</span><Link href="/portfolio">Explore portfolio <ArrowRight size={14}/></Link></div>
         </div>
       </div>
 
