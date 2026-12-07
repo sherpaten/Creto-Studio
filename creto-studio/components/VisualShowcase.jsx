@@ -45,13 +45,13 @@ export default function VisualShowcase() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mb-12 max-w-3xl sm:mb-16">
           <p className="mb-4 text-xs font-bold uppercase tracking-[.25em] text-[#6DCBFF]">A little more visual</p>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Technology should feel <span className="bg-gradient-to-r from-[#168BFF] to-[#8BE1FF] bg-clip-text text-transparent">human.</span></h2>
+          <h2 className="creto-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-6xl">Technology should feel <span className="bg-gradient-to-r from-[#168BFF] to-[#8BE1FF] bg-clip-text text-transparent">human.</span></h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-blue-100/65 sm:text-lg">A glimpse of the creative energy behind the websites, products and digital experiences we help bring to life.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {visuals.map((item) => (
-            <article key={item.number} className={`group relative isolate min-h-[330px] overflow-hidden rounded-3xl border border-white/10 bg-[#0A2148] ${item.layout} ${item.number === "03" ? "lg:min-h-[390px]" : ""}`}>
+            <article key={item.number} className={`creto-story-panel creto-premium-card group relative isolate min-h-[330px] overflow-hidden rounded-3xl border border-white/10 bg-[#0A2148] ${item.layout} ${item.number === "03" ? "lg:min-h-[390px]" : ""}`}>
               <Image
                 src={item.image}
                 alt={item.alt}
@@ -65,7 +65,7 @@ export default function VisualShowcase() {
               <div className="flex h-full min-h-[330px] flex-col justify-between p-6 sm:p-8 lg:min-h-[360px]">
                 <div className="flex items-center justify-between">
                   <span className="rounded-full border border-white/20 bg-[#061A3B]/55 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9DDEFF] backdrop-blur">{item.category}</span>
-                  <span className="text-sm font-semibold text-white/65">{item.number}</span>
+                  <span className="creto-story-number text-4xl font-semibold text-white/80">{item.number}</span>
                 </div>
                 <div className="max-w-xl">
                   <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl">{item.title}</h3>

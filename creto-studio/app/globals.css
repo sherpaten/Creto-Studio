@@ -99,3 +99,21 @@ img, video, canvas, svg { max-width: 100%; }
 @keyframes creto-stage-float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-10px)}}
 @keyframes creto-phone-float{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-12px)}}
 @media (max-width:639px){.creto-hero-stage{padding:12px;border-radius:20px}.creto-stage-top,.creto-stage-bottom{font-size:8px;letter-spacing:.035em}.creto-device-phone{border-radius:13px;padding:3px}.creto-phone-content{border-radius:10px}.creto-stage-label{padding:8px 10px}.creto-stage-label small{font-size:9px}.creto-stage-bottom a{font-size:10px}.creto-featured-image{padding:10px}}
+
+/* Premium finish: scoped conversion, narrative and shared brand surfaces. */
+.creto-eyebrow{font-size:10px;font-weight:650;letter-spacing:.18em;color:#9ddeff}
+.creto-enquiry-panel{background:radial-gradient(ellipse at top right,rgba(8,120,232,.17),transparent 48%),#0d1a2e;border-color:#75c8ff38;box-shadow:0 25px 70px #020c2255,inset 0 1px #ffffff0c}
+.creto-enquiry-header{padding-bottom:24px;border-bottom:1px solid #75c8ff30}
+.creto-enquiry-panel input:not([type=checkbox]):not([type=hidden]),.creto-enquiry-panel textarea,.creto-enquiry-panel select{border-color:#75c8ff35}
+.creto-price-panel{background:linear-gradient(135deg,#f3f8fd,#e6f2fb)}
+.creto-package-card{box-shadow:0 16px 40px #00000022;transition:box-shadow .25s,border-color .25s,transform .25s}
+.creto-package-highlight{box-shadow:0 0 0 1px #20b9ff70,0 18px 45px #0878e82e}
+.creto-process{background:radial-gradient(ellipse at 12% 0%,#0d3266,transparent 65%),#011032}
+.creto-process-track{position:relative}
+.creto-process-card{background:linear-gradient(145deg,#102f57,#091c39);border-color:#75c8ff38;box-shadow:0 15px 35px #0002}
+.creto-step-number{color:#79cfff;letter-spacing:-.06em;font-weight:650}
+.creto-story-number{letter-spacing:-.08em;font-weight:650}
+.creto-finish-footer{box-shadow:inset 0 3px 0 #0878e8}
+.creto-finish-footer a:focus-visible,.creto-package-card a:focus-visible,.creto-package-card button:focus-visible{outline:2px solid #0878e8;outline-offset:3px}
+@media(min-width:1024px){.creto-process-track::before{content:"";position:absolute;left:3%;right:3%;top:55px;height:1px;background:linear-gradient(90deg,transparent,#20b9ff80,transparent);pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.creto-story-panel,.creto-package-card{animation:none!important;transition:none!important}}
