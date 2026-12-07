@@ -24,6 +24,7 @@ export default function Contact() {
   const currency=params.get("currency");
   const price=params.get("price");
   if(selected){
+   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the package query only after hydration; no server-side window access.
    setPackageContext([selected,market==="nepal"?"Nepal market":"International market",currency&&price?currency+" "+price:""].filter(Boolean).join(" · "));
    const capability=selected.includes("Website")?"Web Development":selected==="Social Media Management"?"Social Media Management":selected==="Video Editing & Content Creation"?"Video Editing & Content Creation":"SEO & Digital Marketing";
    setForm(current=>({...current,capability}));
@@ -56,7 +57,7 @@ export default function Contact() {
   <div className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-[#0759D6]/15 blur-[110px]"/>
   <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{once:true}} className="relative mx-auto max-w-7xl px-6">
    <div className="relative mb-16 overflow-hidden rounded-3xl border border-white/10 px-6 py-16 text-center sm:px-10"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=85" alt="Bright modern creative studio workspace" loading="eager" className="absolute inset-0 h-full w-full object-cover opacity-30"/><div className="absolute inset-0 bg-gradient-to-b from-[#080F1E]/75 via-[#080F1E]/80 to-[#080F1E]"/><div className="relative">
-    <span className="mb-6 inline-block rounded-full border border-[#2A9EFF]/25 bg-[#0878E8]/10 px-4 py-1.5 text-xs uppercase tracking-[.2em] text-[#79CFFF]">Let's talk about your next project</span>
+    <span className="mb-6 inline-block rounded-full border border-[#2A9EFF]/25 bg-[#0878E8]/10 px-4 py-1.5 text-xs uppercase tracking-[.2em] text-[#79CFFF]">Let&apos;s talk about your next project</span>
     <h1 className="mx-auto mb-5 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">Good work starts with a conversation.</h1>
     <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">Whether you have a detailed brief or just an early idea, tell us what you’re looking to create. We’ll help you find a clear and practical way forward.</p>
    </div></div>

@@ -12,6 +12,7 @@ export default function TechWorldIntro() {
     // Skip the full-screen intro on phones so the actual page is immediately
     // visible and no animation delays the mobile Largest Contentful Paint.
     if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Check the browser-only motion and screen-size preferences after hydration.
       setHidden(true);
       return;
     }

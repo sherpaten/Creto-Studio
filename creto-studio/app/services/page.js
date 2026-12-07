@@ -130,7 +130,7 @@ export default function ServicesPage() {
             <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#C5DCEB] bg-white p-7 sm:flex-row sm:items-center sm:p-9">
               <div>
                 <h3 className="text-xl font-semibold text-[#102744]">Your project could be next.</h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let's explore what a useful, well-built solution could look like.</p>
+                <p className="mt-2 text-sm leading-7 text-slate-600">Share your idea and let&apos;s explore what a useful, well-built solution could look like.</p>
               </div>
               <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0878E8]">Discuss your project <ArrowUpRight size={16} /></Link>
             </div>
@@ -157,7 +157,7 @@ export default function ServicesPage() {
         <section className="border-t border-white/10 bg-[#07152B] py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-6 lg:flex-row lg:items-center lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Let's talk</p>
+              <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Let&apos;s talk</p>
               <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Not sure where to start?</h2>
               <p className="mt-4 text-base leading-8 text-blue-100/70">Tell us what you are trying to achieve. We will help you identify a sensible starting point and the right capabilities for your project.</p>
             </div>

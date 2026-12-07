@@ -13,6 +13,7 @@ export default function CustomCursor() {
   const springY = useSpring(y, { stiffness: 500, damping: 40 });
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Detect the client pointer capability only after hydration.
     setIsTouch(window.matchMedia("(pointer: coarse)").matches);
 
     const move = (e) => {
