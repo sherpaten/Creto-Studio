@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { existsSync } from "node:fs";
@@ -83,9 +84,12 @@ function getDesigns() {
   )];
 }
 
-export default function DesignShowcase() {
-  const designs = getDesigns();
-  return <section id="design-showcase" data-creto-design-concepts className="bg-transparent px-6 py-16 sm:py-24 lg:px-8">
+export default function DesignShowcase({ preview = false }) {
+  const allDesigns = getDesigns();
+  // Homepage selection spans software, commerce and mobile design.
+  const featured = ["Nexora", "Lunara", "Foodly"];
+  const designs = preview ? featured.map(name => allDesigns.find(design => design.name === name)).filter(Boolean) : allDesigns;
+  return <section id="design-showcase" data-creto-design-concepts className="scroll-mt-28 bg-transparent px-6 py-16 sm:py-24 lg:px-8">
     <div className="mx-auto max-w-7xl">
       <div className="mb-9 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Independent design concepts</p>
@@ -105,6 +109,7 @@ export default function DesignShowcase() {
           <a href={design.url || design.image} target="_blank" rel="noreferrer" aria-label={design.url ? `Explore ${design.name} concept` : `Enlarge ${design.name} concept image`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0759D6]">{design.url ? <>Explore concept <ArrowUpRight size={16} aria-hidden="true"/></> : <>View design <Maximize2 size={16} aria-hidden="true"/></>}</a>
         </article>)}
       </div>
+      {preview && <div className="mt-9 flex justify-center"><Link href="/projects#design-showcase" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0878E8]">View all design concepts <ArrowUpRight size={16} aria-hidden="true"/></Link></div>}
     </div>
   </section>;
 }
