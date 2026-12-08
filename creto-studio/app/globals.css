@@ -266,3 +266,81 @@ h1,h2,h3,h4,h5,h6{font-weight:650}
 .creto-fluid-page .creto-process-track:before{opacity:.28}
 .creto-fluid-page a:focus-visible,.creto-fluid-page button:focus-visible,.creto-fluid-page summary:focus-visible{outline:2px solid #0759d6;outline-offset:3px}
 @media(max-width:639px){.creto-fluid-page .creto-section-divider{height:16px}.creto-fluid-page .creto-divider-ribbon{height:22px}}
+
+/* Signature cards — Fluid Blue glass + interactive project previews.
+   Keep the existing responsive grids, service labels and content intact. */
+.creto-fluid-page :is(.creto-compact-card,.creto-process-card,.creto-enquiry-panel),
+.creto-package-v2-card:not(.creto-package-v2-dark),
+.creto-fluid-page #about .grid > .group,
+.creto-fluid-page #contact .grid > .rounded-xl,
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]){
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(252,250,246,.86) 58%,rgba(218,239,252,.78));
+  border-color:#c0d7e8;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px #102b4f0d;
+}
+.creto-fluid-page :is(.creto-compact-card,.creto-process-card,.creto-enquiry-panel),
+.creto-package-v2-card:not(.creto-package-v2-dark),
+.creto-fluid-page #about .grid > .group,
+.creto-fluid-page #contact .grid > .rounded-xl{
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.creto-fluid-page .creto-compact-card:after{opacity:.22}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]){
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border:1px solid #c0d7e8;
+  border-radius:20px;
+  padding:16px;
+  box-shadow:inset 0 1px 0 #fff,0 10px 30px #102b4f12;
+}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) [class~="aspect-[16/10]"]{
+  border-radius:12px;
+  background:#e6f1f8;
+}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) img{
+  transform-origin:center;
+  transition:transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) a svg,
+.creto-fluid-page .creto-read-link svg{
+  flex-shrink:0;
+  transition:transform .25s ease;
+}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) > a:last-child{align-self:flex-start}
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo]) > a:last-child{margin-top:auto;padding-top:12px}
+.creto-fluid-page :is(.creto-compact-card,.creto-process-card,[data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]),
+.creto-package-v2-card{
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease;
+}
+.creto-fluid-page :is(.creto-compact-card,.creto-process-card,[data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]):focus-within,
+.creto-package-v2-card:not(.creto-package-v2-dark):focus-within{
+  border-color:#75b7e8;
+  box-shadow:inset 0 1px 0 #fff,0 12px 32px #0759d61a;
+}
+.creto-fluid-page .creto-enquiry-panel:focus-within{border-color:#75b7e8}
+.creto-package-v2-card.creto-package-v2-featured:not(.creto-package-v2-dark){border-color:#168bff;box-shadow:0 14px 38px #0759d62b}
+.creto-package-v2-card.creto-package-v2-dark:focus-within{border-color:#75c8ff}
+@media(min-width:640px){
+  .creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]){padding:20px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .creto-fluid-page :is(.creto-compact-card,.creto-process-card,[data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]):hover,
+  .creto-package-v2-card:hover{
+    transform:translateY(-4px);
+    border-color:#75b7e8;
+    box-shadow:0 16px 36px #0759d61c;
+  }
+  .creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]):hover img{transform:scale(1.035)}
+  .creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) a:hover svg,
+  .creto-fluid-page .creto-read-link:hover svg{transform:translate(2px,-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .creto-fluid-page :is(.creto-compact-card,.creto-process-card,[data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]),
+  .creto-package-v2-card,
+  .creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) img{
+    transition:none!important;
+    transform:none!important;
+  }
+}
