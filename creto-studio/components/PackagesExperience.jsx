@@ -3,7 +3,7 @@
 import SectionDivider from "@/components/SectionDivider";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp, Globe2, MapPin, MonitorSmartphone, Share2, Sparkles, Target, Video, Zap, LayoutGrid, Rocket, Laptop, Layers3, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp, MapPin, MonitorSmartphone, Share2, Sparkles, Target, Video, Zap, LayoutGrid, Rocket, Laptop, Layers3, ShieldCheck } from "lucide-react";
 import { markets } from "@/lib/packages";
 
 const faqs = [
@@ -68,7 +68,7 @@ export default function PackagesExperience() {
   const comparison = market.packages;
   const visible = comparison.filter(item=>filter==="all" || packageStyles[item.id].filter===filter);
 
-  return <>
+  return (<>
     <section className="creto-package-atmosphere relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-6 sm:pt-36 sm:pb-20">
       <div className="creto-package-background" aria-hidden="true"/>
       <div className="relative mx-auto max-w-7xl">
