@@ -29,7 +29,7 @@ export default function Contact() {
   const item=region.packages.find(p=>p.name===selected);
   if(!item)return;
   // Use the published package catalogue, never a price supplied in the URL.
-  const context=[item.name,region.label+" market",region.currency+" "+item.price,item.unit].join(" · ");
+  const context=[item.name,region.label+" market",region.currency+" "+item.price,item.unit,...(item.breakdown || []).map(part=>part.label+": "+region.currency+" "+part.amount)].join(" · ");
   // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the package query after hydration.
   setPackageContext(context);
   const capability=item.id==="starter-website"||item.id==="business-website"?"Web Development":item.id==="social-media"?"Social Media Management":item.id==="video-content"?"Video Editing & Content Creation":"SEO & Digital Marketing";

@@ -127,7 +127,7 @@ export const contentGuides = {
       ],
       [
         "Ongoing marketing",
-        "Agree content deliverables, publishing channels, measurement and any separate advertising budget."
+        "Agree content deliverables, publishing channels and measurement. Nepal Social Media Management includes a defined Meta ad budget; other advertising spend is agreed separately."
       ],
       [
         "Custom requirements",
@@ -312,7 +312,7 @@ export const contentGuides = {
       ],
       [
         "Performance review",
-        "Evaluate useful indicators and adjust content; paid advertising budgets are agreed separately."
+        "Evaluate useful indicators and adjust content. The Nepal Social Media Management package includes a Meta ad budget; other advertising spend is agreed separately."
       ]
     ]
   ]
