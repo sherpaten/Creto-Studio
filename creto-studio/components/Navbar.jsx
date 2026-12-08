@@ -7,6 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Music, Music2 } from "lucide-react";
 import MagneticButton from "./MagneticButton";
+import GlassWave from "./GlassWave";
 import { useSound } from "./SoundProvider";
 
 const links = [
@@ -56,7 +57,8 @@ export default function Navbar() {
   return (
     <>
       <header data-creto-navbar className={`fixed inset-x-0 top-0 z-[70] border-b border-[#E5DED3] transition-shadow ${open ? "bg-[#FCFAF6]" : "bg-[#FCFAF6]"} ${scrolled && !open ? "shadow-[0_10px_35px_rgba(5,11,24,.10)]" : ""}`}>
-        <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <GlassWave />
+        <nav className="relative mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="Creto Studio home" onClick={() => setOpen(false)} className="shrink-0">
             <Image src="/logo.png" alt="Creto Studio" width={144} height={96} priority sizes="144px" className="h-12 w-auto object-contain mix-blend-multiply" />
           </Link>
