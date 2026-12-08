@@ -24,7 +24,7 @@ const projects = [
     action: "Explore website preview",
   },
   {
-    image: null,
+    image: "/project-previews/customize-ans.webp",
     title: "Customize Ans",
     category: "Custom Fashion · Wearable Art",
     summary: "A creative fashion website for transforming customer-provided garments into unique, personal expressions through hand painting, patchwork, embroidery and other custom techniques.",
@@ -69,7 +69,7 @@ const demoProjects = [
     category: "E-commerce platform",
     summary: "A storefront concept for brands that need a polished way to present products, organise collections and guide shoppers from discovery to checkout. The preview includes sample products and a demo shopping journey.",
     focus: "Product catalogue · Shopping bag · Demo checkout",
-    image: null,
+    image: "/project-previews/commerce.webp",
     url: "https://creto-commerce-demo.vercel.app/",
   },
   {
@@ -87,7 +87,7 @@ const demoProjects = [
     category: "Business dashboard",
     summary: "A central workspace concept that brings business information into one view. Explore sample performance indicators, operational records and workflow-focused dashboard layouts.",
     focus: "Operations dashboard · Sample data · Workflow tools",
-    image: null,
+    image: "/project-previews/operations.webp",
     url: "https://creto-operations.vercel.app/",
   },
   {
@@ -104,7 +104,7 @@ const demoProjects = [
 
 function ProjectCard({ project, detailed = false }) {
   return <article data-creto-project-card className="creto-work-card min-w-0 border-t border-[#375573] pt-5">
-    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#07182F]"><Image src={project.image} alt={project.title + " project preview"} fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-contain"/></div> : <div className="creto-work-placeholder flex aspect-[16/10] items-end rounded-md border border-[#375573] bg-[#07182F] p-5"><div><p className="text-xs font-semibold text-[#8BD8FF]">{project.status || "Website example"}</p><p className="mt-2 text-xl font-semibold text-white">{project.title}</p></div></div>}
+    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#07182F]"><Image src={project.image} alt={project.title + " project preview"} unoptimized fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-contain"/></div> : null}
     <p className="mt-5 text-xs font-semibold text-[#8BD8FF]">{project.status || "Published website"} · {project.category}</p>
     <h3 className="mt-2 text-xl font-semibold text-white">{project.title}</h3>
     <p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{project.summary}</p>
@@ -123,18 +123,18 @@ export default function Projects({ detailed = false }) {
         <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#8BD8FF]">Selected work</p><h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">{detailed ? "Websites and client work" : "Explore our work."}</h2><p className="mt-4 text-base leading-7 text-[#B7CAE4]">Published website examples and client solutions. Prototypes and independent demos are identified separately; a published link does not imply a commissioned engagement.</p></div>
         {!detailed && <Link href="/projects" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-[#375573] px-5 py-3 text-sm font-semibold text-white">View all projects <ArrowUpRight size={16}/></Link>}
       </div>
-      {!detailed ? <div className="grid gap-8 md:grid-cols-3">{[websites[0],client,websites[1]].map(project=><ProjectCard key={project.title} project={project}/>)}</div> : <>
+      {!detailed ? <div className="grid gap-8 md:grid-cols-3">{websites.filter(project=>project.image).slice(0,3).map(project=><ProjectCard key={project.title} project={project}/>)}</div> : <>
         <div className="mb-12 border-l-2 border-[#0759D6] bg-[#07182F] p-6 sm:p-9" data-creto-client-work>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#8BD8FF]">Client work · Membership solution</p>
           <h3 className="mt-3 text-2xl font-semibold text-white">RipTides Grill &amp; Bar</h3>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#B7CAE4]">A membership system developed for the restaurant, including member registration, secure sign-in, account management and staff QR verification. The separate restaurant website is a prototype, not the commissioned website or a claim of completed integration.</p>
-          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Explore website prototype <ArrowUpRight size={16}/></a>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#B7CAE4]">A membership system developed for the restaurant, including member registration, secure sign-in, account management and staff QR verification. The linked restaurant website is operated separately and is not presented as a Creto-built website. A public membership screenshot is not currently available.</p>
+          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Visit restaurant website (external) <ArrowUpRight size={16}/></a>
         </div>
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">{websites.map(project=><ProjectCard key={project.title} project={project} detailed/>)}</div>
         <section id="product-lab" className="mt-20 border-t border-[#375573] pt-12">
           <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-wider text-[#8BD8FF]">Product Lab</p><h3 className="mt-3 text-3xl font-semibold text-white">Experiments and interactive demos</h3><p className="mt-4 text-sm leading-7 text-[#B7CAE4]">Studio-built demonstrations, not client commissions. Preview interfaces use sample content and workflows; live payments and backend integrations are not represented as production-ready.</p></div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {demoProjects.map(project=><article key={project.title} data-creto-product-demo className="border-t border-[#375573] py-5"><p className="text-xs font-semibold text-[#8BD8FF]">{project.category} · {project.platform}</p><h4 className="mt-3 text-xl font-semibold text-white">{project.title}</h4><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{project.summary}</p><p className="mt-3 text-xs text-[#B7CAE4]">{project.focus}</p><a href={project.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Open demo <ArrowUpRight size={16}/></a></article>)}
+            {demoProjects.map(project=><article key={project.title} data-creto-product-demo className="border-t border-[#375573] py-5">{project.image && <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-md bg-[#07182F]"><Image src={project.image} alt={project.title+" actual demo interface preview"} fill unoptimized sizes="(max-width: 768px) 90vw, 50vw" className="object-contain"/></div>}<p className="text-xs font-semibold text-[#8BD8FF]">{project.category} · {project.platform}</p><h4 className="mt-3 text-xl font-semibold text-white">{project.title}</h4><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{project.summary}</p><p className="mt-3 text-xs text-[#B7CAE4]">{project.focus}</p><a href={project.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Open demo <ArrowUpRight size={16}/></a></article>)}
             <ProjectCard project={store} detailed/>
           </div>
         </section>
