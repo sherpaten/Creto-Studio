@@ -1,9 +1,12 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
-const designs = [
+const manusDesigns = [
   {
     name: "Ohana Cafe",
+    service: "Website Development",
     category: "Restaurant · Hospitality",
     description: "A warm, editorial restaurant experience with premium food imagery, clear menu discovery and reservation-focused calls to action.",
     url: "https://ohanacafe-adavqb8h.manus.space",
@@ -11,6 +14,7 @@ const designs = [
   },
   {
     name: "West Coast Contractors",
+    service: "Website Development",
     category: "Construction · Home services",
     description: "A confident service-business layout built around trust, clear service information, credibility signals and quote enquiries.",
     url: "https://westcoastroof-f2ybqgfv.manus.space",
@@ -18,6 +22,7 @@ const designs = [
   },
   {
     name: "Chef's Choice",
+    service: "Website Development",
     category: "Business website",
     description: "A tailored website concept designed around the identity and needs of an established real-world business.",
     url: "https://chefschoice-dc8k2ikd.manus.space",
@@ -25,17 +30,81 @@ const designs = [
   },
 ];
 
+const visualDesigns = [
+  {
+    "name": "Nexora",
+    "service": "AI & Software Solutions",
+    "category": "Workflow automation · Business software",
+    "description": "An automation platform concept with workflow navigation, a business dashboard and an assistant interface.",
+    "image": "/design-concepts/nexora.webp"
+  },
+  {
+    "name": "Lunara",
+    "service": "E-Commerce Development",
+    "category": "Skincare · Online retail",
+    "description": "A skincare storefront concept with product photography, collection navigation and a curated product catalogue.",
+    "image": "/design-concepts/lunara.webp"
+  },
+  {
+    "name": "Design Systems Studio",
+    "service": "UI/UX Design",
+    "category": "Product design · Design systems",
+    "description": "A product workspace concept combining research, interface prototyping and a reusable component library.",
+    "image": "/design-concepts/design-systems-studio.webp"
+  },
+  {
+    "name": "GrowthSignal",
+    "service": "SEO & Digital Marketing",
+    "category": "Search · Campaign analytics",
+    "description": "A reporting dashboard concept for search visibility, keyword tracking and digital campaign monitoring.",
+    "image": "/design-concepts/growthsignal.webp"
+  },
+  {
+    "name": "SocialManage",
+    "service": "Social Media Management",
+    "category": "Content planning · Meta campaigns",
+    "description": "A social media workspace concept with a content calendar, campaign overview and illustrative engagement metrics.",
+    "image": "/design-concepts/socialmanage.webp"
+  },
+  {
+    "name": "Foodly",
+    "service": "Mobile App Development",
+    "category": "Food ordering · Delivery tracking",
+    "description": "A mobile product concept showing restaurant discovery, ordering journeys and delivery tracking interfaces.",
+    "image": "/design-concepts/foodly.webp"
+  }
+];
+
+// Images are checked during rendering so an incomplete asset upload never creates broken previews.
+// Local concept images become visible automatically on the next build once committed under public/design-concepts.
+function getDesigns() {
+  return [...manusDesigns, ...visualDesigns.filter(design =>
+    existsSync(join(process.cwd(), "public", design.image.slice(1)))
+  )];
+}
 
 export default function DesignShowcase() {
+  const designs = getDesigns();
   return <section id="design-showcase" data-creto-design-concepts className="bg-transparent px-6 py-16 sm:py-24 lg:px-8">
     <div className="mx-auto max-w-7xl">
-      <div className="mb-9 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Independent design concepts</p><h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-5xl">Design explorations.</h2><p className="mt-5 text-base leading-7 text-[#405673]">Independent design explorations by Creto Studio, created using Manus. These are demonstration concepts, not commissioned client projects, official business websites or endorsements.</p></div>
-      <div className="grid gap-8 md:grid-cols-3">{designs.map(design=><article key={design.name} className="min-w-0 border-t border-[#CFDCE9] pt-4">
-        <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the independent ${design.name} design concept`} className="block">
-          <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image unoptimized src={design.image} alt={design.name+" independent design concept preview"} fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-cover object-top"/></div>
-          <p className="mt-4 text-xs font-semibold text-[#0759D6]">Independent concept · {design.category}</p><h3 className="mt-2 text-xl font-semibold text-[#102744]">{design.name}</h3><p className="mt-3 text-sm leading-7 text-[#405673]">{design.description}</p><span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Explore concept <ArrowUpRight size={16}/></span>
-        </a>
-      </article>)}</div>
+      <div className="mb-9 max-w-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Independent design concepts</p>
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-5xl">Design explorations.</h2>
+        <p className="mt-5 text-base leading-7 text-[#405673]">Explore design concepts across our services. These are independent visual studies, not commissioned client projects, official business websites, live products or endorsements. Dashboard figures and other example content are illustrative, not actual client results.</p>
+      </div>
+      <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {designs.map(design=><article key={design.name} data-creto-design-service={design.service} className="flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
+          <a href={design.url || design.image} target="_blank" rel="noreferrer" aria-label={design.url ? `Open the independent ${design.name} design concept` : `View full-size ${design.name} concept image`} className="block rounded-md">
+            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image unoptimized src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain"/></div>
+          </a>
+          <span className="mt-4 w-fit rounded-md border border-[#BBD8ED] bg-[#E6F3FB] px-3 py-1.5 text-xs font-semibold text-[#0759D6]">{design.service}</span>
+          <h3 className="mt-3 text-xl font-semibold text-[#102744]">{design.name}</h3>
+          <p className="mt-2 text-xs font-medium text-[#405673]">{design.category}</p>
+          <p className="mt-3 flex-1 text-sm leading-7 text-[#405673]">{design.description}</p>
+          <p className="mt-3 text-xs text-[#526278]">{design.url ? "Independent website concept · Created using Manus" : "Independent visual mockup · Illustrative content"}</p>
+          <a href={design.url || design.image} target="_blank" rel="noreferrer" aria-label={design.url ? `Explore ${design.name} concept` : `Enlarge ${design.name} concept image`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0759D6]">{design.url ? <>Explore concept <ArrowUpRight size={16} aria-hidden="true"/></> : <>View design <Maximize2 size={16} aria-hidden="true"/></>}</a>
+        </article>)}
+      </div>
     </div>
   </section>;
 }
