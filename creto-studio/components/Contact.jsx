@@ -28,11 +28,12 @@ export default function Contact() {
   const service=params.get("service");
   const timeline=params.get("timeline");
   const budget=params.get("budget");
-  const selectedNeeds=params.getAll("need").filter(need=>needs.includes(need));
+  const selectedNeeds=[...new Set(params.getAll("need").filter(need=>needs.includes(need)))];
+  const selectedService=Object.hasOwn(serviceOptions,service||"")?serviceOptions[service]:"";
   const brief=[timelines.includes(timeline)?"Timeline: "+timeline:"",budgets.includes(budget)?"Budget: "+budget:"",selectedNeeds.length?"Additional requirements: "+selectedNeeds.join(", "):""].filter(Boolean).join("\n");
-  if(Object.hasOwn(serviceOptions,service||"")||brief){
+  if(selectedService||brief){
    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore non-personal brief options from the enquiry URL.
-   setForm(current=>({...current,capability:serviceOptions[service]||current.capability,message:brief?brief+"\n\nProject details: ":current.message}));
+   setForm(current=>({...current,capability:selectedService||current.capability,message:brief?brief+"\n\nProject details: ":current.message}));
   }
   const selected=params.get("package");
   const market=params.get("market");
