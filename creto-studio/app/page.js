@@ -46,7 +46,7 @@ export default function Page() {
         <ServicesGrid />
         <Projects />
         <SectionDivider variant="particles" animated />
-        <DesignShowcase />
+        <DesignShowcase preview />
         <Process />
         <ContentGuide page="home" />
         <SectionDivider variant="ribbon" animated />
