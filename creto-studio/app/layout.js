@@ -52,6 +52,7 @@ export default function RootLayout({ children }) {
           ]
         }) }} />
         <SoundProvider>
+          <a href="#main-content" className="creto-skip-link">Skip to main content</a>
           <ScrollProgress />
           <RouteMotion />
           {children}
