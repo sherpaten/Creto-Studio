@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
@@ -23,6 +23,8 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef(null);
+  const drawer = useRef(null);
   const pathname = usePathname();
   const { musicMuted, toggleMusic } = useSound();
 
@@ -38,13 +40,25 @@ export default function Navbar() {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const trigger = menuButton.current;
+    const panel = drawer.current;
+    const focusables = () => Array.from(panel?.querySelectorAll("a[href], button:not([disabled]), [tabindex=\"0\"]") || []);
+    focusables()[0]?.focus();
     const onKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key === "Tab") {
+        const elements = focusables();
+        const first = elements[0], last = elements.at(-1);
+        if (!first) return;
+        if (event.shiftKey && (document.activeElement === first || !panel?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || !panel?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
     };
   }, [open]);
 
@@ -85,6 +99,7 @@ export default function Navbar() {
             </MagneticButton>
             <button
               type="button"
+              ref={menuButton}
               onClick={() => setOpen(true)}
               aria-label="Open navigation"
               aria-expanded={open}
@@ -99,6 +114,7 @@ export default function Navbar() {
 
       {open && typeof document !== "undefined" && createPortal(
         <div
+          ref={drawer}
           id="creto-mobile-navigation"
           role="dialog"
           aria-modal="true"
