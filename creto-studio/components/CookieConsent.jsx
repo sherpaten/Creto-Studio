@@ -23,6 +23,7 @@ export function CookieSettingsButton() {
 export default function CookieConsent() {
   const [choice, setChoice] = useState(null);
   const [open, setOpen] = useState(false);
+  const [storageError, setStorageError] = useState(false);
   useEffect(() => {
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
@@ -36,8 +37,8 @@ export default function CookieConsent() {
   }, []);
   function save(next) {
     try { localStorage.setItem(key, next); } catch {
-      if (choice === "allow" && next === "reject") { window.location.reload(); return; }
-      if (next === "allow") { setOpen(false); return; }
+      setStorageError(true);
+      return;
     }
     if (choice === "allow" && next === "reject") { window.location.reload(); return; }
     setChoice(next);
@@ -48,6 +49,7 @@ export default function CookieConsent() {
   return <aside aria-label="Optional tracking preferences" className="creto-consent-panel fixed bottom-24 left-3 right-3 z-[90] rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-4 text-[#102744] shadow-xl sm:bottom-6 sm:left-16 sm:right-auto sm:max-w-md sm:p-5">
     <h2 className="text-lg font-semibold">Your privacy choices</h2>
     <p className="mt-2 text-sm leading-6 text-[#405673]">We use necessary website functions and can enable optional analytics and marketing tags with your permission. You can change your choice any time. <Link href="/policies/cookies" className="font-semibold text-[#0759D6] underline">Cookie policy</Link></p>
+    {storageError && <p role="alert" className="mt-2 text-xs text-[#405673]">Your browser could not save this choice. Clear site data or enable site storage and try again.</p>}
     {choice === "allow" && <p className="mt-2 text-xs text-[#405673]">Rejecting optional tracking reloads this page.</p>}
     <div className="mt-4 flex flex-wrap gap-2">
       <button type="button" onClick={() => save("reject")} className="min-h-11 flex-1 rounded-xl border border-[#0759D6] px-4 py-2 text-sm font-semibold text-[#0759D6]">Reject optional</button>
