@@ -32,7 +32,7 @@ export default function AboutPage() {
         accent="built around your ambition."
         description="We bring strategy, design and engineering together to turn business ideas into useful digital experiences. From a first website to a custom platform, we help organisations make thoughtful decisions and move forward with confidence."
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="relative overflow-hidden bg-transparent py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:px-8">
             <div>
