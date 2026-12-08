@@ -21,7 +21,7 @@ export default async function PolicyPage({ params }) {
   const policy = policyContent[slug];
   return <div className="min-h-screen creto-fluid-page">
     <Navbar />
-    <main className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pt-36">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pt-36">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[#405673]"><Link href="/" className="text-[#0759D6] hover:underline">Home</Link><span aria-hidden="true"> / </span><span aria-current="page">{policy.title}</span></nav>
       <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#0759D6]">Creto Studio · Business policies</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#102744] sm:text-5xl">{policy.title}</h1>
