@@ -104,34 +104,34 @@ export default function PackagesExperience() {
         </div>
       </div>
     </section>
-    <div aria-hidden="true" className="creto-package-to-navy"/>
+    <div aria-hidden="true" className="creto-package-to-fluid"/>
       <SectionDivider variant="metal" />
 
-      <section className="border-y border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
+      <section className="border-y border-[#CFDCE9] bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Find the right fit</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Compare the packages at a glance.</h2><p className="mt-4 text-sm leading-7 text-blue-100/65">A quick overview of how each option supports a different part of your digital presence.</p></div>
-          <div className="mt-9 overflow-x-auto rounded-2xl border border-white/10">
+          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Find the right fit</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">Compare the packages at a glance.</h2><p className="mt-4 text-sm leading-7 text-[#405673]">A quick overview of how each option supports a different part of your digital presence.</p></div>
+          <div className="mt-9 overflow-x-auto rounded-2xl border border-[#CFDCE9]">
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-              <thead className="bg-white/[.06]"><tr><th className="p-4 font-semibold text-white">Package</th>{comparison.map(p=><th key={p.id} className="p-4 font-semibold text-white">{p.name}</th>)}</tr></thead>
-              <tbody className="divide-y divide-white/10 bg-[#09172B]">
-                <tr><th className="p-4 font-medium text-blue-100/60">Price</th>{comparison.map(p=><td key={p.id} className="p-4 font-semibold text-[#8DD8FF]">{market.currency} {p.price}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-blue-100/60">Meta ad budget</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.breakdown ? market.currency+" "+p.breakdown[1].amount+" included" : "Not included"}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-blue-100/60">Billing</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.unit}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-blue-100/60">Main focus</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.category}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-blue-100/60">Best for</th>{comparison.map(p=><td key={p.id} className="max-w-[190px] p-4 text-xs leading-6 text-blue-100/60">{p.best}</td>)}</tr>
+              <thead className="bg-white/75"><tr><th className="p-4 font-semibold text-[#102744]">Package</th>{comparison.map(p=><th key={p.id} className="p-4 font-semibold text-[#102744]">{p.name}</th>)}</tr></thead>
+              <tbody className="divide-y divide-white/10 bg-[#FCFAF6]">
+                <tr><th className="p-4 font-medium text-[#405673]">Price</th>{comparison.map(p=><td key={p.id} className="p-4 font-semibold text-[#0759D6]">{market.currency} {p.price}</td>)}</tr>
+                <tr><th className="p-4 font-medium text-[#405673]">Meta ad budget</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.breakdown ? market.currency+" "+p.breakdown[1].amount+" included" : "Not included"}</td>)}</tr>
+                <tr><th className="p-4 font-medium text-[#405673]">Billing</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.unit}</td>)}</tr>
+                <tr><th className="p-4 font-medium text-[#405673]">Main focus</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.category}</td>)}</tr>
+                <tr><th className="p-4 font-medium text-[#405673]">Best for</th>{comparison.map(p=><td key={p.id} className="max-w-[190px] p-4 text-xs leading-6 text-[#405673]">{p.best}</td>)}</tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-blue-100/40">Scroll horizontally to compare all five packages on smaller screens.</p>
+          <p className="mt-3 text-xs text-[#405673]">Scroll horizontally to compare all five packages on smaller screens.</p>
         </div>
       </section>
 
-      <section className="bg-[#07182F] px-6 py-16 text-[#F5F8FC] sm:py-20">
+      <section className="bg-transparent px-6 py-16 text-[#102744] sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">Why work with Creto</p><h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Good work. Clear communication. A partner invested in your next step.</h2><p className="mt-5 text-sm leading-7 text-[#B7CAE4]">We bring design, development and creative services together, with a focus on the outcomes that matter to your business.</p><Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF] hover:text-[#0878E8]">Get to know Creto Studio <ArrowUpRight size={16}/></Link></div>
+            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Why work with Creto</p><h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">Good work. Clear communication. A partner invested in your next step.</h2><p className="mt-5 text-sm leading-7 text-[#405673]">We bring design, development and creative services together, with a focus on the outcomes that matter to your business.</p><Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#0759D6] hover:text-[#0878E8]">Get to know Creto Studio <ArrowUpRight size={16}/></Link></div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {[{icon:MonitorSmartphone,title:"Designed for real use",text:"Responsive experiences that work across devices and make it easier for customers to engage."},{icon:Zap,title:"Practical delivery",text:"A defined scope, clear deliverables and a process that keeps the project moving."},{icon:Sparkles,title:"Creative thinking",text:"Visual direction and content shaped to communicate your brand with consistency."},{icon:MapPin,title:"A collaborative partner",text:"Direct communication to understand your context, priorities and requirements."}].map(({icon:Icon,title,text})=><div key={title} className="rounded-2xl border border-[#375573] bg-[#102B4F] p-6"><Icon size={22} className="text-[#8BD8FF]"/><h3 className="mt-4 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#B7CAE4]">{text}</p></div>)}
+              {[{icon:MonitorSmartphone,title:"Designed for real use",text:"Responsive experiences that work across devices and make it easier for customers to engage."},{icon:Zap,title:"Practical delivery",text:"A defined scope, clear deliverables and a process that keeps the project moving."},{icon:Sparkles,title:"Creative thinking",text:"Visual direction and content shaped to communicate your brand with consistency."},{icon:MapPin,title:"A collaborative partner",text:"Direct communication to understand your context, priorities and requirements."}].map(({icon:Icon,title,text})=><div key={title} className="rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-6"><Icon size={22} className="text-[#0759D6]"/><h3 className="mt-4 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#405673]">{text}</p></div>)}
             </div>
           </div>
         </div>
@@ -139,34 +139,34 @@ export default function PackagesExperience() {
 
       <SectionDivider variant="metal" />
 
-      <section className="bg-[#030B1C] px-6 py-16 sm:py-20">
+      <section className="bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">A straightforward process</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">From first conversation to launch.</h2></div>
+          <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">A straightforward process</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">From first conversation to launch.</h2></div>
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {[["01","Choose your direction","Explore the packages and identify the service that fits your goals."],["02","Tell us about your business","Share your location, project requirements and the outcomes you have in mind."],["03","Confirm the proposal","We review the scope, confirm the applicable regional pricing and outline next steps."],["04","Create and grow","Once approved, we begin the agreed work and keep you updated as it progresses."]].map(([n,title,text])=><div key={n} className="border-t border-[#248FEA]/50 pt-5"><p className="text-sm font-bold tracking-[.18em] text-[#67C5FF]">{n}</p><h3 className="mt-4 text-lg font-semibold text-white">{title}</h3><p className="mt-3 text-sm leading-7 text-blue-100/60">{text}</p></div>)}
+            {[["01","Choose your direction","Explore the packages and identify the service that fits your goals."],["02","Tell us about your business","Share your location, project requirements and the outcomes you have in mind."],["03","Confirm the proposal","We review the scope, confirm the applicable regional pricing and outline next steps."],["04","Create and grow","Once approved, we begin the agreed work and keep you updated as it progresses."]].map(([n,title,text])=><div key={n} className="border-t border-[#248FEA]/50 pt-5"><p className="text-sm font-bold tracking-[.18em] text-[#0759D6]">{n}</p><h3 className="mt-4 text-lg font-semibold text-[#102744]">{title}</h3><p className="mt-3 text-sm leading-7 text-[#405673]">{text}</p></div>)}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
+      <section className="border-y border-[#CFDCE9] bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.75fr_1.25fr]">
-          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Good to know</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">A clear scope makes a better project.</h2><p className="mt-5 text-sm leading-7 text-blue-100/65">Before work begins, we confirm the deliverables, timeline, payment schedule and any project-specific requirements in writing.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Good to know</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">A clear scope makes a better project.</h2><p className="mt-5 text-sm leading-7 text-[#405673]">Before work begins, we confirm the deliverables, timeline, payment schedule and any project-specific requirements in writing.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {["Website packages are one-time project fees; monthly marketing packages are billed in advance.","Domain registration, hosting and third-party subscriptions are excluded unless specifically quoted.","Nepal Social Media Management includes NPR 20,000 in Meta ad spend. International Social Media Management and Digital Growth exclude paid advertising unless separately agreed.","Clients provide required brand assets, content and video footage unless otherwise agreed.","Included revisions and monthly deliverables are limited to the package scope.","Additional features, requests or out-of-scope work are quoted separately."].map((text,i)=><div key={i} className="flex gap-3 rounded-xl border border-white/10 bg-white/[.035] p-4 text-sm leading-6 text-blue-100/65"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#67C5FF]"/>{text}</div>)}
+            {["Website packages are one-time project fees; monthly marketing packages are billed in advance.","Domain registration, hosting and third-party subscriptions are excluded unless specifically quoted.","Nepal Social Media Management includes NPR 20,000 in Meta ad spend. International Social Media Management and Digital Growth exclude paid advertising unless separately agreed.","Clients provide required brand assets, content and video footage unless otherwise agreed.","Included revisions and monthly deliverables are limited to the package scope.","Additional features, requests or out-of-scope work are quoted separately."].map((text,i)=><div key={i} className="flex gap-3 rounded-xl border border-[#CFDCE9] bg-white/75 p-4 text-sm leading-6 text-[#405673]"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#0759D6]"/>{text}</div>)}
           </div>
         </div>
       </section>
 
       <SectionDivider variant="particles" />
 
-      <section className="bg-[#030B1C] px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Frequently asked questions</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">A few things you may be wondering.</h2></div><div className="mt-9 space-y-3">{faqs.map(([q,a],i)=><details key={q} className="group rounded-2xl border border-white/10 bg-[#09172B] p-5 open:border-[#258FEA]/40"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-white"><span className="flex items-center gap-3"><CircleHelp size={17} className="shrink-0 text-[#78CCFF]"/>{q}</span><ChevronDown size={18} className="shrink-0 text-blue-100/50 transition group-open:rotate-180"/></summary><p className="mt-4 pl-8 text-sm leading-7 text-blue-100/65">{a}</p></details>)}</div></div>
+      <section className="bg-transparent px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Frequently asked questions</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">A few things you may be wondering.</h2></div><div className="mt-9 space-y-3">{faqs.map(([q,a],i)=><details key={q} className="group rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-5 open:border-[#258FEA]/40"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#102744]"><span className="flex items-center gap-3"><CircleHelp size={17} className="shrink-0 text-[#0759D6]"/>{q}</span><ChevronDown size={18} className="shrink-0 text-[#405673] transition group-open:rotate-180"/></summary><p className="mt-4 pl-8 text-sm leading-7 text-[#405673]">{a}</p></details>)}</div></div>
       </section>
 
-      <section className="border-y border-[#258FEA]/20 bg-[#030B1C] px-6 py-16 sm:py-20">
+      <section className="border-y border-[#258FEA]/20 bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-9 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Regional pricing policy</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Clear regional pricing. Confirmed before you commit.</h2><p className="mt-5 text-sm leading-7 text-blue-100/65">Creto Studio offers region-based service packages. Nepal pricing is exclusively intended for eligible Nepal-based clients. International pricing applies to clients based outside Nepal. Final pricing is confirmed according to the client&apos;s business location and project requirements.</p></div>
-          <div className="rounded-3xl border border-white/10 bg-white/[.04] p-7 sm:p-9"><div className="flex items-start gap-4"><div className="rounded-xl bg-[#0878E8]/20 p-3 text-[#80D2FF]"><MapPin size={22}/></div><div><h3 className="text-lg font-semibold text-white">We confirm your business location during enquiry.</h3><p className="mt-3 text-sm leading-7 text-blue-100/65">Selecting a market helps you view the relevant price list, but it does not automatically determine eligibility. Our team confirms your business location and project details before issuing a final quotation.</p></div></div><p className="mt-6 border-t border-white/10 pt-5 text-xs leading-6 text-blue-100/40">The applicable market is based on your business location, not simply the currency or market option selected on this page.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Regional pricing policy</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">Clear regional pricing. Confirmed before you commit.</h2><p className="mt-5 text-sm leading-7 text-[#405673]">Creto Studio offers region-based service packages. Nepal pricing is exclusively intended for eligible Nepal-based clients. International pricing applies to clients based outside Nepal. Final pricing is confirmed according to the client&apos;s business location and project requirements.</p></div>
+          <div className="rounded-3xl border border-[#CFDCE9] bg-white/75 p-7 sm:p-9"><div className="flex items-start gap-4"><div className="rounded-xl bg-[#0878E8]/20 p-3 text-[#0759D6]"><MapPin size={22}/></div><div><h3 className="text-lg font-semibold text-[#102744]">We confirm your business location during enquiry.</h3><p className="mt-3 text-sm leading-7 text-[#405673]">Selecting a market helps you view the relevant price list, but it does not automatically determine eligibility. Our team confirms your business location and project details before issuing a final quotation.</p></div></div><p className="mt-6 border-t border-[#CFDCE9] pt-5 text-xs leading-6 text-[#405673]">The applicable market is based on your business location, not simply the currency or market option selected on this page.</p></div>
         </div>
       </section>
 

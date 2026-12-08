@@ -231,3 +231,36 @@ body{color:var(--creto-text)}
 @media(min-width:640px){.creto-package-v2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.creto-package-v2-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.creto-package-v2-grid[data-package-filter="all"]{grid-template-areas:"starter business video" "social business growth";align-items:start}.creto-package-v2-grid[data-package-filter="all"] .creto-package-v2-card{grid-area:var(--package-area)}.creto-package-v2-grid[data-package-filter="all"] .creto-package-v2-featured{align-self:center;padding:30px 24px}.creto-package-v2-featured .creto-package-wave{width:150px;height:95px}}
 @media(prefers-reduced-motion:reduce){.creto-package-market,.creto-package-filter{transition:none}}
+
+/* Fluid Blue — shared continuous brand canvas, with selected navy accents. */
+:root{color-scheme:light;--creto-bg:#fcfaf6;--creto-text:#102744;--creto-surface:#eff7fb;--creto-panel:#fcfaf6;--creto-muted:#405673}
+html,body{background:#fcfaf6;color:#102744}
+body{font-weight:400}
+h1,h2,h3,h4,h5,h6{font-weight:650}
+.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-normal,.font-mono{font-weight:400}
+.creto-fluid-page{color:#102744;isolation:isolate;position:relative;background:radial-gradient(ellipse 90vw 62rem at 100% 9rem,#c6e9fa 0%,transparent 68%),radial-gradient(ellipse 95vw 70rem at 0% 48rem,#d8edf8 0%,transparent 70%),linear-gradient(160deg,#fcfaf6 0%,#edf6fb 34%,#fcfaf6 62%,#e5f2fa 85%,#fcfaf6 100%);overflow:clip}
+.creto-fluid-page main{background:transparent}
+.creto-fluid-page section:not(.creto-package-atmosphere):not([class*="from-[#0648B2]"]){border-color:transparent}
+.creto-fluid-hero{position:relative;isolation:isolate;overflow:hidden;background:transparent;border:0}
+.creto-fluid-hero:before,.creto-fluid-wave:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 95% 22%,#a4ddf466,transparent 56%),linear-gradient(145deg,transparent 52%,#b5e4fa52 52.2%,#dbeef955 68%,transparent 68.2%);border-radius:0 0 48% 0}
+.creto-fluid-wave{isolation:isolate;overflow:hidden}.creto-fluid-wave:before{z-index:0}
+.creto-fluid-page .creto-editorial-feature{box-shadow:0 18px 40px #102b4f16}
+.creto-fluid-page .creto-brand-atmosphere{background:radial-gradient(ellipse at 80% 10%,#b5e4fa77,transparent 72%)}
+.creto-fluid-page .creto-premium-callout,.creto-fluid-page .creto-process,.creto-fluid-page .creto-editorial-guide{background:transparent}
+.creto-fluid-page .creto-compact-card,.creto-fluid-page .creto-process-card,.creto-fluid-page .creto-enquiry-panel{background:linear-gradient(145deg,#fff,#fcfaf6 72%,#eaf4fa);border-color:#cddce9;box-shadow:0 12px 30px #102b4f0d}
+.creto-fluid-page .creto-compact-card{position:relative;isolation:isolate;overflow:hidden}
+.creto-fluid-page .creto-compact-card:after{content:"";position:absolute;right:-25px;bottom:-28px;width:120px;height:75px;border-radius:100% 0 0 0;transform:rotate(-18deg);background:linear-gradient(150deg,#b5e4fa,#00a6e7 75%,#0759d6);opacity:.68;z-index:-1;pointer-events:none}
+.creto-fluid-page .creto-compact-icon{background:#d9f1fb;color:#0759d6;border-color:#c5e4f4}
+.creto-fluid-page .creto-read-link,.creto-fluid-page .creto-eyebrow,.creto-fluid-page .creto-step-number{color:#0759d6}
+.creto-fluid-page .creto-enquiry-header,.creto-fluid-page .creto-enquiry-panel input:not([type=checkbox]):not([type=hidden]),.creto-fluid-page .creto-enquiry-panel textarea,.creto-fluid-page .creto-enquiry-panel select{border-color:#b9cddd}
+.creto-fluid-page .creto-enquiry-panel input,.creto-fluid-page .creto-enquiry-panel select,.creto-fluid-page .creto-enquiry-panel textarea{color:#102744;background-color:#fff}
+.creto-fluid-page .creto-quiet-divider{height:1px;background:linear-gradient(90deg,transparent,#bdd9ea 35%,#bdd9ea 65%,transparent);opacity:.55}
+.creto-fluid-page .creto-section-divider{background:transparent;opacity:.45;height:20px}
+.creto-fluid-page .creto-divider-ribbon{height:30px}
+.creto-fluid-page .creto-concept-mockup{background:#e6f1f8;border:1px solid #cddce9}
+.creto-fluid-page .creto-package-to-fluid{height:36px;background:linear-gradient(to bottom,#f9f7f3,transparent)}
+.creto-fluid-page .creto-finish-footer{color-scheme:dark;background:linear-gradient(150deg,#102b4f,#030b1c 76%);border-top-color:#375573;color:#f5f8fc}
+.creto-fluid-page .creto-finish-footer .font-bold{font-weight:600}
+.creto-fluid-page .creto-process-track:before{opacity:.28}
+.creto-fluid-page a:focus-visible,.creto-fluid-page button:focus-visible,.creto-fluid-page summary:focus-visible{outline:2px solid #0759d6;outline-offset:3px}
+@media(max-width:639px){.creto-fluid-page .creto-section-divider{height:16px}.creto-fluid-page .creto-divider-ribbon{height:22px}}

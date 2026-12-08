@@ -9,12 +9,12 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="creto-process relative overflow-hidden bg-[#030B1C] py-24 sm:py-32">
+    <section id="process" className="creto-process relative overflow-hidden bg-transparent py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14 max-w-4xl">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#79ABCF]">How we work</p>
-          <h2 className="creto-display font-display text-4xl font-bold text-white sm:text-6xl">A clear path from idea to impact.</h2>
-          <p className="mt-5 font-mono text-base leading-relaxed text-[#C7DDF2] sm:text-lg">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#0759D6]">How we work</p>
+          <h2 className="creto-display font-display text-4xl font-bold text-[#102744] sm:text-6xl">A clear path from idea to impact.</h2>
+          <p className="mt-5 font-mono text-base leading-relaxed text-[#405673] sm:text-lg">
             A collaborative process keeps the work focused, transparent, and moving forward.
           </p>
         </div>
@@ -23,16 +23,16 @@ export default function Process() {
           {steps.map(({ number, icon: Icon, title, description }) => (
             <article
               key={number}
-              className="creto-story-panel creto-process-card relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7"
+              className="creto-story-panel creto-process-card relative rounded-2xl border border-[#CFDCE9] bg-white/75 p-6 sm:p-7"
             >
               <div className="mb-7 flex items-center justify-between">
-                <span className="creto-step-number font-display text-5xl font-bold text-[#3DA3FF]">{number}</span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#004ACA]/30 text-[#79ABCF]">
+                <span className="creto-step-number font-display text-5xl font-bold text-[#0759D6]">{number}</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#004ACA]/30 text-[#0759D6]">
                   <Icon size={21} />
                 </span>
               </div>
-              <h3 className="font-display text-xl font-bold text-white">{title}</h3>
-              <p className="mt-3 font-mono text-sm leading-relaxed text-[#C7DDF2]">{description}</p>
+              <h3 className="font-display text-xl font-bold text-[#102744]">{title}</h3>
+              <p className="mt-3 font-mono text-sm leading-relaxed text-[#405673]">{description}</p>
             </article>
           ))}
         </div>

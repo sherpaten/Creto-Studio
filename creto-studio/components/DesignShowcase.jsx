@@ -27,13 +27,13 @@ const designs = [
 
 
 export default function DesignShowcase() {
-  return <section id="design-showcase" data-creto-design-concepts className="bg-[#07182F] px-6 py-16 sm:py-24 lg:px-8">
+  return <section id="design-showcase" data-creto-design-concepts className="bg-transparent px-6 py-16 sm:py-24 lg:px-8">
     <div className="mx-auto max-w-7xl">
-      <div className="mb-9 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#8BD8FF]">Independent design concepts</p><h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">Design explorations.</h2><p className="mt-5 text-base leading-7 text-[#B7CAE4]">Independent design explorations by Creto Studio, created using Manus. These are demonstration concepts, not commissioned client projects, official business websites or endorsements.</p></div>
-      <div className="grid gap-8 md:grid-cols-3">{designs.map(design=><article key={design.name} className="min-w-0 border-t border-[#375573] pt-4">
+      <div className="mb-9 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Independent design concepts</p><h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-5xl">Design explorations.</h2><p className="mt-5 text-base leading-7 text-[#405673]">Independent design explorations by Creto Studio, created using Manus. These are demonstration concepts, not commissioned client projects, official business websites or endorsements.</p></div>
+      <div className="grid gap-8 md:grid-cols-3">{designs.map(design=><article key={design.name} className="min-w-0 border-t border-[#CFDCE9] pt-4">
         <a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open the independent ${design.name} design concept`} className="block">
-          <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#102B4F]"><Image unoptimized src={design.image} alt={design.name+" independent design concept preview"} fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-cover object-top"/></div>
-          <p className="mt-4 text-xs font-semibold text-[#8BD8FF]">Independent concept · {design.category}</p><h3 className="mt-2 text-xl font-semibold text-white">{design.name}</h3><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{design.description}</p><span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Explore concept <ArrowUpRight size={16}/></span>
+          <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image unoptimized src={design.image} alt={design.name+" independent design concept preview"} fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-cover object-top"/></div>
+          <p className="mt-4 text-xs font-semibold text-[#0759D6]">Independent concept · {design.category}</p><h3 className="mt-2 text-xl font-semibold text-[#102744]">{design.name}</h3><p className="mt-3 text-sm leading-7 text-[#405673]">{design.description}</p><span className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Explore concept <ArrowUpRight size={16}/></span>
         </a>
       </article>)}</div>
     </div>

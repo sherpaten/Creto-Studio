@@ -24,7 +24,7 @@ const commitments = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#030B1C]">
+    <div className="min-h-screen creto-fluid-page">
       <Navbar />
       <PageIntro
         eyebrow="ABOUT CRETO STUDIO"
@@ -33,20 +33,20 @@ export default function AboutPage() {
         description="We bring strategy, design and engineering together to turn business ideas into useful digital experiences. From a first website to a custom platform, we help organisations make thoughtful decisions and move forward with confidence."
       />
       <main>
-        <section className="relative overflow-hidden bg-[#030B1C] py-16 sm:py-24">
+        <section className="relative overflow-hidden bg-transparent py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:px-8">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-[#6DCBFF]">Who we are</p>
-              <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">Good technology starts with understanding people.</h2>
-              <p className="mt-6 text-base leading-8 text-blue-100/70">Creto Studio is a digital creative and technology studio based in Nepal. We work across web development, e-commerce, mobile applications, user experience, custom software and digital growth. Our work is grounded in a simple idea: technology should make things clearer, easier and more useful.</p>
-              <p className="mt-4 text-base leading-8 text-blue-100/70">Every organisation has its own goals, customers and constraints. We take time to understand those details, then bring the right mix of creative thinking and technical execution to the project. The result is work shaped around a real purpose—not a one-size-fits-all template.</p>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Who we are</p>
+              <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-[#102744] sm:text-4xl">Good technology starts with understanding people.</h2>
+              <p className="mt-6 text-base leading-8 text-[#405673]">Creto Studio is a digital creative and technology studio based in Nepal. We work across web development, e-commerce, mobile applications, user experience, custom software and digital growth. Our work is grounded in a simple idea: technology should make things clearer, easier and more useful.</p>
+              <p className="mt-4 text-base leading-8 text-[#405673]">Every organisation has its own goals, customers and constraints. We take time to understand those details, then bring the right mix of creative thinking and technical execution to the project. The result is work shaped around a real purpose—not a one-size-fits-all template.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {["Strategy", "Design", "Engineering", "Digital growth"].map((item) => <span key={item} className="rounded-full border border-[#58BFFF]/25 bg-[#0A2148] px-4 py-2 text-xs font-semibold text-blue-100">{item}</span>)}
+                {["Strategy", "Design", "Engineering", "Digital growth"].map((item) => <span key={item} className="rounded-full border border-[#58BFFF]/25 bg-[#FCFAF6] px-4 py-2 text-xs font-semibold text-[#405673]">{item}</span>)}
               </div>
             </div>
             <div className="relative">
               <div className="absolute -inset-4 rounded-[2rem] border border-[#38AFFF]/20" />
-              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-white/10 bg-[#102B4F]">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6]">
                 <Image
                   src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80"
                   alt="A collaborative team working together around a table"
@@ -56,9 +56,9 @@ export default function AboutPage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041126]/65 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/15 bg-[#06152F]/80 p-5 backdrop-blur-md">
-                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[#8DD8FF]">Our point of view</p>
-                  <p className="mt-2 text-lg font-semibold leading-snug text-white">Thoughtful ideas. Practical technology. Work that moves you forward.</p>
+                <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6]/95 p-5 backdrop-blur-md">
+                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0759D6]">Our point of view</p>
+                  <p className="mt-2 text-lg font-semibold leading-snug text-[#102744]">Thoughtful ideas. Practical technology. Work that moves you forward.</p>
                 </div>
               </div>
             </div>
@@ -69,19 +69,19 @@ export default function AboutPage() {
         <About />
 
         <SectionDivider variant="particles" />
-        <section className="relative overflow-hidden bg-[#030B1C] py-20 sm:py-28">
+        <section className="relative overflow-hidden bg-transparent py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-[#6DCBFF]">Working with Creto</p>
-              <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">A clear process, built around collaboration.</h2>
-              <p className="mt-5 text-base leading-8 text-blue-100/70">Good digital work comes from asking the right questions, communicating openly and making considered decisions. We keep you close to the process, explain the choices being made and make the next steps clear.</p>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Working with Creto</p>
+              <h2 className="text-3xl font-bold leading-tight text-[#102744] sm:text-4xl">A clear process, built around collaboration.</h2>
+              <p className="mt-5 text-base leading-8 text-[#405673]">Good digital work comes from asking the right questions, communicating openly and making considered decisions. We keep you close to the process, explain the choices being made and make the next steps clear.</p>
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {commitments.map((item) => (
-                <article key={item.number} className="rounded-2xl border border-white/10 bg-[#07182F] p-6 sm:p-8">
-                  <p className="text-sm font-semibold text-[#63C5FF]">{item.number}</p>
-                  <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-blue-100/65">{item.text}</p>
+                <article key={item.number} className="rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-6 sm:p-8">
+                  <p className="text-sm font-semibold text-[#0759D6]">{item.number}</p>
+                  <h3 className="mt-3 text-xl font-semibold text-[#102744]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#405673]">{item.text}</p>
                 </article>
               ))}
             </div>
@@ -92,12 +92,12 @@ export default function AboutPage() {
         <Team />
 
         <SectionDivider variant="metal" />
-        <section className="bg-[#07182F] py-16 sm:py-20">
+        <section className="bg-transparent py-16 sm:py-20">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#83D4FF]">Let&apos;s build something useful</p>
-              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Have a project in mind?</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100/70">Tell us what you are working towards. We can help you explore the right scope, priorities and next steps.</p>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">Let&apos;s build something useful</p>
+              <h2 className="mt-3 text-2xl font-bold text-[#102744] sm:text-3xl">Have a project in mind?</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#405673]">Tell us what you are working towards. We can help you explore the right scope, priorities and next steps.</p>
             </div>
             <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0878E8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Start a conversation <span aria-hidden="true">↗</span></Link>
           </div>
