@@ -13,6 +13,7 @@ export default function Hero() {
           <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0878E8]">Discuss your project <ArrowRight size={17}/></Link>
           <Link href="/projects" className="inline-flex min-h-12 items-center gap-3 rounded-lg border border-[#CFDCE9] px-6 py-3 text-sm font-semibold text-[#102744] hover:border-[#8BD8FF]">View our work <ArrowUpRight size={17}/></Link>
         </div>
+        <Link href="/estimate" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6] hover:underline">Explore project costs <ArrowUpRight size={16} aria-hidden="true"/></Link>
         <p className="mt-8 border-t border-[#CFDCE9] pt-5 text-sm text-[#405673]">Your vision, our innovation.</p>
       </div>
       <figure className="overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] text-[#17243A]" data-creto-editorial-feature>

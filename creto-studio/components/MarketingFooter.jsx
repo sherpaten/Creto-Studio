@@ -62,6 +62,10 @@ export default function MarketingFooter() {
             <Link href="/projects" className="transition-colors hover:text-[#8BD8FF]">Projects</Link>
             <Link href="/portfolio" className="transition-colors hover:text-[#8BD8FF]">Business portfolio</Link>
             <Link href="/#process" className="transition-colors hover:text-[#8BD8FF]">Our process</Link>
+            <Link href="/estimate" className="transition-colors hover:text-[#8BD8FF]">Project estimator</Link>
+            <Link href="/resources/case-studies" className="transition-colors hover:text-[#8BD8FF]">Case studies</Link>
+            <Link href="/resources/industries" className="transition-colors hover:text-[#8BD8FF]">Industry solutions</Link>
+            <Link href="/resources/insights" className="transition-colors hover:text-[#8BD8FF]">Creto Insights</Link>
             <Link href="/about#team" className="transition-colors hover:text-[#8BD8FF]">Meet the team</Link>
             <Link href="/contact" className="transition-colors hover:text-[#8BD8FF]">Contact</Link>
           </div>

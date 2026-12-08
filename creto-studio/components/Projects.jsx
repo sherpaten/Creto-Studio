@@ -1,4 +1,5 @@
 import SectionDivider from "@/components/SectionDivider";
+import FilterableGrid from "@/components/FilterableGrid";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -20,7 +21,7 @@ const projects = [
     category: "Hospitality · Restaurant Website & Membership",
     summary: "A restaurant website prototype and membership solution, developed to support member registration, sign-in and account management. Integration into the restaurant’s existing website is a separate step.",
     scope: ["Restaurant website and customer information", "Membership registration and secure member login", "Member account, access and membership management"],
-    url: "https://riptidesgrillandbar.com/",
+    url: "https://riptidescocktailsandgrills.com/",
     status: "Website prototype",
     action: "Explore website preview",
   },
@@ -107,7 +108,7 @@ const demoProjects = [
 
 function ProjectCard({ project, detailed = false }) {
   return <article data-creto-project-card className="creto-work-card min-w-0 border-t border-[#CFDCE9] pt-5">
-    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image src={project.image} alt={project.title + " project preview"} unoptimized fill sizes="(max-width: 768px) 90vw, 33vw" quality={75} className="object-contain"/></div> : null}
+    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image src={project.image} alt={project.title + " project preview"} fill sizes="(max-width: 768px) 90vw, (max-width: 1279px) 45vw, 380px" quality={75} className="object-contain"/></div> : null}
     <p className="mt-5 text-xs font-semibold text-[#0759D6]">{project.status || "Published website"} · {project.category}</p>
     <h3 className="mt-2 text-xl font-semibold text-[#102744]">{project.title}</h3>
     <p className="mt-3 text-sm leading-7 text-[#405673]">{project.summary}</p>
@@ -131,10 +132,10 @@ export default function Projects({ detailed = false }) {
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Client work · Membership solution</p>
           <h3 className="mt-3 text-2xl font-semibold text-[#102744]">RipTides Grill &amp; Bar</h3>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#405673]">A membership system developed for the restaurant, including member registration, secure sign-in, account management and staff QR verification. The linked restaurant website is operated separately and is not presented as a Creto-built website. A public membership screenshot is not currently available.</p>
-          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit restaurant website (external) <ArrowUpRight size={16}/></a>
+          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit restaurant website (external) <ArrowUpRight size={16}/></a><Link href="/resources/case-studies/riptides-membership" className="ml-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Read membership case study <ArrowUpRight size={16}/></Link>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">{websites.map(project=><ProjectCard key={project.title} project={project} detailed/>)}</div>
-        <div className="mt-12"><SectionDivider variant="ribbon" /></div>
+        <FilterableGrid label="Filter website projects" gridClass="grid gap-8 md:grid-cols-2 xl:grid-cols-3" items={websites.map(project=>({key:project.title,category:project.category.split(" · ")[0],content:<ProjectCard project={project} detailed/>}))}/>
+        <Link href="/resources/case-studies" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#CFDCE9] bg-white/75 px-5 text-sm font-semibold text-[#0759D6]">Explore project case studies <ArrowUpRight size={16}/></Link><div className="mt-12"><SectionDivider variant="ribbon" /></div>
         <section id="product-lab" className="mt-20 border-t border-[#CFDCE9] pt-12">
           <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Product Lab</p><h3 className="mt-3 text-3xl font-semibold text-[#102744]">Experiments and interactive demos</h3><p className="mt-4 text-sm leading-7 text-[#405673]">Studio-built demonstrations, not client commissions. Preview interfaces use sample content and workflows; live payments and backend integrations are not represented as production-ready.</p></div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -142,7 +143,7 @@ export default function Projects({ detailed = false }) {
               <article key={project.title} data-creto-product-demo className="min-w-0">
                 <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} demo`} className="block rounded-xl">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#07111F]">
-                    <Image src={project.image} alt={project.title + (project.illustrated ? " illustrated interface preview" : " actual demo interface preview")} fill unoptimized sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 290px" className="object-contain"/>
+                    <Image src={project.image} alt={project.title + (project.illustrated ? " illustrated interface preview" : " actual demo interface preview")} fill unoptimized={project.illustrated || undefined} quality={75} sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 290px" className="object-contain"/>
                   </div>
                 </a>
                 <p className="mt-3 text-[11px] font-semibold leading-5 text-[#0759D6]">{project.category} · {project.platform}</p>
@@ -155,7 +156,7 @@ export default function Projects({ detailed = false }) {
             ))}
           </div>
           <article className="creto-compact-card mt-5 flex flex-col items-start gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:p-5">
-            {store.image && <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-[#FCFAF6] sm:w-44"><Image src={store.image} alt={store.title + " concept preview"} fill unoptimized sizes="(max-width: 639px) 90vw, 176px" className="object-contain"/></div>}
+            {store.image && <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-[#FCFAF6] sm:w-44"><Image src={store.image} alt={store.title + " concept preview"} fill quality={75} sizes="(max-width: 639px) 90vw, 176px" className="object-contain"/></div>}
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-[#0759D6]">{store.status} · {store.category}</p>
               <h4 className="mt-1 text-lg font-semibold text-[#102744]">{store.title}</h4>

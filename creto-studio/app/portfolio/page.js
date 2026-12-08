@@ -46,7 +46,7 @@ export default function PortfolioPage() {
   return (
     <div className="min-h-screen creto-fluid-page text-[#102744]">
       <Navbar />
-      <main className="pt-[76px]">
+      <main id="main-content" tabIndex={-1} className="pt-[76px]">
         <section className="relative isolate overflow-hidden bg-transparent px-6 py-20 text-[#102744] sm:py-28">
           <div className="pointer-events-none absolute -right-28 -top-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#0878E8]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-48 left-1/4 -z-10 h-96 w-96 rounded-full bg-[#20B9FF]/10 blur-3xl" />
@@ -108,7 +108,8 @@ export default function PortfolioPage() {
 
         <SectionDivider variant="particles" />
         <div id="selected-work" className="scroll-mt-32">
-          <Projects detailed />
+          <Projects />
+          <div className="mx-auto max-w-7xl px-6"><Link href="/resources/case-studies" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#CFDCE9] bg-white/75 px-5 text-sm font-semibold text-[#0759D6]">Read our project case studies <ArrowUpRight size={16}/></Link></div>
           <SectionDivider variant="metal" />
           <DesignShowcase />
         </div>

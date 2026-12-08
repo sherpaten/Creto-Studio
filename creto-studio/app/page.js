@@ -40,7 +40,7 @@ export default function Page() {
   return (
     <div className="min-h-screen creto-fluid-page">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <SectionDivider variant="metal" animated />
         <ServicesGrid />
@@ -53,7 +53,7 @@ export default function Page() {
         <SectionDivider variant="particles" />
         <ContentGuide page="home" />
         <SectionDivider variant="ribbon" animated />
-        <HomeCallout />
+        <section className="mx-auto max-w-7xl px-6 py-16 sm:py-20"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">From idea to action</p><h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Make the next step clear.</h2><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["Plan your budget","Use our published package prices or request a custom quote.","/estimate"],["Explore case studies","See what selected projects demonstrate, with clear scope and evidence.","/resources/case-studies"],["Find your industry","Explore solutions for restaurants, retailers, education and service businesses.","/resources/industries"],["Read Creto Insights","Practical guides for building and growing a digital presence.","/resources/insights"]].map(([title,desc,href])=><article key={href} className="creto-compact-card flex flex-col rounded-2xl border p-5"><h3 className="text-xl font-semibold text-[#102744]">{title}</h3><p className="mb-4 mt-3 flex-1 text-sm leading-6 text-[#405673]">{desc}</p><Link href={href} className="creto-read-link inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Explore <span className="sr-only">{title}</span><ArrowUpRight size={16} aria-hidden="true"/></Link></article>)}</div></section><SectionDivider variant="metal" /><HomeCallout />
       </main>
       <SectionDivider variant="metal" />
         <MarketingFooter />
