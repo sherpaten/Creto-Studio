@@ -3,14 +3,14 @@
 import { useEffect, useId, useRef } from "react";
 
 // Fixed, deterministic particles keep server and client markup identical.
-const particles = Array.from({ length: 64 }, (_, i) => ({
-  x: i * 18.75 + 5,
+const particles = Array.from({ length: 40 }, (_, i) => ({
+  x: i * 30 + 5,
   y: 36 + Math.sin(i * .71) * 15 + Math.sin(i * 2.17) * 7,
   r: i % 8 === 0 ? 2.6 : i % 3 === 0 ? 1.8 : 1.1,
   opacity: .28 + (i % 7) * .1,
 }));
 
-export default function SectionDivider({ variant = "metal", animated = false }) {
+export default function SectionDivider({ variant = "metal", animated = true }) {
   const ref = useRef(null);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   useEffect(() => {
