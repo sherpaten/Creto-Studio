@@ -6,12 +6,10 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import ServicesGrid from "../components/ServicesGrid";
-import VisualShowcase from "../components/VisualShowcase";
 import Projects from "../components/Projects";
 import DesignShowcase from "../components/DesignShowcase";
 import Process from "../components/Process";
 import MarketingFooter from "../components/MarketingFooter";
-import ScrollStory from "../components/ScrollStory";
 
 export const metadata = pageMetadata({
   "title": "Creto Studio | Web Development, Mobile Apps & Digital Solutions",
@@ -23,7 +21,6 @@ export const metadata = pageMetadata({
 function HomeCallout() {
   return (
     <section className="creto-premium-callout relative overflow-hidden bg-[#030B1C] px-6 py-24 text-white sm:py-32">
-      <div className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border border-[#36A9FF]/20 bg-[#0878E8]/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.24em] text-[#75C8FF]">A better next step starts here</p>
@@ -45,20 +42,14 @@ export default function Page() {
       <Navbar />
       <main>
         <Hero />
-        <ScrollStory />
-        <SectionDivider variant="metal" />
+        <SectionDivider variant="metal" animated />
         <ServicesGrid />
-        <SectionDivider variant="metal" />
-        <VisualShowcase />
-        <SectionDivider variant="particles" />
-        <DesignShowcase />
-        <SectionDivider variant="particles" />
         <Projects />
-        <SectionDivider variant="metal" />
+        <SectionDivider variant="particles" animated />
+        <DesignShowcase />
         <Process />
-        <SectionDivider variant="metal" />
         <ContentGuide page="home" />
-        <SectionDivider variant="ribbon" />
+        <SectionDivider variant="ribbon" animated />
         <HomeCallout />
       </main>
       <SectionDivider variant="metal" />

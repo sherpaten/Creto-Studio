@@ -1,9 +1,10 @@
 import SectionDivider from "@/components/SectionDivider";
 import { serviceContent } from "@/app/services/service-content";
 import ContentGuide from "@/components/ContentGuide";
+import Projects from "@/components/Projects";
+import DesignShowcase from "@/components/DesignShowcase";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowUpRight, CheckCircle2, Code2, ShoppingBag, Smartphone,
   Palette, BrainCircuit, TrendingUp, Share2, Compass, Layers3,
@@ -26,21 +27,6 @@ const services = [
   { title: "AI & Software Solutions", text: "Custom software, AI-enabled applications and practical workflow automation.", Icon: BrainCircuit, group: "Design & technology" },
   { title: "SEO & Digital Marketing", text: "Search optimisation and digital marketing support to improve online visibility.", Icon: TrendingUp, group: "Digital growth" },
   { title: "Social Media Management", text: "Content planning, creative production and consistent social channel support.", Icon: Share2, group: "Digital growth" },
-];
-
-const projects = [
-  { name: "Zero Point Meditation Center", category: "Wellness · Community", description: "A digital home for a meditation community, bringing programmes, teachings, events and membership journeys together.", url: "https://www.zeropointmeditationcenter.org/", image: "/CretoStudio.png", type: "Live project" },
-  { name: "RipTides Grill & Bar", category: "Hospitality · Membership", description: "A restaurant website prototype and membership solution. Integration into the restaurant’s existing website is a separate step.", url: "https://riptidesgrillandbar.com/", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85", type: "Website prototype", illustrativeImage: true },
-  { name: "Customize Ans", category: "Custom Fashion · E-commerce", description: "A creative fashion website showcasing personalised garment transformation, hand painting, patchwork and embroidery.", url: "https://customizeans.vercel.app/", image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=85", type: "Live project", illustrativeImage: true },
-  { name: "E-Learn Platform", category: "Education · Digital Platform", description: "A responsive learning experience designed to make educational content easier to discover and navigate.", url: "https://e-lern.vercel.app/", image: "/E-learn.png", type: "Live project" },
-  { name: "Plumbing Kathmandu", category: "Local Services · Business Website", description: "A service-focused website that presents offerings clearly and helps local customers make enquiries.", url: "https://plumbing-kathmandu.vercel.app/", image: "/plumbing-Kathmandu.png", type: "Live project" },
-  { name: "Shamu Cap Store", category: "Retail · E-commerce Concept", description: "A product-led storefront concept for presenting a focused collection and browsing products.", url: null, image: "/Shamu.png", type: "Concept preview" },
-];
-
-const designConcepts = [
-  { name: "Ohana Cafe", category: "Restaurant · Hospitality", description: "A warm, welcoming cafe website concept exploring how a hospitality brand can present its menu, atmosphere and customer experience.", url: "https://ohanacafe-adavqb8h.manus.space", image: "/design-concepts/ohana-cafe.webp" },
-  { name: "West Coast Contractors", category: "Construction · Home Services", description: "A professional contractor website concept focused on service presentation, trust and clear enquiry paths.", url: "https://westcoastroof-f2ybqgfv.manus.space", image: "/design-concepts/west-coast-contractors.webp" },
-  { name: "Chef’s Choice", category: "Food · Business Website", description: "A food business website concept designed to showcase offerings with a clear, modern customer journey.", url: "https://chefschoice-dc8k2ikd.manus.space", image: "/design-concepts/chefs-choice.webp" },
 ];
 
 const steps = [
@@ -121,40 +107,11 @@ export default function PortfolioPage() {
         </section>
 
         <SectionDivider variant="particles" />
-        <section id="selected-work" className="scroll-mt-32 px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">03 · Selected work</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Work shaped around different needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-[#B7CAE4]">A selection of websites and digital concepts across community, hospitality, fashion, education, local services and retail.</p></div><Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore all projects <ArrowUpRight size={16}/></Link></div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project)=><article key={project.name} className="group overflow-hidden rounded-3xl border border-[#375573] bg-[#102B4F] shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
-                <div className="relative overflow-hidden bg-[#102B4F]"><Image src={project.image} alt={project.illustrativeImage ? project.category+" illustrative photograph" : project.name+" project preview"} width={900} height={600} sizes="(max-width: 768px) 100vw, 33vw" className="h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-4 top-4 rounded-full border border-white/70 bg-[#07182F]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F5F8FC]">{project.type}</span></div>
-                <div className="p-6"><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#8BD8FF]">{project.category}</p><h3 className="mt-3 text-xl font-bold text-[#F5F8FC]">{project.name}</h3><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{project.description}</p>{project.url?<a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8BD8FF]">{project.type==="Website prototype"?"Explore website preview":"Visit live project"} <ArrowUpRight size={16}/></a>:<span className="mt-5 inline-flex text-sm font-semibold text-[#B7CAE4]">Concept preview · Coming soon</span>}</div>
-              </article>)}
-            </div>
-            <div className="mt-20 border-t border-[#375573] pt-16">
-              <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">Design concepts</p>
-                <h3 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Explore ideas for your business.</h3>
-                <p className="mt-4 text-sm leading-7 text-[#B7CAE4]">A dedicated collection of independent website concepts across different industries. Open each preview to explore the design direction; these are illustrative concepts, not completed client projects.</p>
-              </div>
-              <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {designConcepts.map((concept)=><article key={concept.name} className="group overflow-hidden rounded-3xl border border-[#375573] bg-[#102B4F] shadow-[0_14px_42px_rgba(15,35,60,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(15,35,60,.12)]">
-                  <a href={concept.url} target="_blank" rel="noreferrer" className="block">
-                    <div className="relative h-52 overflow-hidden bg-[#102B4F]">
-                      <Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={75}  src={concept.image} alt={concept.name+" website design concept preview"} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
-                      <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-[#07182F]/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F5F8FC]">Design concept</span>
-                    </div>
-                    <div className="p-6">
-                      <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#8BD8FF]">{concept.category}</p>
-                      <h4 className="mt-3 text-xl font-bold text-[#F5F8FC]">{concept.name}</h4>
-                      <p className="mt-3 text-sm leading-7 text-[#B7CAE4]">{concept.description}</p>
-                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8BD8FF]">Explore design concept <ArrowUpRight size={16}/></span>
-                    </div>
-                  </a>
-                </article>)}
-              </div>
-            </div>
-          </div>
-        </section>
+        <div id="selected-work" className="scroll-mt-32">
+          <Projects detailed />
+          <SectionDivider variant="metal" />
+          <DesignShowcase />
+        </div>
 
         <SectionDivider variant="metal" />
         <section id="approach" className="scroll-mt-32 bg-[#030B1C] px-6 py-20 text-white sm:py-24">
