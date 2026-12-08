@@ -6,6 +6,7 @@ import RouteMotion from "@/components/RouteMotion";
 import { SoundProvider } from "@/components/SoundProvider";
 import { plusJakarta, inter } from "./fonts";
 import AIChatWidget from "@/components/AIChatWidget";
+import AmbientMotionControl from "@/components/AmbientMotionControl";
 
 export const metadata = {
   metadataBase: new URL("https://cretostudio.com"),
@@ -71,6 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <RouteMotion />
           {children}
           <AIChatWidget />
+          <AmbientMotionControl />
         </SoundProvider>
       </body>
     </html>
