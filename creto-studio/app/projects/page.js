@@ -31,7 +31,7 @@ export default function ProjectsPage() {
         accent="and experiments."
         description="Browse published website examples, client solutions, studio-built demos and independent design concepts. Each category is labelled separately."
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Projects detailed />
         <SectionDivider variant="metal" />
         <DesignShowcase />
