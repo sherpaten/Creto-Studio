@@ -15,7 +15,7 @@ export default function PackagesPage() {
   return (
     <div className="min-h-screen creto-fluid-page">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <PackagesExperience />
       <SectionDivider variant="particles" />
         <ContentGuide page="packages"/></main>
