@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 
 export default function PackagesPage() {
   return (
-    <div className="min-h-screen bg-[#030B1C]">
+    <div className="min-h-screen creto-fluid-page">
       <Navbar />
       <main>
         <PackagesExperience />

@@ -51,7 +51,7 @@ export default function About() {
   ];
 
   return (
-    <section ref={sectionRef} id="about" className="relative pt-28 pb-24 sm:pt-40 sm:pb-32 bg-[#030B1C] overflow-hidden">
+    <section ref={sectionRef} id="about" className="relative pt-28 pb-24 sm:pt-40 sm:pb-32 bg-transparent overflow-hidden">
       <motion.div
         style={{ y: bgY }}
         className="absolute w-64 h-64 sm:w-[32rem] sm:h-[32rem] rounded-full blur-3xl opacity-20 -right-24 sm:-right-40 top-10 sm:top-20 gradient-vibrant"
@@ -66,10 +66,9 @@ export default function About() {
       >
         <motion.div variants={fadeUp} className="mb-14 sm:mb-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#B8D4EA] mb-4">Our philosophy</p>
+            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#0759D6] mb-4">Our philosophy</p>
             <h2
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradient-sweep_6s_ease_infinite]"
-              style={{ backgroundImage: "linear-gradient(90deg, #ffffff 0%, #7fc4ff 25%, #ffffff 50%, #7fc4ff 75%, #ffffff 100%)" }}
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#102744]"
             >
               Designed to grow, thrive, and multiply.
             </h2>
@@ -90,7 +89,7 @@ export default function About() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="group relative rounded-2xl border border-white/10 bg-[#012468]/30 backdrop-blur-sm p-6 sm:p-8 hover:border-[#0185FA]/50 hover:bg-[#012468]/50 transition-colors duration-300 overflow-hidden"
+                className="group relative rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] backdrop-blur-sm p-6 sm:p-8 hover:border-[#0185FA]/50 hover:bg-[#FCFAF6] transition-colors duration-300 overflow-hidden"
               >
                 <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#0185FA] opacity-0 blur-3xl group-hover:opacity-25 transition-opacity duration-500" />
 
@@ -99,11 +98,11 @@ export default function About() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.1 }}
-                  className="relative font-display text-2xl sm:text-3xl font-bold text-[#3DA3FF] mb-3 sm:mb-4"
+                  className="relative font-display text-2xl sm:text-3xl font-bold text-[#0759D6] mb-3 sm:mb-4"
                 >
                   {p.n} / {p.t}
                 </motion.p>
-                <p className="relative font-mono text-sm sm:text-base text-[#C7DDF2] leading-relaxed">{p.d}</p>
+                <p className="relative font-mono text-sm sm:text-base text-[#405673] leading-relaxed">{p.d}</p>
 
                 <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[#0185FA] to-[#3DA3FF] group-hover:w-full transition-all duration-500 ease-out" />
               </motion.div>
@@ -111,25 +110,25 @@ export default function About() {
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-8 sm:gap-12 mb-20 sm:mb-28 border-y border-white/10 py-12 sm:py-16">
+        <div className="grid sm:grid-cols-2 gap-8 sm:gap-12 mb-20 sm:mb-28 border-y border-[#CFDCE9] py-12 sm:py-16">
           <motion.div variants={fadeUp}>
-            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#3DA3FF] mb-3">The focus</p>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Our mission</h3>
-            <p className="font-mono text-sm sm:text-base text-[#C7DDF2] leading-relaxed">
+            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#0759D6] mb-3">The focus</p>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#102744] mb-3 sm:mb-4">Our mission</h3>
+            <p className="font-mono text-sm sm:text-base text-[#405673] leading-relaxed">
               To empower businesses with intelligent software that accelerates innovation, streamlines operations, and enables sustainable digital growth.
             </p>
           </motion.div>
           <motion.div variants={fadeUp}>
-            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#3DA3FF] mb-3">The horizon</p>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Our vision</h3>
-            <p className="font-mono text-sm sm:text-base text-[#C7DDF2] leading-relaxed">
+            <p className="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#0759D6] mb-3">The horizon</p>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#102744] mb-3 sm:mb-4">Our vision</h3>
+            <p className="font-mono text-sm sm:text-base text-[#405673] leading-relaxed">
               To become a trusted technology partner for ambitious companies by building products that inspire confidence and continuous innovation.
             </p>
           </motion.div>
         </div>
 
-        <motion.h3 variants={fadeUp} className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">What drives us</motion.h3>
-        <motion.p variants={fadeUp} className="font-mono text-base sm:text-lg text-[#C7DDF2] mb-8 sm:mb-10">Principles behind every product</motion.p>
+        <motion.h3 variants={fadeUp} className="font-display text-2xl sm:text-3xl font-bold text-[#102744] mb-2">What drives us</motion.h3>
+        <motion.p variants={fadeUp} className="font-mono text-base sm:text-lg text-[#405673] mb-8 sm:mb-10">Principles behind every product</motion.p>
 
         <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
           {principles.map((p) => (
@@ -138,21 +137,21 @@ export default function About() {
               variants={fadeUp}
               whileHover={{ scale: 1.015 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8 pl-8 sm:pl-10 hover:bg-[#012468]/30 hover:border-[#0185FA]/40 transition-colors duration-300 overflow-hidden"
+              className="group relative rounded-2xl border border-[#CFDCE9] bg-white/75 p-6 sm:p-8 pl-8 sm:pl-10 hover:bg-[#FCFAF6] hover:border-[#0185FA]/40 transition-colors duration-300 overflow-hidden"
             >
               <span className="absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-[#0185FA] to-[#3DA3FF] scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-400 ease-out" />
 
-              <h4 className="font-display text-lg font-bold text-white mb-2 sm:mb-3 flex items-center gap-2">
+              <h4 className="font-display text-lg font-bold text-[#102744] mb-2 sm:mb-3 flex items-center gap-2">
                 {p.t}
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
                   whileHover={{ opacity: 1, x: 0 }}
-                  className="text-[#3DA3FF] opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-1 transition-all duration-300"
+                  className="text-[#0759D6] opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-1 transition-all duration-300"
                 >
                   →
                 </motion.span>
               </h4>
-              <p className="font-mono text-sm sm:text-base text-[#C7DDF2] leading-relaxed">{p.d}</p>
+              <p className="font-mono text-sm sm:text-base text-[#405673] leading-relaxed">{p.d}</p>
             </motion.div>
           ))}
         </div>

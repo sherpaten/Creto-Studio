@@ -44,65 +44,65 @@ const principles = [
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-[#102B4F] text-[#F5F8FC]">
+    <div className="min-h-screen creto-fluid-page text-[#102744]">
       <Navbar />
       <main className="pt-[76px]">
-        <section className="relative isolate overflow-hidden bg-[#030B1C] px-6 py-20 text-white sm:py-28">
+        <section className="relative isolate overflow-hidden bg-transparent px-6 py-20 text-[#102744] sm:py-28">
           <div className="pointer-events-none absolute -right-28 -top-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#0878E8]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-48 left-1/4 -z-10 h-96 w-96 rounded-full bg-[#20B9FF]/10 blur-3xl" />
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[.24em] text-[#75C8FF]">Creto Studio · Business portfolio</p>
-              <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">Digital thinking.<br/><span className="text-[#75C8FF]">Made practical.</span></h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-blue-100/80">We bring strategy, design and technology together to help businesses and organisations build a stronger digital presence, create useful products and connect with their audiences.</p>
+              <p className="text-xs font-bold uppercase tracking-[.24em] text-[#0759D6]">Creto Studio · Business portfolio</p>
+              <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">Digital thinking.<br/><span className="text-[#0759D6]">Made practical.</span></h1>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-[#405673]">We bring strategy, design and technology together to help businesses and organisations build a stronger digital presence, create useful products and connect with their audiences.</p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/contact?source=portfolio" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/30">Discuss a project <ArrowUpRight size={17}/></Link>
-                <a href="#selected-work" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">View selected work <ArrowUpRight size={17}/></a>
+                <a href="#selected-work" className="inline-flex items-center gap-2 rounded-full border border-[#CFDCE9] px-6 py-3.5 text-sm font-semibold text-[#102744] transition hover:bg-white/75">View selected work <ArrowUpRight size={17}/></a>
               </div>
-              <p className="mt-7 text-xs leading-6 text-blue-100/55">Independent digital services studio · Operating from Nepal · Open to projects across markets</p>
+              <p className="mt-7 text-xs leading-6 text-[#405673]">Independent digital services studio · Operating from Nepal · Open to projects across markets</p>
             </div>
-            <div className="rounded-[2rem] border border-white/15 bg-white/[.06] p-7 shadow-2xl backdrop-blur-sm sm:p-9">
-              <div className="flex items-center justify-between border-b border-white/10 pb-5"><span className="text-xs font-bold uppercase tracking-[.2em] text-blue-100/65">Our capabilities</span><Sparkles className="text-[#7DD1FF]" size={21}/></div>
+            <div className="rounded-[2rem] border border-[#CFDCE9] bg-white/75 p-7 shadow-2xl backdrop-blur-sm sm:p-9">
+              <div className="flex items-center justify-between border-b border-[#CFDCE9] pb-5"><span className="text-xs font-bold uppercase tracking-[.2em] text-[#405673]">Our capabilities</span><Sparkles className="text-[#0759D6]" size={21}/></div>
               <div className="grid grid-cols-2 gap-3 pt-6">
-                {[[Layers3,"Digital products"],[Palette,"Creative design"],[BrainCircuit,"Smart technology"],[TrendingUp,"Digital growth"]].map(([Icon,label])=><div key={label} className="rounded-2xl border border-white/10 bg-white/[.05] p-5"><Icon className="mb-8 text-[#79CFFF]" size={22}/><p className="text-sm font-semibold text-white">{label}</p></div>)}
+                {[[Layers3,"Digital products"],[Palette,"Creative design"],[BrainCircuit,"Smart technology"],[TrendingUp,"Digital growth"]].map(([Icon,label])=><div key={label} className="rounded-2xl border border-[#CFDCE9] bg-white/75 p-5"><Icon className="mb-8 text-[#0759D6]" size={22}/><p className="text-sm font-semibold text-[#102744]">{label}</p></div>)}
               </div>
-              <p className="mt-6 text-sm leading-7 text-blue-100/70">One collaborative studio for connected digital work — with the right scope shaped around each project.</p>
+              <p className="mt-6 text-sm leading-7 text-[#405673]">One collaborative studio for connected digital work — with the right scope shaped around each project.</p>
             </div>
           </div>
         </section>
 
-        <nav aria-label="Portfolio sections" className="sticky top-[76px] z-30 border-b border-[#375573] bg-[#102B4F] backdrop-blur">
-          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-xs font-semibold text-[#B7CAE4] sm:gap-8">
-            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#8BD8FF]">{label}</a>)}
+        <nav aria-label="Portfolio sections" className="sticky top-[76px] z-30 border-b border-[#CFDCE9] bg-[#FCFAF6] backdrop-blur">
+          <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-xs font-semibold text-[#405673] sm:gap-8">
+            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#0759D6]">{label}</a>)}
           </div>
         </nav>
 
         <SectionDivider variant="metal" />
         <section id="studio" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.85fr_1.15fr]">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">01 · The studio</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-[#F5F8FC] sm:text-4xl">A flexible digital partner for your next stage.</h2></div>
-            <div><p className="text-base leading-8 text-[#B7CAE4]">Creto Studio is an independently operated digital services studio working with businesses and organisations on their online presence and digital initiatives. We bring different disciplines together, starting with a clear understanding of the requirement and agreeing a realistic scope before delivery.</p>
-              <div className="mt-8 grid gap-5 sm:grid-cols-3">{principles.map(([title,body])=><div key={title} className="border-t-2 border-[#20B9FF] pt-4"><h3 className="text-base font-bold text-[#F5F8FC]">{title}</h3><p className="mt-2 text-sm leading-7 text-[#B7CAE4]">{body}</p></div>)}</div>
+            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">01 · The studio</p><h2 className="mt-4 text-3xl font-bold tracking-tight text-[#102744] sm:text-4xl">A flexible digital partner for your next stage.</h2></div>
+            <div><p className="text-base leading-8 text-[#405673]">Creto Studio is an independently operated digital services studio working with businesses and organisations on their online presence and digital initiatives. We bring different disciplines together, starting with a clear understanding of the requirement and agreeing a realistic scope before delivery.</p>
+              <div className="mt-8 grid gap-5 sm:grid-cols-3">{principles.map(([title,body])=><div key={title} className="border-t-2 border-[#20B9FF] pt-4"><h3 className="text-base font-bold text-[#102744]">{title}</h3><p className="mt-2 text-sm leading-7 text-[#405673]">{body}</p></div>)}</div>
             </div>
           </div>
         </section>
 
         <SectionDivider variant="metal" />
-        <section id="services" className="scroll-mt-32 bg-[#102B4F] px-6 py-20 sm:py-24">
+        <section id="services" className="scroll-mt-32 bg-transparent px-6 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-[#B7CAE4]">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
+            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">02 · Services & capabilities</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">What we can help you create.</h2><p className="mt-4 text-sm leading-7 text-[#405673]">Choose a focused service or combine capabilities into a coordinated project. The final scope is tailored to your requirements.</p></div>
             <div className="mt-8 grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {services.map(({title,text:body,Icon,group},i)=>{
                 const slug=["web-development","ecommerce","mobile-app-development","ui-ux-design","ai-software","digital-marketing","social-media-management"][i];
                 const detail=serviceContent[slug];
                 return <article key={title} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-5">
-                  <div className="flex items-center justify-between gap-2"><span className="creto-compact-icon"><Icon size={22} aria-hidden="true"/></span><span className="text-[10px] font-bold uppercase tracking-wider text-[#8BD8FF]">{group}</span></div>
-                  <h3 className="mt-4 text-lg font-bold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-[#B7CAE4]">{body}</p>
-                  <details className="creto-service-details mt-4"><summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary><div className="border-t border-white/10 pt-4"><p className="text-sm leading-6 text-[#B7CAE4]">{detail.desc}</p><ul className="mt-3 space-y-2">{detail.items.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#B7CAE4]"><span aria-hidden="true" className="text-[#62C6FF]">•</span>{item}</li>)}</ul><Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#9DDEFF]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link></div></details>
+                  <div className="flex items-center justify-between gap-2"><span className="creto-compact-icon"><Icon size={22} aria-hidden="true"/></span><span className="text-[10px] font-bold uppercase tracking-wider text-[#0759D6]">{group}</span></div>
+                  <h3 className="mt-4 text-lg font-bold text-[#102744]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#405673]">{body}</p>
+                  <details className="creto-service-details mt-4"><summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary><div className="border-t border-[#CFDCE9] pt-4"><p className="text-sm leading-6 text-[#405673]">{detail.desc}</p><ul className="mt-3 space-y-2">{detail.items.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#405673]"><span aria-hidden="true" className="text-[#0759D6]">•</span>{item}</li>)}</ul><Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0759D6]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link></div></details>
                 </article>;
               })}
             </div>
-            <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">Explore detailed services <ArrowUpRight size={16}/></Link>
+            <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">Explore detailed services <ArrowUpRight size={16}/></Link>
           </div>
         </section>
 
@@ -114,18 +114,18 @@ export default function PortfolioPage() {
         </div>
 
         <SectionDivider variant="metal" />
-        <section id="approach" className="scroll-mt-32 bg-[#030B1C] px-6 py-20 text-white sm:py-24">
+        <section id="approach" className="scroll-mt-32 bg-transparent px-6 py-20 text-[#102744] sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#75C8FF]">04 · Our approach</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">A clear process. Thoughtful delivery.</h2><p className="mt-4 text-sm leading-7 text-blue-100/65">Good collaboration starts with shared expectations and a practical plan.</p></div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,title,body])=><div key={n} className="border-t border-[#248FEA]/50 pt-5"><p className="text-sm font-bold tracking-[.18em] text-[#67C5FF]">{n}</p><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-3 text-sm leading-7 text-blue-100/65">{body}</p></div>)}</div>
+            <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">04 · Our approach</p><h2 className="mt-4 text-3xl font-bold sm:text-4xl">A clear process. Thoughtful delivery.</h2><p className="mt-4 text-sm leading-7 text-[#405673]">Good collaboration starts with shared expectations and a practical plan.</p></div>
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,title,body])=><div key={n} className="border-t border-[#248FEA]/50 pt-5"><p className="text-sm font-bold tracking-[.18em] text-[#0759D6]">{n}</p><h3 className="mt-4 text-lg font-bold">{title}</h3><p className="mt-3 text-sm leading-7 text-[#405673]">{body}</p></div>)}</div>
           </div>
         </section>
 
         <SectionDivider variant="metal" />
         <section id="enquire" className="scroll-mt-32 px-6 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#8BD8FF]">05 · Working together</p><h2 className="mt-4 text-3xl font-bold text-[#F5F8FC] sm:text-4xl">Let&apos;s make the next step clear.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#B7CAE4]">Tell us what you want to build, improve or grow. We review each enquiry to understand the requested service, business location, project scope and timeline, then confirm a suitable proposal and applicable pricing before work begins.</p><div className="mt-7 space-y-3 text-sm text-[#B7CAE4]">{["Project scope and deliverables are agreed in writing before commencement.","Pricing is confirmed according to business location and project requirements.","Payment schedule, timelines and any third-party costs are outlined in the proposal."].map(x=><p key={x} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-[#8BD8FF]" size={17}/>{x}</p>)}</div></div>
-            <div className="rounded-3xl border border-[#375573] bg-[#102B4F] p-8 sm:p-10"><ShieldCheck size={27} className="text-[#8BD8FF]"/><h3 className="mt-5 text-xl font-bold text-[#F5F8FC]">An independent digital studio</h3><p className="mt-3 text-sm leading-7 text-[#B7CAE4]">Creto Studio currently operates independently during its initial trial period. This portfolio does not present the studio as an incorporated company or imply certifications, partnerships or endorsements that have not been stated.</p><Link href="/packages" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8BD8FF]">View service packages & pricing <ArrowUpRight size={16}/></Link></div>
+            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">05 · Working together</p><h2 className="mt-4 text-3xl font-bold text-[#102744] sm:text-4xl">Let&apos;s make the next step clear.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#405673]">Tell us what you want to build, improve or grow. We review each enquiry to understand the requested service, business location, project scope and timeline, then confirm a suitable proposal and applicable pricing before work begins.</p><div className="mt-7 space-y-3 text-sm text-[#405673]">{["Project scope and deliverables are agreed in writing before commencement.","Pricing is confirmed according to business location and project requirements.","Payment schedule, timelines and any third-party costs are outlined in the proposal."].map(x=><p key={x} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 shrink-0 text-[#0759D6]" size={17}/>{x}</p>)}</div></div>
+            <div className="rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6] p-8 sm:p-10"><ShieldCheck size={27} className="text-[#0759D6]"/><h3 className="mt-5 text-xl font-bold text-[#102744]">An independent digital studio</h3><p className="mt-3 text-sm leading-7 text-[#405673]">Creto Studio currently operates independently during its initial trial period. This portfolio does not present the studio as an incorporated company or imply certifications, partnerships or endorsements that have not been stated.</p><Link href="/packages" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0759D6]">View service packages & pricing <ArrowUpRight size={16}/></Link></div>
           </div>
         </section>
 
