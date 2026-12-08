@@ -25,8 +25,8 @@ export default function AmbientMotionControl() {
 
   return (
     <button type="button" className="creto-ambient-toggle"
-      aria-label={paused ? "Resume decorative side animations" : "Pause decorative side animations"}
-      title={paused ? "Resume side animations" : "Pause side animations"}
+      aria-label={paused ? "Resume decorative animations" : "Pause decorative animations"}
+      title={paused ? "Resume decorative animations" : "Pause decorative animations"}
       onClick={() => setPaused(value => !value)}>
       {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
     </button>
