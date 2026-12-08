@@ -11,12 +11,12 @@ const socials = [
 
 const serviceLinks = [
   ["Web Development", "/services/web-development"],
-  ["E-commerce", "/services/ecommerce"],
-  ["Mobile Apps", "/services/mobile-app-development"],
+  ["E-commerce Development", "/services/ecommerce"],
+  ["Mobile App Development", "/services/mobile-app-development"],
   ["UI/UX Design", "/services/ui-ux-design"],
-  ["AI & Software", "/services/ai-software"],
-  ["Digital Marketing", "/services/digital-marketing"],
-  ["Social Media", "/services/social-media-management"],
+  ["AI & Software Solutions", "/services/ai-software"],
+  ["SEO & Digital Marketing", "/services/digital-marketing"],
+  ["Social Media Management", "/services/social-media-management"],
 ];
 
 export default function MarketingFooter() {

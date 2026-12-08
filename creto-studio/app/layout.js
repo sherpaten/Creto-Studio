@@ -1,4 +1,5 @@
 import "./globals.css";
+import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID, structuredData } from "@/lib/siteMetadata";
 import Script from "next/script";
 import ScrollProgress from "@/components/ScrollProgress";
 import RouteMotion from "@/components/RouteMotion";
@@ -34,6 +35,7 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
 };
 
@@ -57,7 +59,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-K7NPXSLJ');`}
         </Script>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"Organization","@id":"https://cretostudio.com/#organization","name":"Creto Studio","url":"https://cretostudio.com/","logo":"https://cretostudio.com/logo.png","email":"info@cretostudio.com"}) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData({
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Creto Studio", url: SITE_URL + "/", logo: SITE_URL + "/logo.png", email: "info@cretostudio.com", telephone: "+9779747457986", address: { "@type": "PostalAddress", addressCountry: "NP" }, sameAs: ["https://www.instagram.com/creto421", "https://x.com/Cretostudi5iyb", "https://www.linkedin.com/company/creto-studio/"] },
+            { "@type": "WebSite", "@id": WEBSITE_ID, name: "Creto Studio", url: SITE_URL + "/", publisher: { "@id": ORGANIZATION_ID }, inLanguage: "en" }
+          ]
+        }) }} />
         <SoundProvider>
           <ScrollProgress />
           <RouteMotion />
