@@ -1,0 +1,42 @@
+name: Validate website
+on:
+  pull_request:
+    paths:
+      - 'creto-studio/**'
+      - '.github/workflows/website-check.yml'
+  push:
+    branches: [growth/client-acquisition]
+    paths:
+      - 'creto-studio/**'
+      - '.github/workflows/website-check.yml'
+permissions:
+  contents: read
+concurrency:
+  group: website-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: creto-studio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b82d1d84e79cb7aa33e6d83b5fe
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: creto-studio/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Verify built routes
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/creto-next.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/sitemap.xml > /dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/check-public-site.mjs http://127.0.0.1:3000
