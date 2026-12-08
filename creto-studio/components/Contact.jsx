@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import SectionDivider from "@/components/SectionDivider";
 import { useState, useEffect, useRef } from "react";
 import { markets } from "@/lib/packages";
 import { motion, AnimatePresence } from "framer-motion";
@@ -103,7 +104,8 @@ export default function Contact() {
     </motion.form>
    </div>
 
-   <motion.div variants={fadeUp} className="mt-20">
+   <div className="mt-12"><SectionDivider variant="ribbon" /></div>
+   <motion.div variants={fadeUp} className="mt-12">
     <div className="mb-8 text-center"><span className="mb-3 inline-block text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">Ideas into experiences</span><h2 className="text-3xl font-bold text-[#102744] sm:text-4xl">Creative thinking. Thoughtful technology.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#405673]">From the first conversation to the finished experience, we bring design, development and digital strategy together.</p></div>
     <div className="grid gap-5 md:grid-cols-3">
      <div className="group relative min-h-[250px] overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6]"><Image fill sizes="(max-width: 768px) 100vw, 50vw" quality={72}  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Creative team collaborating around a table" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-[#07111F] via-[#07111F]/25 to-transparent"/><div className="absolute bottom-0 p-6"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#9DDEFF]">Collaboration</p><h3 className="mt-2 text-xl font-bold text-white">Good ideas grow together.</h3></div></div>
@@ -112,12 +114,14 @@ export default function Contact() {
     </div>
    </motion.div>
 
-   <motion.div variants={fadeUp} className="mt-24">
+   <div className="mt-12"><SectionDivider variant="particles" /></div>
+   <motion.div variants={fadeUp} className="mt-12">
     <div className="mb-10 text-center"><span className="mb-3 inline-block text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">A straightforward process</span><h2 className="text-3xl font-bold text-[#102744] sm:text-4xl">From first message to next steps.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#405673]">A good project begins with understanding what you need. Here’s what happens after you get in touch.</p></div>
     <div className="grid gap-5 md:grid-cols-3">{steps.map(({icon:Icon,number,title,description})=><div key={number} className="overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6]"><Image width={900} height={600} sizes="(max-width: 768px) 100vw, 50vw" quality={72}  src={number==="01"?"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80":number==="02"?"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80"} alt={number==="01"?"Team discussing a new project":number==="02"?"Planning project strategy and priorities":"Team collaborating on a digital project"} loading="lazy" className="h-44 w-full object-cover"/><div className="p-7"><div className="mb-6 flex items-center justify-between"><div className="rounded-xl bg-[#0878E8]/15 p-3 text-[#0759D6]"><Icon size={22}/></div><span className="text-sm font-bold tracking-widest text-slate-600">{number}</span></div><h3 className="mb-3 text-lg font-bold text-[#102744]">{title}</h3><p className="text-sm leading-relaxed text-[#405673]">{description}</p></div></div>)}</div>
    </motion.div>
 
-   <motion.div variants={fadeUp} className="mt-20 grid gap-10 rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
+   <div className="mt-12"><SectionDivider variant="metal" /></div>
+   <motion.div variants={fadeUp} className="mt-12 grid gap-10 rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
     <div><div className="mb-6 overflow-hidden rounded-2xl border border-[#CFDCE9]"><Image width={900} height={600} sizes="(max-width: 768px) 100vw, 50vw" quality={72}  src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1100&q=80" alt="Creative team reviewing project ideas and notes" loading="lazy" className="h-48 w-full object-cover"/></div><span className="mb-3 inline-block text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">Make your enquiry easier</span><h2 className="mb-4 text-2xl font-bold text-[#102744] sm:text-3xl">What should you include?</h2><p className="mb-6 text-sm leading-relaxed text-[#405673]">You don’t need a finished brief. A few details will help us understand your needs and give you a more useful response.</p><ul className="space-y-3 text-sm text-[#405673]">{["What you want to build, improve or promote","Who the project is for and what you want to achieve","Any useful examples, websites or design references","Your preferred budget range and target timeline"].map(item=><li key={item} className="flex gap-3"><Check size={17} className="mt-0.5 shrink-0 text-[#0759D6]"/><span>{item}</span></li>)}</ul></div>
     <div><div className="mb-6 overflow-hidden rounded-2xl border border-[#CFDCE9]"><Image width={900} height={600} sizes="(max-width: 768px) 100vw, 50vw" quality={72}  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=80" alt="Modern office interior with collaborative work tables" loading="lazy" className="h-48 w-full object-cover"/></div><span className="mb-3 inline-block text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">A few helpful answers</span><h2 className="mb-5 text-2xl font-bold text-[#102744] sm:text-3xl">Frequently asked questions</h2><div className="space-y-3">
      <details className="group rounded-xl border border-[#CFDCE9] bg-[#FCFAF6] p-4"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#102744]">Do I need a complete project brief?<ChevronDown size={18} className="shrink-0 text-[#405673] transition group-open:rotate-180"/></summary><p className="pt-3 text-sm leading-relaxed text-[#405673]">No. Start with the idea or challenge you have. We can help clarify the requirements during the initial discussion.</p></details>
