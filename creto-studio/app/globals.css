@@ -353,9 +353,11 @@ h1,h2,h3,h4,h5,h6{font-weight:650}
 }
 .creto-fluid-page .creto-divider-ribbon{height:46px}
 .creto-fluid-page .creto-divider-particles{height:30px}
-.creto-fluid-page .creto-divider-metal-light{stroke:#0878e8;stroke-width:2;filter:drop-shadow(0 0 3px #20b9ff);animation-duration:6s;animation-iteration-count:infinite}
-.creto-fluid-page .creto-divider-particle-flow{animation-duration:24s;animation-iteration-count:infinite}
-.creto-fluid-page .creto-divider-glass-flow{animation-duration:8s;animation-iteration-count:infinite}
+.creto-fluid-page .creto-divider-metal-light{stroke:#0878e8;stroke-width:2;filter:drop-shadow(0 0 3px #20b9ff);animation-duration:4.5s;animation-iteration-count:1}
+.creto-fluid-page .creto-divider-particle-flow{animation-name:creto-divider-drift;animation-duration:4.5s;animation-iteration-count:1}
+.creto-fluid-page .creto-divider-glass-flow{animation-duration:4.5s;animation-iteration-count:1}
+@keyframes creto-divider-drift{to{transform:translateX(-120px)}}
+.creto-fluid-page .creto-section-divider:not([data-active="true"]) :is(.creto-divider-metal-light,.creto-divider-particle-flow,.creto-divider-glass-flow){animation-name:none}
 @media(max-width:639px){
   .creto-fluid-page .creto-section-divider{width:calc(100% - 32px);height:22px}
   .creto-fluid-page .creto-divider-ribbon{height:32px}
