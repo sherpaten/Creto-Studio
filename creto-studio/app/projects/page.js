@@ -27,14 +27,14 @@ export default function ProjectsPage() {
       <Navbar />
       <PageIntro
         eyebrow="SELECTED WORK"
-        title="Ideas made"
-        accent="tangible."
-        description="Explore websites, digital products and interactive demos created around real goals. Browse our design concepts for inspiration, then explore selected projects and capabilities."
+        title="Our work"
+        accent="and experiments."
+        description="Browse published website examples, client solutions, studio-built demos and independent design concepts. Each category is labelled separately."
       />
       <main>
-        <DesignShowcase />
-        <SectionDivider variant="metal" />
         <Projects detailed />
+        <SectionDivider variant="metal" />
+        <DesignShowcase />
         <SectionDivider variant="particles" />
         <section className="bg-[#102B4F] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">

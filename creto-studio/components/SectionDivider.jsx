@@ -10,12 +10,12 @@ const particles = Array.from({ length: 64 }, (_, i) => ({
   opacity: .28 + (i % 7) * .1,
 }));
 
-export default function SectionDivider({ variant = "metal" }) {
+export default function SectionDivider({ variant = "metal", animated = false }) {
   const ref = useRef(null);
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!animated || !el || typeof IntersectionObserver === "undefined") return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     const sync = () => {
@@ -34,7 +34,9 @@ export default function SectionDivider({ variant = "metal" }) {
       document.removeEventListener("visibilitychange", sync);
       el.dataset.active = "false";
     };
-  }, []);
+  }, [animated]);
+
+  if (!animated) return <div className="creto-quiet-divider" data-creto-divider={variant} aria-hidden="true" />;
 
   return <div ref={ref} className={`creto-section-divider creto-divider-${variant}`} data-creto-divider={variant} data-active="false" aria-hidden="true">
     <svg viewBox="0 0 1200 72" preserveAspectRatio="none" focusable="false" aria-hidden="true">

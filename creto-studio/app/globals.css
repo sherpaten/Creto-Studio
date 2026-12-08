@@ -173,3 +173,22 @@ body{color:var(--creto-text)}
 @keyframes creto-energy-ribbon{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
 @media(max-width:639px){.creto-section-divider{height:30px}.creto-divider-particles{height:28px}.creto-divider-ribbon{height:42px}}
 @media(prefers-reduced-motion:reduce){.creto-section-divider *{animation:none!important}}
+
+/* Editorial studio direction: quieter surfaces and familiar, usable controls. */
+.creto-editorial-hero { border-bottom:1px solid #375573; }
+.creto-editorial-feature { box-shadow:none; }
+.creto-guide-card { background:none; border-radius:0; box-shadow:none; }
+.creto-compact-card, .creto-premium-card { background:#102B4F; box-shadow:none; }
+.creto-compact-card:hover, .creto-premium-card:hover { box-shadow:none; border-color:#75C8FF80; }
+.creto-primary-button { box-shadow:none; }
+.creto-enquiry-panel { background:#102B4F; box-shadow:none; }
+.creto-premium-callout, .creto-process { background:#030B1C; }
+.creto-process-card { background:#102B4F; box-shadow:none; }
+.creto-concept-mockup { padding:0; background:#102B4F; border:0; }
+.creto-quiet-divider { height:1px; background:#375573; opacity:.55; margin:0 auto; width:min(100% - 48px,1280px); }
+.creto-section-divider { height:28px; }
+.creto-divider-ribbon { height:36px; }
+.creto-divider-metal-light { animation-duration:4.5s; animation-iteration-count:1; }
+.creto-divider-particle-flow { animation-duration:4.5s; animation-iteration-count:1; }
+.creto-divider-glass-flow { animation-duration:4.5s; animation-iteration-count:1; }
+@media(max-width:639px){.creto-section-divider{height:22px}.creto-divider-ribbon{height:30px}}

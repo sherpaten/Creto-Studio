@@ -2,8 +2,6 @@ import "./globals.css";
 import Script from "next/script";
 import ScrollProgress from "@/components/ScrollProgress";
 import RouteMotion from "@/components/RouteMotion";
-import CustomCursor from "@/components/CustomCursor";
-import TechWorldIntro from "@/components/TechWorldIntro";
 import { SoundProvider } from "@/components/SoundProvider";
 import { plusJakarta, inter } from "./fonts";
 import AIChatWidget from "@/components/AIChatWidget";
@@ -61,8 +59,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"Organization","@id":"https://cretostudio.com/#organization","name":"Creto Studio","url":"https://cretostudio.com/","logo":"https://cretostudio.com/logo.png","email":"info@cretostudio.com"}) }} />
         <SoundProvider>
-          <TechWorldIntro />
-          <CustomCursor />
           <ScrollProgress />
           <RouteMotion />
           {children}
