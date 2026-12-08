@@ -78,7 +78,8 @@ const demoProjects = [
     category: "Headless commerce",
     summary: "A more premium commerce concept focused on product storytelling, considered presentation and a smooth browsing experience. Explore curated sample products and an interactive shopping journey.",
     focus: "Headless storefront concept · Product catalogue · Shopping journey",
-    image: null,
+    image: "/project-previews/commerce-pro-illustration.svg",
+    illustrated: true,
     url: "https://creto-commerce-pro.vercel.app/",
   },
   {
@@ -96,7 +97,8 @@ const demoProjects = [
     category: "CMS-powered website",
     summary: "A publishing-focused website concept for teams that need to organise articles, share updates and present information in a consistent editorial experience.",
     focus: "Content presentation · Editorial design · CMS concept",
-    image: null,
+    image: "/project-previews/content-studio-illustration.svg",
+    illustrated: true,
     url: "https://creto-content-studio.vercel.app/",
   },
 ];
@@ -133,10 +135,33 @@ export default function Projects({ detailed = false }) {
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">{websites.map(project=><ProjectCard key={project.title} project={project} detailed/>)}</div>
         <section id="product-lab" className="mt-20 border-t border-[#CFDCE9] pt-12">
           <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Product Lab</p><h3 className="mt-3 text-3xl font-semibold text-[#102744]">Experiments and interactive demos</h3><p className="mt-4 text-sm leading-7 text-[#405673]">Studio-built demonstrations, not client commissions. Preview interfaces use sample content and workflows; live payments and backend integrations are not represented as production-ready.</p></div>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {demoProjects.map(project=><article key={project.title} data-creto-product-demo className="border-t border-[#CFDCE9] py-5">{project.image && <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image src={project.image} alt={project.title+" actual demo interface preview"} fill unoptimized sizes="(max-width: 768px) 90vw, 50vw" className="object-contain"/></div>}<p className="text-xs font-semibold text-[#0759D6]">{project.category} · {project.platform}</p><h4 className="mt-3 text-xl font-semibold text-[#102744]">{project.title}</h4><p className="mt-3 text-sm leading-7 text-[#405673]">{project.summary}</p><p className="mt-3 text-xs text-[#405673]">{project.focus}</p><a href={project.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Open demo <ArrowUpRight size={16}/></a></article>)}
-            <ProjectCard project={store} detailed/>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {demoProjects.map(project => (
+              <article key={project.title} data-creto-product-demo className="min-w-0">
+                <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} demo`} className="block rounded-xl">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#07111F]">
+                    <Image src={project.image} alt={project.title + (project.illustrated ? " illustrated interface preview" : " actual demo interface preview")} fill unoptimized sizes="(max-width: 639px) 90vw, (max-width: 1279px) 45vw, 290px" className="object-contain"/>
+                  </div>
+                </a>
+                <p className="mt-3 text-[11px] font-semibold leading-5 text-[#0759D6]">{project.category} · {project.platform}</p>
+                <h4 className="mt-1 text-lg font-semibold leading-snug text-[#102744]">{project.title}</h4>
+                {project.illustrated && <p className="mt-1 text-[11px] leading-4 text-[#526278]">Illustrated preview</p>}
+                <p className="mt-2 text-sm leading-6 text-[#405673]">{project.summary}</p>
+                <p className="mb-3 mt-2 text-xs leading-5 text-[#405673]">{project.focus}</p>
+                <a href={project.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Open demo <ArrowUpRight size={16} aria-hidden="true"/></a>
+              </article>
+            ))}
           </div>
+          <article className="creto-compact-card mt-5 flex flex-col items-start gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:p-5">
+            {store.image && <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-[#FCFAF6] sm:w-44"><Image src={store.image} alt={store.title + " concept preview"} fill unoptimized sizes="(max-width: 639px) 90vw, 176px" className="object-contain"/></div>}
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#0759D6]">{store.status} · {store.category}</p>
+              <h4 className="mt-1 text-lg font-semibold text-[#102744]">{store.title}</h4>
+              <p className="mt-2 text-sm leading-6 text-[#405673]">{store.summary}</p>
+              <p className="mt-2 text-xs leading-5 text-[#405673]">{store.scope.join(" · ")}</p>
+            </div>
+            <Link href="/contact" className="creto-read-link inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#0759D6]">Discuss a similar project <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          </article>
         </section>
       </>}
       {!detailed && <Link href="/projects" className="mt-10 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white">View all projects <ArrowUpRight size={16}/></Link>}
