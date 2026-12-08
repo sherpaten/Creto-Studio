@@ -194,20 +194,21 @@ body{color:var(--creto-text)}
 @media(max-width:639px){.creto-section-divider{height:22px}.creto-divider-ribbon{height:30px}}
 
 /* Background blue accents: 20% greater color displacement from ivory or alpha, without recoloring text or controls. */
+/* Second 20% increase from the current blue accents; opacity capped at 100%. */
 /* Approved package concept — CSS-only branded curves; actual catalogue stays in lib/packages. */
-.creto-package-atmosphere{background:radial-gradient(ellipse at 100% 2%,#b9e4fb 0%,transparent 42%),radial-gradient(ellipse at 0% 70%,#d0e7f7 0%,transparent 38%),linear-gradient(155deg,#fcfaf6 15%,#f0f6fc 60%,#f9f7f3 90%);color:#102744;color-scheme:light}
+.creto-package-atmosphere{background:radial-gradient(ellipse at 100% 2%,#ace0fc 0%,transparent 42%),radial-gradient(ellipse at 0% 70%,#c7e3f7 0%,transparent 38%),linear-gradient(155deg,#fcfaf6 15%,#eef5fd 60%,#f9f7f3 90%);color:#102744;color-scheme:light}
 .creto-package-background{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.creto-package-background:before,.creto-package-background:after{content:"";position:absolute;width:clamp(280px,48vw,760px);height:clamp(240px,34vw,490px);border-radius:0 0 0 100%;border:1px solid #ffffffb0;background:linear-gradient(155deg,#d5f3faa3 15%,#75c8ff7a 50%,#0878e8c0 80%,#0759d6);right:-14%;top:-16%;transform:rotate(-12deg)}
-.creto-package-background:after{right:auto;top:auto;bottom:-30%;left:-19%;border-radius:0 100% 0 0;transform:rotate(12deg);background:linear-gradient(35deg,#030b1c,#0759d6 55%,#00c4f4c0)}
+.creto-package-background:before,.creto-package-background:after{content:"";position:absolute;width:clamp(280px,48vw,760px);height:clamp(240px,34vw,490px);border-radius:0 0 0 100%;border:1px solid #ffffffb0;background:linear-gradient(155deg,#d5f3fac4 15%,#75c8ff92 50%,#0878e8e6 80%,#0759d6);right:-14%;top:-16%;transform:rotate(-12deg)}
+.creto-package-background:after{right:auto;top:auto;bottom:-30%;left:-19%;border-radius:0 100% 0 0;transform:rotate(12deg);background:linear-gradient(35deg,#030b1c,#0759d6 55%,#00c4f4e6)}
 .creto-package-kicker{color:#0759d6}
 .creto-package-market,.creto-package-filter{border-color:#bacddd;color:#102744;background:#fcfaf6c9;transition:background-color .18s,border-color .18s}
 .creto-package-market[aria-pressed="true"],.creto-package-filter[aria-pressed="true"]{background:#0759d6;color:#fff;border-color:#0759d6}
 .creto-package-market:focus-visible,.creto-package-filter:focus-visible,.creto-package-v2-action:focus-visible,.creto-package-v2-details:focus-visible{outline:3px solid #008bff;outline-offset:3px}
 .creto-package-v2-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-.creto-package-v2-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid #cddce9;border-radius:20px;padding:22px;background:linear-gradient(150deg,#fff 0%,#fcfaf6 68%,#e6f3fb 100%);color:#102744;box-shadow:0 10px 28px #102b4f0d}
+.creto-package-v2-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid #cddce9;border-radius:20px;padding:22px;background:linear-gradient(150deg,#fff 0%,#fcfaf6 68%,#e2f2fc 100%);color:#102744;box-shadow:0 10px 28px #102b4f0d}
 .creto-package-v2-card.creto-package-v2-dark{background:linear-gradient(140deg,#030b1c,#102b4f 88%);color:#f5f8fc;border-color:#375573;box-shadow:0 14px 34px #102b4f20}
 .creto-package-v2-card.creto-package-v2-featured{border-color:#168bff;box-shadow:0 14px 38px #0759d62b}
-.creto-package-wave{position:absolute;bottom:0;right:0;z-index:-1;width:105px;height:68px;pointer-events:none;overflow:hidden;opacity:.96}
+.creto-package-wave{position:absolute;bottom:0;right:0;z-index:-1;width:105px;height:68px;pointer-events:none;overflow:hidden;opacity:1}
 .creto-package-wave:before,.creto-package-wave:after{content:"";position:absolute;inset:5px -25px -40px 10px;transform:rotate(-23deg);border-radius:100% 0 0 0;background:linear-gradient(150deg,#00c4f4,#0878e8 65%,#0759d6);border:1px solid #a9e8ff88}
 .creto-package-wave:after{transform:rotate(-32deg);inset:18px -31px -44px 22px;opacity:.7}
 .creto-package-v2-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;flex-shrink:0;background:#d9f1fb;color:#0759d6}
@@ -239,18 +240,18 @@ html,body{background:#fcfaf6;color:#102744}
 body{font-weight:400}
 h1,h2,h3,h4,h5,h6{font-weight:650}
 .font-bold{font-weight:700}.font-semibold{font-weight:600}.font-normal,.font-mono{font-weight:400}
-.creto-fluid-page{color:#102744;isolation:isolate;position:relative;background:radial-gradient(ellipse 90vw 62rem at 100% 9rem,#bbe6fb 0%,transparent 68%),radial-gradient(ellipse 95vw 70rem at 0% 48rem,#d1eaf8 0%,transparent 70%),linear-gradient(160deg,#fcfaf6 0%,#eaf5fc 34%,#fcfaf6 62%,#e0f0fb 85%,#fcfaf6 100%);overflow:clip}
+.creto-fluid-page{color:#102744;isolation:isolate;position:relative;background:radial-gradient(ellipse 90vw 62rem at 100% 9rem,#aee2fc 0%,transparent 68%),radial-gradient(ellipse 95vw 70rem at 0% 48rem,#c8e7f8 0%,transparent 70%),linear-gradient(160deg,#fcfaf6 0%,#e6f4fd 34%,#fcfaf6 62%,#daeefc 85%,#fcfaf6 100%);overflow:clip}
 .creto-fluid-page main{background:transparent}
 .creto-fluid-page section:not(.creto-package-atmosphere):not([class*="from-[#0648B2]"]){border-color:transparent}
 .creto-fluid-hero{position:relative;isolation:isolate;overflow:hidden;background:transparent;border:0}
-.creto-fluid-hero:before,.creto-fluid-wave:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 95% 22%,#a4ddf47a,transparent 56%),linear-gradient(145deg,transparent 52%,#b5e4fa62 52.2%,#dbeef966 68%,transparent 68.2%);border-radius:0 0 48% 0}
+.creto-fluid-hero:before,.creto-fluid-wave:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 95% 22%,#a4ddf492,transparent 56%),linear-gradient(145deg,transparent 52%,#b5e4fa76 52.2%,#dbeef97a 68%,transparent 68.2%);border-radius:0 0 48% 0}
 .creto-fluid-wave{isolation:isolate;overflow:hidden}.creto-fluid-wave:before{z-index:0}
 .creto-fluid-page .creto-editorial-feature{box-shadow:0 18px 40px #102b4f16}
-.creto-fluid-page .creto-brand-atmosphere{background:radial-gradient(ellipse at 80% 10%,#b5e4fa8f,transparent 72%)}
+.creto-fluid-page .creto-brand-atmosphere{background:radial-gradient(ellipse at 80% 10%,#b5e4faac,transparent 72%)}
 .creto-fluid-page .creto-premium-callout,.creto-fluid-page .creto-process,.creto-fluid-page .creto-editorial-guide{background:transparent}
-.creto-fluid-page .creto-compact-card,.creto-fluid-page .creto-process-card,.creto-fluid-page .creto-enquiry-panel{background:linear-gradient(145deg,#fff,#fcfaf6 72%,#e6f3fb);border-color:#cddce9;box-shadow:0 12px 30px #102b4f0d}
+.creto-fluid-page .creto-compact-card,.creto-fluid-page .creto-process-card,.creto-fluid-page .creto-enquiry-panel{background:linear-gradient(145deg,#fff,#fcfaf6 72%,#e2f2fc);border-color:#cddce9;box-shadow:0 12px 30px #102b4f0d}
 .creto-fluid-page .creto-compact-card{position:relative;isolation:isolate;overflow:hidden}
-.creto-fluid-page .creto-compact-card:after{content:"";position:absolute;right:-25px;bottom:-28px;width:120px;height:75px;border-radius:100% 0 0 0;transform:rotate(-18deg);background:linear-gradient(150deg,#b5e4fa,#00a6e7 75%,#0759d6);opacity:.816;z-index:-1;pointer-events:none}
+.creto-fluid-page .creto-compact-card:after{content:"";position:absolute;right:-25px;bottom:-28px;width:120px;height:75px;border-radius:100% 0 0 0;transform:rotate(-18deg);background:linear-gradient(150deg,#b5e4fa,#00a6e7 75%,#0759d6);opacity:.9792;z-index:-1;pointer-events:none}
 .creto-fluid-page .creto-compact-icon{background:#d9f1fb;color:#0759d6;border-color:#c5e4f4}
 .creto-fluid-page .creto-read-link,.creto-fluid-page .creto-eyebrow,.creto-fluid-page .creto-step-number{color:#0759d6}
 .creto-fluid-page .creto-enquiry-header,.creto-fluid-page .creto-enquiry-panel input:not([type=checkbox]):not([type=hidden]),.creto-fluid-page .creto-enquiry-panel textarea,.creto-fluid-page .creto-enquiry-panel select{border-color:#b9cddd}
