@@ -1,4 +1,5 @@
 import SectionDivider from "@/components/SectionDivider";
+import FilterableGrid from "@/components/FilterableGrid";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -131,10 +132,10 @@ export default function Projects({ detailed = false }) {
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Client work · Membership solution</p>
           <h3 className="mt-3 text-2xl font-semibold text-[#102744]">RipTides Grill &amp; Bar</h3>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[#405673]">A membership system developed for the restaurant, including member registration, secure sign-in, account management and staff QR verification. The linked restaurant website is operated separately and is not presented as a Creto-built website. A public membership screenshot is not currently available.</p>
-          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit restaurant website (external) <ArrowUpRight size={16}/></a>
+          <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit restaurant website (external) <ArrowUpRight size={16}/></a><Link href="/resources/case-studies/riptides-membership" className="ml-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Read membership case study <ArrowUpRight size={16}/></Link>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">{websites.map(project=><ProjectCard key={project.title} project={project} detailed/>)}</div>
-        <div className="mt-12"><SectionDivider variant="ribbon" /></div>
+        <FilterableGrid label="Filter website projects" gridClass="grid gap-8 md:grid-cols-2 xl:grid-cols-3" items={websites.map(project=>({key:project.title,category:project.category.split(" · ")[0],content:<ProjectCard project={project} detailed/>}))}/>
+        <Link href="/resources/case-studies" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#CFDCE9] bg-white/75 px-5 text-sm font-semibold text-[#0759D6]">Explore project case studies <ArrowUpRight size={16}/></Link><div className="mt-12"><SectionDivider variant="ribbon" /></div>
         <section id="product-lab" className="mt-20 border-t border-[#CFDCE9] pt-12">
           <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Product Lab</p><h3 className="mt-3 text-3xl font-semibold text-[#102744]">Experiments and interactive demos</h3><p className="mt-4 text-sm leading-7 text-[#405673]">Studio-built demonstrations, not client commissions. Preview interfaces use sample content and workflows; live payments and backend integrations are not represented as production-ready.</p></div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
