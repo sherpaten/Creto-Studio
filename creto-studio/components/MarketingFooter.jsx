@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import GlassWave from "./GlassWave";
+import { CookieSettingsButton } from "./CookieConsent";
+import { policyLinks } from "@/lib/policies";
 import { ArrowUpRight, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 
 const socials = [
@@ -22,7 +25,8 @@ const serviceLinks = [
 export default function MarketingFooter() {
   return (
     <footer className="creto-finish-footer border-t border-[#294564] bg-[#030B1C] text-[#F5F8FC]">
-      <div className="mx-auto grid max-w-7xl gap-6 px-6 py-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+      <GlassWave footer />
+      <div className="relative mx-auto grid max-w-7xl gap-6 px-6 py-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
           <Link href="/">
             <Image src="/logo.png" alt="Creto Studio" width={144} height={96} sizes="144px" className="mb-3 h-10 w-auto rounded bg-white p-1" />
@@ -73,7 +77,11 @@ export default function MarketingFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#294564]">
+      <div className="relative border-t border-[#294564]">
+        <nav aria-label="Business policies" className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-1 px-6 py-3 text-xs text-[#D5E6F5] lg:px-8">
+          {policyLinks.map(item => <Link key={item.href} href={item.href} className="inline-flex min-h-10 items-center hover:text-[#8BD8FF] hover:underline">{item.label}</Link>)}
+          <CookieSettingsButton />
+        </nav>
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-3 text-xs text-[#B7CAE4] sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <span>© {new Date().getFullYear()} Creto Studio. All rights reserved.</span>
           <span className="inline-flex items-center gap-2">

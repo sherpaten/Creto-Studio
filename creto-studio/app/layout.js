@@ -1,6 +1,6 @@
 import "./globals.css";
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID, structuredData } from "@/lib/siteMetadata";
-import Script from "next/script";
+import CookieConsent from "@/components/CookieConsent";
 import ScrollProgress from "@/components/ScrollProgress";
 import RouteMotion from "@/components/RouteMotion";
 import { SoundProvider } from "@/components/SoundProvider";
@@ -44,22 +44,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${plusJakarta.variable} ${inter.variable}`}>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K7NPXSLJ"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K7NPXSLJ');`}
-        </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData({
           "@context": "https://schema.org",
           "@graph": [
@@ -73,6 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           {children}
           <AIChatWidget />
           <AmbientMotionControl />
+          <CookieConsent />
         </SoundProvider>
       </body>
     </html>
