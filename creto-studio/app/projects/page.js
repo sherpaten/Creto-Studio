@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
 import Projects from "@/components/Projects";
+import ResourceSection from "@/components/ResourceSection";
 import DesignShowcase from "@/components/DesignShowcase";
 import MarketingFooter from "@/components/MarketingFooter";
 
@@ -33,6 +34,8 @@ export default function ProjectsPage() {
       />
       <main id="main-content" tabIndex={-1}>
         <Projects detailed />
+        <SectionDivider variant="ribbon" />
+        <ResourceSection collection="industries" id="industry-solutions" />
         <SectionDivider variant="metal" />
         <DesignShowcase />
         <SectionDivider variant="particles" />
