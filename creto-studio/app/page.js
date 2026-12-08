@@ -40,7 +40,7 @@ export default function Page() {
   return (
     <div className="min-h-screen creto-fluid-page">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <SectionDivider variant="metal" animated />
         <ServicesGrid />
