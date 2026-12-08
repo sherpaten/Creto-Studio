@@ -1,6 +1,7 @@
 "use client";
 
 import SectionDivider from "@/components/SectionDivider";
+import ProjectEstimator from "@/components/ProjectEstimator";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp, MapPin, MonitorSmartphone, Share2, Sparkles, Target, Video, Zap, LayoutGrid, Rocket, Laptop, Layers3, ShieldCheck } from "lucide-react";
@@ -31,7 +32,7 @@ const packageStyles = {
   "digital-growth": { icon: Target, filter: "growth", area: "growth" },
 };
 
-function PackageCard({ item, market, marketKey, expanded, onToggle }) {
+function PackageCard({ item, market, marketKey, expanded, onToggle, onEstimate }) {
   const { icon: Icon, area } = packageStyles[item.id];
   const dark = item.popular || item.id === "digital-growth";
   const billing = item.unit === "one-time" ? "One-time project fee" : item.unit === "per month" ? "Per month" : "Fixed package total";
@@ -60,7 +61,7 @@ function PackageCard({ item, market, marketKey, expanded, onToggle }) {
         {item.note && <p className="creto-package-v2-muted mt-3 text-xs leading-6">{item.note}</p>}
         <p className="creto-package-v2-muted mt-3 text-sm leading-6"><strong>Ideal for: </strong>{item.best}</p>
       </div>
-      <Link href={`/contact?package=${encodeURIComponent(item.name)}&market=${marketKey}&currency=${market.currency}&price=${item.price}`} className="creto-package-v2-action inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">Get started <ArrowUpRight size={16} aria-hidden="true"/></Link>
+      <div className="flex flex-wrap items-center gap-2"><Link href={`/contact?package=${encodeURIComponent(item.name)}&market=${marketKey}`} className="creto-package-v2-action inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">Get started <ArrowUpRight size={16} aria-hidden="true"/></Link><a href="#project-estimator" onClick={onEstimate} className={`inline-flex min-h-11 items-center gap-1 rounded-full border px-3 text-xs font-semibold ${dark ? "border-white/40 text-white hover:bg-white/10" : "border-[#BBD8ED] bg-white/75 text-[#0759D6] hover:bg-[#E6F3FB]"}`}>Customise &amp; estimate <ArrowUpRight size={14} aria-hidden="true"/></a></div>
     </div>
   </article>;
 }
@@ -69,6 +70,8 @@ export default function PackagesExperience() {
   const [marketKey,setMarketKey] = useState("international");
   const [expanded,setExpanded] = useState("");
   const [filter,setFilter] = useState("all");
+  const [estimate,setEstimate] = useState({id:"starter-website",revision:0});
+  const selectEstimate = id => setEstimate(previous => ({id,revision:previous.revision+1}));
   const market = markets[marketKey];
   const comparison = market.packages;
   const visible = comparison.filter(item=>filter==="all" || packageStyles[item.id].filter===filter);
@@ -95,9 +98,9 @@ export default function PackagesExperience() {
           </div>
           <p className="sr-only" role="status">{visible.length} packages displayed</p>
           <div data-package-filter={filter} className="creto-package-v2-grid mt-8">
-            {visible.map(item=><PackageCard key={item.id} item={item} market={market} marketKey={marketKey} expanded={expanded===item.id} onToggle={()=>setExpanded(expanded===item.id?"":item.id)}/>)}
+            {visible.map(item=><PackageCard key={item.id} item={item} market={market} marketKey={marketKey} expanded={expanded===item.id} onToggle={()=>setExpanded(expanded===item.id?"":item.id)} onEstimate={()=>selectEstimate(item.id)}/>)}
           </div>
-          <p className="mt-6 text-center text-xs leading-6 text-[#405673]">Final scope and quotation are confirmed after reviewing your business location and project requirements.</p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-[#BBD8ED] bg-white/75 px-5 py-4"><p className="text-sm font-semibold text-[#102744]">Need something tailored to your business?</p><a href="#project-estimator" onClick={()=>selectEstimate("")} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0759D6] px-4 text-sm font-semibold text-white">Build a custom estimate <ArrowUpRight size={15} aria-hidden="true"/></a></div><p className="mt-6 text-center text-xs leading-6 text-[#405673]">Final scope and quotation are confirmed after reviewing your business location and project requirements.</p>
         </div>
         <div className="creto-package-benefits mx-auto mt-10 grid max-w-5xl gap-5 border-t border-[#CFDCE9] pt-7 sm:grid-cols-3">
           {[[Zap,"Flexible scope","Start with the right package."],[ShieldCheck,"Clear agreement","Deliverables confirmed in writing."],[Layers3,"Connected services","Design, development and marketing."]].map(([Icon,title,desc])=><div key={title} className="flex items-center justify-center gap-3"><Icon size={25} className="shrink-0 text-[#0759D6]" aria-hidden="true"/><div><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs text-[#405673]">{desc}</p></div></div>)}
@@ -105,6 +108,8 @@ export default function PackagesExperience() {
       </div>
     </section>
     <div aria-hidden="true" className="creto-package-to-fluid"/>
+      <SectionDivider variant="ribbon" />
+      <section id="project-estimator" className="scroll-mt-28 bg-transparent px-5 py-12 text-[#102744] sm:px-6 sm:py-16" aria-labelledby="project-estimator-heading"><div className="mx-auto max-w-7xl"><div className="mb-7 max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#0759D6]">Interactive project planner</p><h2 id="project-estimator-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Build your project estimate.</h2><p className="mt-3 text-sm leading-7 text-[#405673]">Choose a package above or plan a custom scope. The market and published package prices stay in sync with the pricing cards. Additional requirements are confirmed in a tailored proposal.</p></div><ProjectEstimator key={estimate.revision} marketKey={marketKey} onMarketChange={next=>{setMarketKey(next);setExpanded("");}} initialPackageId={estimate.id}/></div></section>
       <SectionDivider variant="metal" />
 
       <section className="border-y border-[#CFDCE9] bg-transparent px-6 py-16 sm:py-20">
