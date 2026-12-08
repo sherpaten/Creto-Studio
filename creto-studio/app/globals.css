@@ -295,7 +295,7 @@ h1,h2,h3,h4,h5,h6{font-weight:650}
   padding:16px;
   box-shadow:inset 0 1px 0 #fff,0 10px 30px #102b4f12;
 }
-.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) .aspect-\\[16\\/10\\]{
+.creto-fluid-page :is([data-creto-project-card],[data-creto-product-demo],[data-creto-design-service]) [class~="aspect-[16/10]"]{
   border-radius:12px;
   background:#e6f1f8;
 }
