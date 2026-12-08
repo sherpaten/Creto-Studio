@@ -1,26 +1,10 @@
 "use client";
 
 import SectionDivider from "@/components/SectionDivider";
-
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp,
-  Code2, Globe2, MapPin, MonitorSmartphone, Share2, Sparkles,
-  Target, Video, Wallet, Zap
-} from "lucide-react";
-
+import { ArrowUpRight, Check, CheckCircle2, ChevronDown, CircleHelp, Globe2, MapPin, MonitorSmartphone, Share2, Sparkles, Target, Video, Zap, LayoutGrid, Rocket, Laptop, Layers3, ShieldCheck } from "lucide-react";
 import { markets } from "@/lib/packages";
-
-
-const packageImages = {
-  "starter-website": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
-  "business-website": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
-  "social-media": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1200&q=85",
-  "video-content": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=85",
-  "digital-growth": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85"
-};
 
 const faqs = [
   ["Can I customise a package?", "Yes. The listed packages provide a clear starting scope. If you need different features, quantities or a combination of services, tell us about your requirements and we can prepare a tailored proposal."],
@@ -31,90 +15,91 @@ const faqs = [
   ["Which regional price applies to my business?", "Nepal pricing is intended for eligible Nepal-based clients. International pricing applies to clients based outside Nepal. We confirm your business location and project requirements during the enquiry process before issuing a quotation."]
 ];
 
-function Price({ market, value }) {
-  return <div className="flex items-end gap-2"><span className="pb-1 text-sm font-semibold text-[#0878C8]">{market.currency}</span><span className="text-4xl font-semibold tracking-tight text-[#102744] sm:text-5xl">{value}</span></div>;
+
+const filters = [
+  { id: "all", label: "All packages", icon: LayoutGrid },
+  { id: "website", label: "Websites", icon: Laptop },
+  { id: "social", label: "Social media", icon: Share2 },
+  { id: "video", label: "Video content", icon: Video },
+  { id: "growth", label: "Digital growth", icon: Target },
+];
+const packageStyles = {
+  "starter-website": { icon: Rocket, filter: "website", area: "starter" },
+  "business-website": { icon: Laptop, filter: "website", area: "business" },
+  "social-media": { icon: Share2, filter: "social", area: "social" },
+  "video-content": { icon: Video, filter: "video", area: "video" },
+  "digital-growth": { icon: Target, filter: "growth", area: "growth" },
+};
+
+function PackageCard({ item, market, marketKey, expanded, onToggle }) {
+  const { icon: Icon, area } = packageStyles[item.id];
+  const dark = item.popular || item.id === "digital-growth";
+  const billing = item.unit === "one-time" ? "One-time project fee" : item.unit === "per month" ? "Per month" : "Fixed package total";
+  return <article data-package-id={item.id} className={`creto-package-card creto-package-v2-card ${dark ? "creto-package-v2-dark" : ""} ${item.popular ? "creto-package-v2-featured" : ""}`} style={{ "--package-area": area }}>
+    <div className="creto-package-wave" aria-hidden="true"/>
+    <div className="relative flex flex-col gap-3">
+      <div className="flex items-center gap-3">
+        <span className="creto-package-v2-icon"><Icon size={27} strokeWidth={1.8} aria-hidden="true"/></span>
+        <div className="min-w-0 flex-1"><p className="creto-package-v2-category">{item.category}</p><h3 className="text-xl font-semibold leading-tight sm:text-2xl">{item.name}</h3></div>
+      </div>
+      {item.popular && <span className="creto-package-v2-badge">Featured package</span>}
+      <p className="creto-package-v2-muted text-sm leading-6">{item.intro}</p>
+      <div className="creto-package-v2-price">
+        <span className="text-xs font-semibold">{market.currency}</span><span className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{item.price}</span>
+        <span className="creto-package-v2-muted text-xs">{billing}</span>
+      </div>
+      <ul className="space-y-2">{item.features.slice(0,3).map(feature=><li key={feature} className="flex items-start gap-2 text-sm leading-5"><Check size={16} className="creto-package-v2-check mt-0.5 shrink-0" aria-hidden="true"/>{feature}</li>)}</ul>
+      <button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`package-details-${item.id}`} className="creto-package-v2-details flex min-h-11 w-full items-center justify-between gap-2 border-t pt-2 text-left text-sm font-semibold"><span>{expanded ? "See less" : "See more"}</span><ChevronDown size={17} className={expanded?"rotate-180":""} aria-hidden="true"/></button>
+      <div id={`package-details-${item.id}`} hidden={!expanded} className="creto-package-v2-expanded rounded-lg p-3">
+        <ul className="space-y-2">{item.features.slice(3).map(feature=><li key={feature} className="flex gap-2 text-sm leading-6"><Check size={15} className="creto-package-v2-check mt-1 shrink-0" aria-hidden="true"/>{feature}</li>)}</ul>
+        {item.note && <p className="creto-package-v2-muted mt-3 text-xs leading-6">{item.note}</p>}
+        <p className="creto-package-v2-muted mt-3 text-sm leading-6"><strong>Ideal for: </strong>{item.best}</p>
+      </div>
+      <Link href={`/contact?package=${encodeURIComponent(item.name)}&market=${marketKey}&currency=${market.currency}&price=${item.price}`} className="creto-package-v2-action inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">Get started <ArrowUpRight size={16} aria-hidden="true"/></Link>
+    </div>
+  </article>;
 }
 
 export default function PackagesExperience() {
-  const [marketKey, setMarketKey] = useState("international");
-  const [expanded, setExpanded] = useState("");
+  const [marketKey,setMarketKey] = useState("international");
+  const [expanded,setExpanded] = useState("");
+  const [filter,setFilter] = useState("all");
   const market = markets[marketKey];
-  const comparison = useMemo(() => market.packages, [market]);
+  const comparison = market.packages;
+  const visible = comparison.filter(item=>filter==="all" || packageStyles[item.id].filter===filter);
 
-  return (
-    <>
-      <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#030B1C] px-6 pb-16 pt-36 text-white sm:pb-24 sm:pt-44">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_10%,rgba(8,120,232,.28),transparent_42%),radial-gradient(ellipse_at_10%_90%,rgba(32,185,255,.12),transparent_40%),linear-gradient(120deg,#050B18,#07152B_60%,#061329)]" />
-        <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[1.2fr_.8fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.24em] text-[#79C9FF]"><Sparkles size={14}/> CRETO STUDIO · PACKAGES & PRICING</p>
-            <h1 className="creto-display mt-6 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-.04em] sm:text-6xl lg:text-7xl">The right digital partner. <span className="bg-gradient-to-r from-[#62BFFF] via-[#20B9FF] to-[#A5E8FF] bg-clip-text text-transparent">A clearer way forward.</span></h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-blue-100/75 sm:text-lg">From your first business website to a more consistent digital presence, explore practical packages designed to help your business look credible, connect with customers and grow with confidence.</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#choose-market" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/40 transition hover:-translate-y-0.5">Explore packages <ArrowRight size={17}/></a>
-              <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.04] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">Discuss a project <ArrowUpRight size={17}/></Link>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-blue-100/60"><span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-[#64C7FF]"/> Clear deliverables</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-[#64C7FF]"/> Transparent scope</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={15} className="text-[#64C7FF]"/> Regional pricing</span></div>
-          </div>
-          <div className="relative hidden lg:block">
-            <div className="absolute -inset-8 rounded-full bg-[#0878E8]/15 blur-3xl"/>
-            <div className="relative rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#102B50] to-[#071426] p-8 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-5"><span className="text-xs font-bold uppercase tracking-[.2em] text-blue-100/60">Digital, made practical</span><Globe2 className="text-[#7DD1FF]" size={21}/></div>
-              <div className="grid grid-cols-2 gap-3 pt-6">
-                {[{icon:Code2,label:"Websites",sub:"Build your presence"},{icon:Share2,label:"Social media",sub:"Stay connected"},{icon:Video,label:"Video content",sub:"Tell your story"},{icon:Target,label:"Digital growth",sub:"Move with purpose"}].map(({icon:Icon,label,sub})=><div key={label} className="rounded-2xl border border-white/10 bg-white/[.045] p-5"><Icon className="mb-7 text-[#79CFFF]" size={22}/><p className="font-semibold text-white">{label}</p><p className="mt-1 text-xs text-blue-100/55">{sub}</p></div>)}
-              </div>
-              <p className="mt-6 text-sm leading-7 text-blue-100/65">A considered mix of design, technology and ongoing creative support — shaped around what your business needs next.</p>
-            </div>
-          </div>
+  return <>
+    <section className="creto-package-atmosphere relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-6 sm:pt-36 sm:pb-20">
+      <div className="creto-package-background" aria-hidden="true"/>
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="creto-package-kicker text-xs font-bold uppercase tracking-[.24em]">Packages &amp; pricing</p>
+          <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-.045em] sm:text-6xl">Find the right <span className="text-[#0759D6]">package.</span></h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#405673]">Flexible packages for your business, from establishing a professional website to developing a consistent digital presence.</p>
         </div>
-      </section>
-
-      <SectionDivider variant="metal" />
-
-      <section id="choose-market" className="scroll-mt-20 border-b border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">One studio · Two regional markets</p>
-            <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Choose your market to view pricing.</h2>
-            <p className="mt-4 text-sm leading-7 text-blue-100/65 sm:text-base">We keep regional price lists separate for a clearer experience. Select the market that matches your business location.</p>
+        <div id="choose-market" className="mx-auto mt-7 max-w-2xl scroll-mt-28 text-center">
+          <p className="text-xs font-semibold text-[#405673]">Choose your business location to view pricing</p>
+          <div role="group" aria-label="Pricing market" className="mt-3 flex flex-wrap justify-center gap-2">
+            {[{key:"nepal",title:"Nepal",currency:"NPR",detail:"For eligible Nepal-based clients"},{key:"international",title:"International",currency:"USD",detail:"For clients based outside Nepal"}].map(option=><button key={option.key} type="button" onClick={()=>{setMarketKey(option.key);setExpanded("");}} aria-pressed={marketKey===option.key} aria-label={option.title+" "+option.detail} className="creto-package-market min-h-11 rounded-full border px-5 py-2 text-sm font-semibold">{option.title} · {option.currency}</button>)}
           </div>
-          <div className="mx-auto mt-9 grid max-w-2xl gap-4 sm:grid-cols-2">
-            {[{key:"nepal",flag:"🇳🇵",title:"Nepal",currency:"NPR",detail:"For eligible Nepal-based clients"},{key:"international",flag:"🌍",title:"International",currency:"USD",detail:"For clients based outside Nepal"}].map((option)=><button key={option.key} type="button" onClick={()=>{setMarketKey(option.key);setExpanded("business-website");}} aria-pressed={marketKey===option.key} className={`group rounded-2xl border p-6 text-left transition duration-200 ${marketKey===option.key?"border-[#45BFFF] bg-[#0D2A4C] shadow-[0_0_0_1px_rgba(69,191,255,.2)]":"border-white/10 bg-[#0A1C34] hover:border-white/25"}`}>
-              <div className="flex items-center justify-between"><span className="text-3xl">{option.flag}</span><span className={`flex h-6 w-6 items-center justify-center rounded-full border ${marketKey===option.key?"border-[#62C6FF] bg-[#0878E8] text-white":"border-white/25 text-transparent"}`}><Check size={14}/></span></div>
-              <p className="mt-5 text-xl font-semibold text-white">{option.title}</p><p className="mt-1 text-sm text-blue-100/60">{option.detail}</p><p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-[#83D2FF]">View prices in {option.currency}</p>
-            </button>)}
-          </div>
-          <p className="mt-5 text-center text-xs text-blue-100/45">Showing {market.label} packages · {market.currency}</p>
+          <p aria-live="polite" className="mt-3 text-xs text-[#526278]">Showing {market.label} pricing · {market.currency}. Eligibility confirmed during enquiry.</p>
         </div>
-      </section>
-
-      <section id="package-list" className="scroll-mt-20 bg-[#030B1C] px-6 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">{market.label} · {market.currency} pricing</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">Packages built around real business needs.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-blue-100/65">Explore the scope, deliverables and investment for each service. Select a package to see more detail.</p></div>
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs text-blue-100/65"><Wallet size={15} className="text-[#72CCFF]"/> {market.currency} · {market.label}</span>
+        <div id="package-list" className="mt-8 scroll-mt-28">
+          <div role="group" aria-label="Filter packages" className="flex flex-wrap justify-center gap-2 sm:gap-3">
+            {filters.map(({id,label,icon:Icon})=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>{setFilter(id);setExpanded("");}} className="creto-package-filter inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"><Icon size={16} aria-hidden="true"/>{label}</button>)}
           </div>
-          <div className="creto-package-grid mt-10 grid grid-cols-1 items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {market.packages.map((item,index)=><article key={item.id} className={`creto-package-card relative flex min-w-0 flex-col overflow-hidden rounded-3xl border bg-white p-6 shadow-[0_18px_50px_rgba(15,35,60,.09)] transition hover:-translate-y-1 hover:border-[#168BFF]/45 sm:p-7 ${item.popular?"creto-package-highlight border-[#168BFF]/45":"border-[#E5EAF0]"}`}>
-              {item.popular&&<span className="absolute left-5 top-5 z-10 rounded-full border border-white/40 bg-[#0759D6] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.16em] text-white">Featured package</span>}
-              <div className="-mx-6 -mt-6 mb-5 overflow-hidden sm:-mx-7 sm:-mt-7">
-                <Image src={packageImages[item.id]} alt={`${item.name} service preview`} width={1200} height={720} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" quality={82} className="h-44 w-full object-cover transition duration-700 hover:scale-[1.03] sm:h-48" />
-              </div>
-              <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#0878C8]">{item.category}</span><span className="text-xs text-slate-400">0{index+1}</span></div>
-              <h3 className="mt-5 text-xl font-bold text-[#102744]">{item.name}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">{item.intro}</p>
-              <div className="creto-price-panel mt-6 rounded-2xl border border-[#D6E5F1] p-4"><Price market={market} value={item.price}/><p className="mt-1 text-xs text-slate-500">{item.unit==="one-time"?"One-time project fee":item.unit==="per month"?"Monthly service fee":item.unit==="package total"?"Fixed package total":"Service fee"}</p></div>
-              <p className="mt-5 text-[10px] font-bold uppercase tracking-[.18em] text-[#0878C8]">What&apos;s included</p>
-              <ul className="mt-3 space-y-2">{item.features.slice(0,3).map(feature=><li key={feature} className="flex items-start gap-2 text-xs leading-6 text-slate-600"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#65C9FF]"/>{feature}</li>)}</ul>
-              <button type="button" onClick={()=>setExpanded(expanded===item.id?"":item.id)} aria-expanded={expanded===item.id} aria-controls={`package-details-${item.id}`} className="mt-5 inline-flex w-full items-center justify-between border-t border-slate-200 pt-5 text-sm font-semibold text-[#0878C8] hover:text-[#0759D6]"><span>{expanded===item.id?"See less":"See more"}</span><ChevronDown size={17} className={`transition-transform ${expanded===item.id?"rotate-180":""}`}/></button>
-              {<div id={`package-details-${item.id}`} hidden={expanded!==item.id} className="mt-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4"><ul className="space-y-2">{item.features.slice(3).map(feature=><li key={feature} className="flex items-start gap-2 text-xs leading-6 text-slate-600"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#65C9FF]"/>{feature}</li>)}</ul>{item.note&&<p className="mt-4 border-t border-slate-200 pt-4 text-xs leading-6 text-slate-500">{item.note}</p>}<p className="mt-4 border-t border-slate-200 pt-4 text-sm leading-7 text-slate-600"><strong className="font-semibold text-[#102744]">Ideal for: </strong>{item.best}</p></div>}
-              <Link href={`/contact?package=${encodeURIComponent(item.name)}&market=${marketKey}&currency=${market.currency}&price=${item.price}`} className="creto-primary-button mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0759D6] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0878E8]">Get started <ArrowUpRight size={16}/></Link>
-            </article>)}
+          <p className="sr-only" role="status">{visible.length} packages displayed</p>
+          <div data-package-filter={filter} className="creto-package-v2-grid mt-8">
+            {visible.map(item=><PackageCard key={item.id} item={item} market={market} marketKey={marketKey} expanded={expanded===item.id} onToggle={()=>setExpanded(expanded===item.id?"":item.id)}/>)}
           </div>
-          <p className="mt-7 text-center text-xs leading-6 text-blue-100/40">Prices are shown in {market.currency}. Final scope and quotation are confirmed after reviewing your business location and project requirements.</p>
+          <p className="mt-6 text-center text-xs leading-6 text-[#405673]">Final scope and quotation are confirmed after reviewing your business location and project requirements.</p>
         </div>
-      </section>
-
+        <div className="creto-package-benefits mx-auto mt-10 grid max-w-5xl gap-5 border-t border-[#CFDCE9] pt-7 sm:grid-cols-3">
+          {[[Zap,"Flexible scope","Start with the right package."],[ShieldCheck,"Clear agreement","Deliverables confirmed in writing."],[Layers3,"Connected services","Design, development and marketing."]].map(([Icon,title,desc])=><div key={title} className="flex items-center justify-center gap-3"><Icon size={25} className="shrink-0 text-[#0759D6]" aria-hidden="true"/><div><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs text-[#405673]">{desc}</p></div></div>)}
+        </div>
+      </div>
+    </section>
+    <div aria-hidden="true" className="creto-package-to-navy"/>
       <SectionDivider variant="metal" />
 
       <section className="border-y border-white/10 bg-[#07182F] px-6 py-16 sm:py-20">
