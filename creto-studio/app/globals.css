@@ -454,3 +454,10 @@ h1,h2,h3,h4,h5,h6{font-weight:650}
   .creto-glass-nav-shine::after{animation-duration:10s}
 }
 @media(prefers-reduced-motion:reduce){.creto-glass-wave *,.creto-glass-nav-shine::after{animation:none!important}}
+/* Light form controls and accessible keyboard navigation. */
+.creto-fluid-page{color-scheme:light}
+.creto-fluid-page .creto-finish-footer{color-scheme:dark}
+.creto-skip-link{position:fixed;top:8px;left:8px;z-index:2147483647;transform:translateY(-150%);background:#0759d6;color:white;padding:12px 18px;border-radius:8px}
+.creto-skip-link:focus{transform:none;outline:2px solid white;outline-offset:2px}
+.creto-fluid-page :is(input,textarea,select):focus-visible{outline:2px solid #0759d6;outline-offset:2px}
+.creto-fluid-page :is(button,a):focus-visible{scroll-margin-block:90px}
