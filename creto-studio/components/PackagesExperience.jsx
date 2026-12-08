@@ -48,6 +48,11 @@ function PackageCard({ item, market, marketKey, expanded, onToggle }) {
         <span className="text-xs font-semibold">{market.currency}</span><span className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{item.price}</span>
         <span className="creto-package-v2-muted text-xs">{billing}</span>
       </div>
+      {item.breakdown && <div className="rounded-xl border border-[#CFDCE9] bg-[#EAF3FA] p-3 text-[#102744]" data-package-breakdown>
+        <p className="mb-2 text-xs font-semibold text-[#315c86]">Monthly investment breakdown</p>
+        <dl className="space-y-2">{item.breakdown.map(part=><div key={part.label} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-xs"><dt>{part.label}</dt><dd className="font-semibold tabular-nums">{market.currency} {part.amount}</dd></div>)}</dl>
+        <p className="mt-2 border-t border-[#CFDCE9] pt-2 text-xs leading-5 text-[#405673]">Meta ad spend is included in this monthly total.</p>
+      </div>}
       <ul className="space-y-2">{item.features.slice(0,3).map(feature=><li key={feature} className="flex items-start gap-2 text-sm leading-5"><Check size={16} className="creto-package-v2-check mt-0.5 shrink-0" aria-hidden="true"/>{feature}</li>)}</ul>
       <button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`package-details-${item.id}`} className="creto-package-v2-details flex min-h-11 w-full items-center justify-between gap-2 border-t pt-2 text-left text-sm font-semibold"><span>{expanded ? "See less" : "See more"}</span><ChevronDown size={17} className={expanded?"rotate-180":""} aria-hidden="true"/></button>
       <div id={`package-details-${item.id}`} hidden={!expanded} className="creto-package-v2-expanded rounded-lg p-3">
@@ -110,6 +115,7 @@ export default function PackagesExperience() {
               <thead className="bg-white/[.06]"><tr><th className="p-4 font-semibold text-white">Package</th>{comparison.map(p=><th key={p.id} className="p-4 font-semibold text-white">{p.name}</th>)}</tr></thead>
               <tbody className="divide-y divide-white/10 bg-[#09172B]">
                 <tr><th className="p-4 font-medium text-blue-100/60">Price</th>{comparison.map(p=><td key={p.id} className="p-4 font-semibold text-[#8DD8FF]">{market.currency} {p.price}</td>)}</tr>
+                <tr><th className="p-4 font-medium text-blue-100/60">Meta ad budget</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.breakdown ? market.currency+" "+p.breakdown[1].amount+" included" : "Not included"}</td>)}</tr>
                 <tr><th className="p-4 font-medium text-blue-100/60">Billing</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.unit}</td>)}</tr>
                 <tr><th className="p-4 font-medium text-blue-100/60">Main focus</th>{comparison.map(p=><td key={p.id} className="p-4 text-blue-100/70">{p.category}</td>)}</tr>
                 <tr><th className="p-4 font-medium text-blue-100/60">Best for</th>{comparison.map(p=><td key={p.id} className="max-w-[190px] p-4 text-xs leading-6 text-blue-100/60">{p.best}</td>)}</tr>
@@ -146,7 +152,7 @@ export default function PackagesExperience() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#67C5FF]">Good to know</p><h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">A clear scope makes a better project.</h2><p className="mt-5 text-sm leading-7 text-blue-100/65">Before work begins, we confirm the deliverables, timeline, payment schedule and any project-specific requirements in writing.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {["Website packages are one-time project fees; monthly marketing packages are billed in advance.","Domain registration, hosting and third-party subscriptions are excluded unless specifically quoted.","Paid advertising budgets are not included in social media or Digital Growth packages.","Clients provide required brand assets, content and video footage unless otherwise agreed.","Included revisions and monthly deliverables are limited to the package scope.","Additional features, requests or out-of-scope work are quoted separately."].map((text,i)=><div key={i} className="flex gap-3 rounded-xl border border-white/10 bg-white/[.035] p-4 text-sm leading-6 text-blue-100/65"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#67C5FF]"/>{text}</div>)}
+            {["Website packages are one-time project fees; monthly marketing packages are billed in advance.","Domain registration, hosting and third-party subscriptions are excluded unless specifically quoted.","Nepal Social Media Management includes NPR 20,000 in Meta ad spend. International Social Media Management and Digital Growth exclude paid advertising unless separately agreed.","Clients provide required brand assets, content and video footage unless otherwise agreed.","Included revisions and monthly deliverables are limited to the package scope.","Additional features, requests or out-of-scope work are quoted separately."].map((text,i)=><div key={i} className="flex gap-3 rounded-xl border border-white/10 bg-white/[.035] p-4 text-sm leading-6 text-blue-100/65"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#67C5FF]"/>{text}</div>)}
           </div>
         </div>
       </section>
