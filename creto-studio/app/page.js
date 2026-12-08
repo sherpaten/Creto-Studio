@@ -44,10 +44,13 @@ export default function Page() {
         <Hero />
         <SectionDivider variant="metal" animated />
         <ServicesGrid />
+        <SectionDivider variant="ribbon" />
         <Projects />
         <SectionDivider variant="particles" animated />
         <DesignShowcase preview />
+        <SectionDivider variant="metal" />
         <Process />
+        <SectionDivider variant="particles" />
         <ContentGuide page="home" />
         <SectionDivider variant="ribbon" animated />
         <HomeCallout />

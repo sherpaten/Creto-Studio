@@ -56,6 +56,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </header>
+      <SectionDivider variant="ribbon" />
 
       <main className="w-full min-w-0 overflow-hidden">
         <section id="our-services" className="mx-auto box-border w-full max-w-7xl scroll-mt-24 px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">

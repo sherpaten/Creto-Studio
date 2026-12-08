@@ -125,7 +125,7 @@ export default function PackagesExperience() {
           <p className="mt-3 text-xs text-[#405673]">Scroll horizontally to compare all five packages on smaller screens.</p>
         </div>
       </section>
-
+      <SectionDivider variant="particles" />
       <section className="bg-transparent px-6 py-16 text-[#102744] sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -147,7 +147,7 @@ export default function PackagesExperience() {
           </div>
         </div>
       </section>
-
+      <SectionDivider variant="ribbon" />
       <section className="border-y border-[#CFDCE9] bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.75fr_1.25fr]">
           <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Good to know</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">A clear scope makes a better project.</h2><p className="mt-5 text-sm leading-7 text-[#405673]">Before work begins, we confirm the deliverables, timeline, payment schedule and any project-specific requirements in writing.</p></div>
@@ -162,7 +162,7 @@ export default function PackagesExperience() {
       <section className="bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl"><div className="text-center"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Frequently asked questions</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">A few things you may be wondering.</h2></div><div className="mt-9 space-y-3">{faqs.map(([q,a],i)=><details key={q} className="group rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-5 open:border-[#258FEA]/40"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#102744]"><span className="flex items-center gap-3"><CircleHelp size={17} className="shrink-0 text-[#0759D6]"/>{q}</span><ChevronDown size={18} className="shrink-0 text-[#405673] transition group-open:rotate-180"/></summary><p className="mt-4 pl-8 text-sm leading-7 text-[#405673]">{a}</p></details>)}</div></div>
       </section>
-
+      <SectionDivider variant="metal" />
       <section className="border-y border-[#258FEA]/20 bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-9 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Regional pricing policy</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">Clear regional pricing. Confirmed before you commit.</h2><p className="mt-5 text-sm leading-7 text-[#405673]">Creto Studio offers region-based service packages. Nepal pricing is exclusively intended for eligible Nepal-based clients. International pricing applies to clients based outside Nepal. Final pricing is confirmed according to the client&apos;s business location and project requirements.</p></div>

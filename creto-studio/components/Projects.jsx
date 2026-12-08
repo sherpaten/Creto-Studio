@@ -1,3 +1,4 @@
+import SectionDivider from "@/components/SectionDivider";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -133,6 +134,7 @@ export default function Projects({ detailed = false }) {
           <a href={client.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit restaurant website (external) <ArrowUpRight size={16}/></a>
         </div>
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">{websites.map(project=><ProjectCard key={project.title} project={project} detailed/>)}</div>
+        <div className="mt-12"><SectionDivider variant="ribbon" /></div>
         <section id="product-lab" className="mt-20 border-t border-[#CFDCE9] pt-12">
           <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Product Lab</p><h3 className="mt-3 text-3xl font-semibold text-[#102744]">Experiments and interactive demos</h3><p className="mt-4 text-sm leading-7 text-[#405673]">Studio-built demonstrations, not client commissions. Preview interfaces use sample content and workflows; live payments and backend integrations are not represented as production-ready.</p></div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
