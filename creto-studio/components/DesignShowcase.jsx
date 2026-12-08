@@ -79,9 +79,7 @@ const visualDesigns = [
 // Images are checked during rendering so an incomplete asset upload never creates broken previews.
 // Local concept images become visible automatically on the next build once committed under public/design-concepts.
 function getDesigns() {
-  return [...manusDesigns, ...visualDesigns.filter(design =>
-    existsSync(join(process.cwd(), "public", design.image.slice(1)))
-  )];
+  return [...manusDesigns, ...visualDesigns].filter(design => existsSync(join(process.cwd(), "public", design.image.slice(1))));
 }
 
 export default function DesignShowcase({ preview = false }) {
@@ -98,15 +96,16 @@ export default function DesignShowcase({ preview = false }) {
       </div>
       <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {designs.map(design=><article key={design.name} data-creto-design-service={design.service} className="flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
-          <a href={design.url || design.image} target="_blank" rel="noreferrer" aria-label={design.url ? `Open the independent ${design.name} design concept` : `View full-size ${design.name} concept image`} className="block rounded-md">
-            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image unoptimized src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain"/></div>
+          <a href={design.image} target="_blank" rel="noreferrer" aria-label={`View full-size ${design.name} concept image`} className="block rounded-md">
+            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain"/></div>
           </a>
           <span className="mt-4 w-fit rounded-md border border-[#BBD8ED] bg-[#E6F3FB] px-3 py-1.5 text-xs font-semibold text-[#0759D6]">{design.service}</span>
           <h3 className="mt-3 text-xl font-semibold text-[#102744]">{design.name}</h3>
           <p className="mt-2 text-xs font-medium text-[#405673]">{design.category}</p>
           <p className="mt-3 flex-1 text-sm leading-7 text-[#405673]">{design.description}</p>
           <p className="mt-3 text-xs text-[#526278]">{design.url ? "Independent website concept · Created using Manus" : "Independent visual mockup · Illustrative content"}</p>
-          <a href={design.url || design.image} target="_blank" rel="noreferrer" aria-label={design.url ? `Explore ${design.name} concept` : `Enlarge ${design.name} concept image`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0759D6]">{design.url ? <>Explore concept <ArrowUpRight size={16} aria-hidden="true"/></> : <>View design <Maximize2 size={16} aria-hidden="true"/></>}</a>
+          <a href={design.image} target="_blank" rel="noreferrer" aria-label={`Enlarge ${design.name} concept image`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0759D6]">View design <Maximize2 size={16} aria-hidden="true"/></a>
+          {design.url && <a href={design.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-xs text-[#405673] hover:underline">External concept (if available) <ArrowUpRight size={14} aria-hidden="true"/></a>}
         </article>)}
       </div>
       {preview && <div className="mt-9 flex justify-center"><Link href="/projects#design-showcase" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0759D6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0878E8]">View all design concepts <ArrowUpRight size={16} aria-hidden="true"/></Link></div>}
