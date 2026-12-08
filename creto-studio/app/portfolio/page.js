@@ -2,6 +2,7 @@ import SectionDivider from "@/components/SectionDivider";
 import { serviceContent } from "@/app/services/service-content";
 import ContentGuide from "@/components/ContentGuide";
 import Projects from "@/components/Projects";
+import ResourceSection from "@/components/ResourceSection";
 import DesignShowcase from "@/components/DesignShowcase";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
@@ -109,7 +110,8 @@ export default function PortfolioPage() {
         <SectionDivider variant="particles" />
         <div id="selected-work" className="scroll-mt-32">
           <Projects />
-          <div className="mx-auto max-w-7xl px-6"><Link href="/resources/case-studies" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#CFDCE9] bg-white/75 px-5 text-sm font-semibold text-[#0759D6]">Read our project case studies <ArrowUpRight size={16}/></Link></div>
+          <SectionDivider variant="metal" />
+          <ResourceSection collection="case-studies" id="case-studies" />
           <SectionDivider variant="metal" />
           <DesignShowcase />
         </div>
