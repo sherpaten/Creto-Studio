@@ -17,7 +17,7 @@ function enableTracking() {
 }
 
 export function CookieSettingsButton() {
-  return <button type="button" onClick={() => window.dispatchEvent(new Event(eventName))} className="min-h-10 text-left hover:text-[#8BD8FF] hover:underline">Cookie settings</button>;
+  return <button type="button" onClick={() => window.dispatchEvent(new Event(eventName))} className="min-h-10 text-left hover:text-[#0750B8] hover:underline">Cookie settings</button>;
 }
 
 export default function CookieConsent() {
