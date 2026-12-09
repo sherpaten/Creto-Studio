@@ -16,7 +16,6 @@ const footerGroups = [
   {
     title: "Explore",
     links: [
-      ["About Creto", "/about"],
       ["Services", "/services"],
       ["Packages & pricing", "/packages"],
       ["Projects", "/projects"],
@@ -24,13 +23,12 @@ const footerGroups = [
     ],
   },
   {
-    title: "Resources",
+    title: "Studio",
     links: [
-      ["Project estimator", "/packages#project-estimator"],
-      ["Case studies", "/portfolio#case-studies"],
-      ["Industry solutions", "/projects#industry-solutions"],
+      ["About Creto", "/about"],
       ["Creto Insights", "/resources/insights"],
       ["Contact", "/contact"],
+      ["Project estimator", "/packages#project-estimator"],
     ],
   },
 ];
@@ -39,9 +37,9 @@ export default function MarketingFooter() {
   return (
     <footer className="creto-finish-footer border-t border-[#294564] bg-[#030B1C] text-[#F5F8FC]">
       <GlassWave footer />
-      <div className="relative mx-auto grid max-w-7xl gap-4 px-5 py-5 sm:px-6 md:grid-cols-[1fr_1.2fr] md:gap-8 md:py-6 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl gap-2 px-4 py-3 sm:px-6 md:grid-cols-[1fr_1.5fr] md:gap-6 md:py-3 lg:px-8">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-2 md:justify-start md:gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-1 md:justify-start md:gap-3">
             <Link href="/" aria-label="Creto Studio home" className="inline-flex shrink-0 items-center rounded bg-white p-1">
               <Image src="/logo.png" alt="Creto Studio" width={144} height={96} sizes="60px" className="h-8 w-auto"/>
             </Link>
@@ -57,32 +55,32 @@ export default function MarketingFooter() {
               ))}
             </div>
           </div>
-          <p className="mt-3 max-w-sm text-sm leading-5 text-[#B7CAE4]">Your vision, our innovation. Design, technology and digital growth for your business.</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <p className="mt-1 text-sm leading-5 text-[#B7CAE4]">Your vision, our innovation.</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0 text-sm">
             <a href="https://wa.me/9779747457986" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-[#8BD8FF] hover:underline">Let's talk <ArrowUpRight size={14} aria-hidden="true"/></a>
             <a href="mailto:info@cretostudio.com" className="inline-flex min-h-10 min-w-0 items-center gap-1.5 break-all text-[#B7CAE4] hover:text-[#8BD8FF]"><Mail size={14} className="shrink-0" aria-hidden="true"/>info@cretostudio.com</a>
           </div>
         </div>
-        <nav aria-label="Footer navigation" className="grid min-w-0 grid-cols-2 gap-4 sm:gap-6">
+        <nav aria-label="Footer navigation" className="grid min-w-0 grid-cols-2 gap-x-4 sm:gap-x-6">
           {footerGroups.map(group => (
             <div key={group.title} className="min-w-0">
-              <h2 className="mb-1 text-xs font-semibold uppercase tracking-[.14em] text-[#F5F8FC]">{group.title}</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[.14em] text-[#F5F8FC]">{group.title}</h2>
               <ul className="text-sm text-[#B7CAE4]">
-                {group.links.map(([label, href]) => <li key={href}><Link href={href} className="flex min-h-9 items-center py-1.5 leading-5 transition-colors hover:text-[#8BD8FF]">{label}</Link></li>)}
+                {group.links.map(([label, href]) => <li key={href}><Link href={href} className="flex min-h-8 items-center py-0.5 leading-5 transition-colors hover:text-[#8BD8FF]">{label}</Link></li>)}
               </ul>
             </div>
           ))}
         </nav>
       </div>
       <div className="relative border-t border-[#375573]/70">
-        <div className="mx-auto max-w-7xl px-5 py-2 sm:px-6 lg:px-8">
-          <nav aria-label="Business policies" className="grid grid-cols-2 gap-x-4 text-xs text-[#D5E6F5] sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
+        <div className="mx-auto max-w-7xl px-4 py-0 sm:px-6 lg:px-8">
+          <nav aria-label="Business policies" className="grid grid-cols-2 gap-x-3 text-xs text-[#D5E6F5] sm:flex sm:flex-wrap sm:items-center sm:gap-x-5">
             {policyLinks.map(item => <Link key={item.href} href={item.href} className="inline-flex min-h-10 items-center hover:text-[#8BD8FF] hover:underline">{item.label}</Link>)}
             <CookieSettingsButton/>
           </nav>
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[#375573]/50 py-2 text-xs text-[#B7CAE4]">
-            <span>© {new Date().getFullYear()} Creto Studio. All rights reserved.</span>
-            <span className="inline-flex items-center gap-1.5"><MapPin size={13} aria-hidden="true"/>Made with care in Nepal</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0 border-t border-[#375573]/50 py-1.5 text-xs text-[#B7CAE4]">
+            <span>© {new Date().getFullYear()} Creto Studio.</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin size={13} aria-hidden="true"/>Made in Nepal</span>
           </div>
         </div>
       </div>
