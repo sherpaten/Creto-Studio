@@ -35,7 +35,7 @@ const footerGroups = [
 
 export default function MarketingFooter() {
   return (
-    <footer className="creto-finish-footer border-t border-[#B4CFE4] bg-[#DBEAF7] text-[#102744]">
+    <footer className="creto-finish-footer border-t border-[#B4CFE4] bg-[#E9F2FA] text-[#102744]">
       <GlassWave footer />
       <div className="relative mx-auto grid max-w-7xl gap-2 px-4 py-3 sm:px-6 md:grid-cols-[1fr_1.5fr] md:gap-6 md:py-3 lg:px-8">
         <div className="min-w-0">

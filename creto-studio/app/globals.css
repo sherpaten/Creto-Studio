@@ -261,7 +261,7 @@ h1,h2,h3,h4,h5,h6{font-weight:650}
 .creto-fluid-page .creto-divider-ribbon{height:30px}
 .creto-fluid-page .creto-concept-mockup{background:#e6f1f8;border:1px solid #cddce9}
 .creto-fluid-page .creto-package-to-fluid{height:36px;background:linear-gradient(to bottom,#f9f7f3,transparent)}
-.creto-finish-footer,.creto-fluid-page .creto-finish-footer{color-scheme:light;background:linear-gradient(150deg,#edf5fb 0%,#dbeaf7 58%,#cfe2f4 100%);border-top-color:#b4cfe4;color:#102744}
+.creto-finish-footer,.creto-fluid-page .creto-finish-footer{color-scheme:light;background:linear-gradient(150deg,#f4f9fd 0%,#e9f2fa 58%,#e2eef8 100%);border-top-color:#b4cfe4;color:#102744}
 .creto-fluid-page .creto-finish-footer .font-bold{font-weight:600}
 .creto-fluid-page .creto-process-track:before{opacity:.28}
 .creto-fluid-page a:focus-visible,.creto-fluid-page button:focus-visible,.creto-fluid-page summary:focus-visible{outline:2px solid #0759d6;outline-offset:3px}
