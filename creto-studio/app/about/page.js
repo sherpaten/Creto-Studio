@@ -3,6 +3,7 @@ import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageIntro from "@/components/PageIntro";
 import About from "@/components/About";
@@ -41,7 +42,16 @@ export default function AboutPage() {
               <p className="mt-6 text-base leading-8 text-[#405673]">Creto Studio is a digital creative and technology studio based in Nepal. We work across web development, e-commerce, mobile applications, user experience, custom software and digital growth. Our work is grounded in a simple idea: technology should make things clearer, easier and more useful.</p>
               <p className="mt-4 text-base leading-8 text-[#405673]">Every organisation has its own goals, customers and constraints. We take time to understand those details, then bring the right mix of creative thinking and technical execution to the project. The result is work shaped around a real purpose—not a one-size-fits-all template.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {["Strategy", "Design", "Engineering", "Digital growth"].map((item) => <span key={item} className="rounded-full border border-[#58BFFF]/25 bg-[#FCFAF6] px-4 py-2 text-xs font-semibold text-[#405673]">{item}</span>)}
+                {[
+                  { label: "Strategy", href: "#approach", description: "Our approach and process" },
+                  { label: "Design", href: "/services/ui-ux-design", description: "UI/UX design services" },
+                  { label: "Engineering", href: "/services/web-development", description: "Web development services" },
+                  { label: "Digital growth", href: "/services/digital-marketing", description: "SEO and digital marketing services" },
+                ].map(({ label, href, description }) => (
+                  <Link key={label} href={href} aria-label={label + " — " + description} className="group inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#58BFFF]/40 bg-[#FCFAF6] px-4 py-2 text-xs font-semibold text-[#405673] transition-colors hover:border-[#0759D6] hover:bg-[#E6F3FB] hover:text-[#0759D6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0759D6]">
+                    {label}<ArrowUpRight size={13} aria-hidden="true" className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"/>
+                  </Link>
+                ))}
               </div>
             </div>
             <div className="relative">
@@ -69,7 +79,7 @@ export default function AboutPage() {
         <About />
 
         <SectionDivider variant="particles" />
-        <section className="relative overflow-hidden bg-transparent py-20 sm:py-28">
+        <section id="approach" className="relative scroll-mt-28 overflow-hidden bg-transparent py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Working with Creto</p>
