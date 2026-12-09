@@ -2,13 +2,13 @@ import SectionDivider from "@/components/SectionDivider";
 import ContentGuide from "@/components/ContentGuide";
 import { pageMetadata } from "@/lib/siteMetadata";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Code2, ShoppingBag, Smartphone, PanelsTopLeft, BrainCircuit, Search, Share2, Compass, Layers3, TrendingUp, Target, ShieldCheck, Gauge, Headphones } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code2, Video, ShoppingBag, Smartphone, PanelsTopLeft, BrainCircuit, Search, Share2, Compass, Layers3, TrendingUp, Target, ShieldCheck, Gauge, Headphones } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import MarketingFooter from "@/components/MarketingFooter";
 
 export const metadata = pageMetadata({
   "title": "Digital Services",
-  "description": "Explore website development, e-commerce, mobile apps, UI/UX design, AI and software, SEO and social media services.",
+  "description": "Explore website development, e-commerce, mobile apps, UI/UX design, AI and software, SEO, social media and video editing services.",
   "path": "/services"
 });
 
@@ -20,6 +20,7 @@ const services = [
   { slug: "ai-software", icon: BrainCircuit, title: "AI & Software Solutions", text: "Practical tools and automation that make complex work simpler and more connected.", detail: "We identify useful opportunities to connect systems, reduce repetitive tasks and build custom software around the way your organisation works.", includes: ["Custom business software", "AI-powered features and assistants", "Workflow automation", "System and API integrations"], bestFor: "Teams improving internal workflows or building new digital tools.", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=75" },
   { slug: "digital-marketing", icon: Search, title: "SEO & Digital Marketing", text: "Stronger search foundations and focused digital activity that help the right people find you.", detail: "We improve discoverability through technical SEO, useful content planning, analytics and campaigns shaped around measurable business objectives.", includes: ["Technical and on-page SEO", "Keyword and content planning", "Analytics and performance review", "Digital campaign support"], bestFor: "Businesses looking to grow qualified traffic and online reach.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=75" },
   { slug: "social-media-management", icon: Share2, title: "Social Media Management", text: "A consistent brand voice and content rhythm across the channels your audience uses.", detail: "We support your social presence with content planning, creative direction, publishing and regular review of what resonates with your audience.", includes: ["Content calendars and planning", "Creative and post design", "Publishing and channel management", "Performance review and refinement"], bestFor: "Brands that want a more consistent and considered social presence.", image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1000&q=75" },
+  { slug: "video-content", icon: Video, title: "Video Editing & Content Creation", text: "Polished short-form and promotional videos shaped around your brand and audience.", detail: "We edit client-supplied footage into platform-ready content, with considered cuts, motion graphics where appropriate, captions and sound. Scope and video quantities are confirmed before work begins.", includes: ["Short-form and promotional video editing", "Instagram Reels, Facebook Reels and TikTok formats", "Motion graphics, transitions and captions", "Music, sound effects and agreed revisions"], bestFor: "Brands and creators with existing footage who need professional edits." },
 ];
 
 const principles = [
@@ -40,16 +41,16 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen creto-fluid-page">
       <Navbar />
-      <header className="relative isolate flex min-h-[590px] items-center overflow-hidden border-b border-[#CFDCE9] sm:min-h-[650px]">
+      <header className="relative isolate flex items-center overflow-hidden border-b border-[#CFDCE9]">
         <div aria-hidden="true" className="creto-brand-atmosphere absolute inset-0 -z-30"/>
         
         
-        <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-6 pb-10 pt-28 sm:pb-14 sm:pt-36 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.24em] text-[#0759D6]">CRETO STUDIO · WHAT WE DO</p>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-tight text-[#102744] sm:text-5xl lg:text-6xl">Digital services that move your business <span className="text-[#0759D6]">forward.</span></h1>
-            <p className="mt-7 max-w-2xl text-base leading-8 text-[#405673] sm:text-lg">From your first website to a complete digital product, we bring strategy, design and technology together to help your business make its next move.</p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.12] tracking-tight text-[#102744] sm:text-5xl lg:text-6xl">Digital services that move your business <span className="text-[#0759D6]">forward.</span></h1>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-[#405673] sm:text-lg">From your first website to a complete digital product, we bring strategy, design and technology together to help your business make its next move.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="#our-services" className="inline-flex items-center gap-2 rounded-full bg-[#0878E8] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Explore our services <ArrowRight size={17} /></Link>
               <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-[#CFDCE9] bg-white/75 px-7 py-3.5 text-sm font-semibold text-[#102744] transition hover:bg-white/75">Discuss your project <ArrowUpRight size={17} /></Link>
             </div>
@@ -59,25 +60,25 @@ export default function ServicesPage() {
       <SectionDivider variant="ribbon" />
 
       <main id="main-content" tabIndex={-1} className="w-full min-w-0 overflow-hidden">
-        <section id="our-services" className="mx-auto box-border w-full max-w-7xl scroll-mt-24 px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="mb-12 max-w-3xl">
+        <section id="our-services" className="mx-auto box-border w-full max-w-7xl scroll-mt-24 px-5 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          <div className="mb-6 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Our capabilities</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-4xl">The right expertise, for your next step.</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-4xl">Explore all eight services.</h2>
             <p className="mt-5 text-base leading-8 text-[#405673]">Every business has a different challenge. Choose a focused service or combine capabilities into one connected project. Each service below outlines what we can help you plan, create and improve.</p>
           </div>
-          <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({slug,icon:Icon,title,text,detail,includes,bestFor},i)=><article key={slug} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-5 sm:p-6">
+          <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {services.map(({slug,icon:Icon,title,text,detail,includes,bestFor},i)=><article id={slug} key={slug} data-creto-service-card className="creto-compact-card creto-premium-card scroll-mt-28 rounded-2xl border p-5">
               <div className="flex items-center justify-between"><span className="creto-compact-icon"><Icon size={25} aria-hidden="true"/></span><span className="text-xs font-medium text-[#0759D6]">0{i+1} / SERVICE</span></div>
               <h3 className="mt-4 text-lg font-bold text-[#102744]">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#405673]">{text}</p>
-              <details className="creto-service-details mt-4">
+              <Link href={`/services/${slug}`} className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#0759D6] hover:underline">View service <ArrowUpRight size={15} aria-hidden="true"/><span className="sr-only">: {title}</span></Link>
+              <details className="creto-service-details mt-1">
                 <summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary>
                 <div className="border-t border-[#CFDCE9] pt-4">
                   <p className="text-sm leading-7 text-[#405673]">{detail}</p>
                   <p className="mt-4 text-xs font-bold uppercase tracking-[.16em] text-[#0759D6]">What we can deliver</p>
                   <ul className="mt-3 space-y-2">{includes.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#405673]"><span className="text-[#0759D6]" aria-hidden="true">•</span>{item}</li>)}</ul>
                   <p className="mt-4 text-sm leading-6 text-[#405673]"><strong className="text-[#102744]">A good fit for: </strong>{bestFor}</p>
-                  <Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0759D6]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link>
                 </div>
               </details>
             </article>)}
