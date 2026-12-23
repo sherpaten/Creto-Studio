@@ -46,9 +46,9 @@ export default function ServicesPage() {
         
         
         <div className="mx-auto w-full max-w-7xl px-6 pb-10 pt-28 sm:pb-14 sm:pt-36 lg:px-8">
-          <div className="max-w-6xl">
+          <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.24em] text-[#0759D6]">CRETO STUDIO · WHAT WE DO</p>
-            <h1 className="mt-4 text-[clamp(2.7rem,7vw,7rem)] font-semibold leading-[.98] tracking-tight text-[#102744]">Digital services that move your business <span className="text-[#0759D6]">forward.</span></h1>
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.12] tracking-tight text-[#102744] sm:text-5xl lg:text-6xl">Digital services that move your business <span className="text-[#0759D6]">forward.</span></h1>
             <p className="mt-4 max-w-2xl text-base leading-8 text-[#405673] sm:text-lg">From your first website to a complete digital product, we bring strategy, design and technology together to help your business make its next move.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="#our-services" className="inline-flex items-center gap-2 rounded-full bg-[#0878E8] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20B9FF]">Explore our services <ArrowRight size={17} /></Link>
@@ -66,10 +66,10 @@ export default function ServicesPage() {
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-4xl">Explore all eight services.</h2>
             <p className="mt-5 text-base leading-8 text-[#405673]">Every business has a different challenge. Choose a focused service or combine capabilities into one connected project. Each service below outlines what we can help you plan, create and improve.</p>
           </div>
-          <div className="grid w-full min-w-0 grid-cols-1 items-start gap-x-10 gap-y-12 md:grid-cols-2">
-            {services.map(({slug,icon:Icon,title,text,detail,includes,bestFor},i)=><article id={slug} key={slug} data-creto-service-card className="scroll-mt-28 border-t border-[#CFDCE9] py-6 sm:py-8">
-              <div className="flex items-center justify-between"><span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#CFDCE9] text-[#0759D6]"><Icon size={36} aria-hidden="true"/></span><span className="text-xs font-medium text-[#0759D6]">0{i+1} / SERVICE</span></div>
-              <h3 className="mt-6 text-3xl font-bold tracking-tight text-[#102744]">{title}</h3>
+          <div className="grid w-full min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {services.map(({slug,icon:Icon,title,text,detail,includes,bestFor},i)=><article id={slug} key={slug} data-creto-service-card className="creto-compact-card creto-premium-card scroll-mt-28 rounded-2xl border p-5">
+              <div className="flex items-center justify-between"><span className="creto-compact-icon"><Icon size={25} aria-hidden="true"/></span><span className="text-xs font-medium text-[#0759D6]">0{i+1} / SERVICE</span></div>
+              <h3 className="mt-4 text-lg font-bold text-[#102744]">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#405673]">{text}</p>
               <Link href={`/services/${slug}`} className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#0759D6] hover:underline">View service <ArrowUpRight size={15} aria-hidden="true"/><span className="sr-only">: {title}</span></Link>
               <details className="creto-service-details mt-1">
