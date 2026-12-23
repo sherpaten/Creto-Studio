@@ -155,6 +155,24 @@ export default function About() {
             </motion.div>
           ))}
         </div>
+        <motion.section variants={fadeUp} className="mt-20 sm:mt-28 border-t border-[#CFDCE9] pt-12 sm:pt-16" aria-labelledby="freelance-talent">
+          <p className="font-mono text-xs tracking-[0.25em] uppercase text-[#0759D6] mb-3">Independent collaborators</p>
+          <h3 id="freelance-talent" className="font-display text-2xl sm:text-3xl font-bold text-[#102744] mb-4">Our Freelance Talent</h3>
+          <p className="font-mono text-sm sm:text-base text-[#405673] max-w-2xl mb-8">We collaborate with independent professionals who bring specialised expertise and industry experience to our projects.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[{ id: "developer-01", name: "", role: "Full Stack Developer", experience: "3 years", company: "Pagoda Labs" }].map((member) => (
+              <motion.article key={member.id} whileHover={{ y: -4 }} className="rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-6 sm:p-8">
+                {member.name && <h4 className="font-display text-xl font-bold text-[#102744] mb-2">{member.name}</h4>}
+                <p className="font-display text-lg font-bold text-[#102744]">{member.role}</p>
+                <p className="font-mono text-sm text-[#0759D6] mt-2">Freelance collaborator</p>
+                <dl className="font-mono text-sm text-[#405673] mt-5 space-y-2">
+                  <div><dt className="inline font-semibold">Experience: </dt><dd className="inline">{member.experience}</dd></div>
+                  <div><dt className="inline font-semibold">Professional affiliation: </dt><dd className="inline">{member.company}</dd></div>
+                </dl>
+              </motion.article>
+            ))}
+          </div>
+        </motion.section>
       </motion.div>
     </section>
   );
