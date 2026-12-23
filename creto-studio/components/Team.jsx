@@ -41,8 +41,12 @@ export default function Team() {
           <h3 id="freelance-talent" className="font-display text-2xl sm:text-3xl font-bold text-[#102744] mb-4">Our Freelance Talent</h3>
           <p className="text-sm sm:text-base text-[#405673] max-w-2xl mb-8">We collaborate with independent professionals who bring specialised expertise and industry experience to our projects.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[{ id: "developer-01", name: "", role: "Full Stack Developer", experience: "3 years", company: "Pagoda Labs" }].map((member) => (
-              <motion.article key={member.id} whileHover={{ y: -4 }} className="rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-6 sm:p-8">
+            {[{ id: "developer-01", name: "", role: "Full Stack Developer", experience: "3 years", company: "Pagoda Labs", photo: "/freelancer.jpeg" }].map((member) => (
+              <motion.article key={member.id} whileHover={{ y: -4 }} className="group overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] shadow-sm">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#FCFAF6]">
+                  <Image src={member.photo} alt={member.name || member.role} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} className="object-cover object-[center_25%] grayscale transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
+                </div>
+                <div className="p-5 sm:p-6">
                 {member.name && <h4 className="font-display text-xl font-bold text-[#102744] mb-2">{member.name}</h4>}
                 <p className="font-display text-lg font-bold text-[#102744]">{member.role}</p>
                 <p className="text-sm text-[#0759D6] mt-2">Freelance collaborator</p>
@@ -50,6 +54,7 @@ export default function Team() {
                   <div><dt className="inline font-semibold">Experience: </dt><dd className="inline">{member.experience}</dd></div>
                   <div><dt className="inline font-semibold">Previously worked at: </dt><dd className="inline">{member.company}</dd></div>
                 </dl>
+                </div>
               </motion.article>
             ))}
           </div>
