@@ -106,15 +106,15 @@ const demoProjects = [
 ];
 
 
-function ProjectCard({ project, detailed = false }) {
-  return <article data-creto-project-card className="creto-work-card group min-w-0 border-t border-[#CFDCE9] pt-5">
-    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image src={project.image} alt={project.title + " project preview"} fill sizes="(max-width: 768px) 90vw, (max-width: 1279px) 45vw, 380px" quality={75} className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025]"/></div> : null}
-    <p className="mt-5 text-xs font-semibold text-[#0759D6]">{project.status || "Published website"} · {project.category}</p>
-    <h3 className="mt-2 text-xl font-semibold text-[#102744]">{project.title}</h3>
+function ProjectCard({ project, detailed = false, feature = false }) {
+  return <article data-creto-project-card className={`group min-w-0 border-t border-[#CFDCE9] pt-5 ${feature ? "grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center" : ""}`}>
+    {project.image ? <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image src={project.image} alt={project.title + " project preview"} fill sizes={feature ? "(max-width: 1023px) 90vw, 60vw" : "(max-width: 768px) 90vw, 45vw"} quality={75} className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025]"/></div> : null}
+    <div><p className="mt-5 text-xs font-semibold text-[#0759D6]">{project.status || "Published website"} · {project.category}</p>
+    <h3 className={feature ? "mt-3 text-3xl sm:text-5xl font-semibold text-[#102744]" : "mt-2 text-xl font-semibold text-[#102744]"}>{project.title}</h3>
     <p className="mt-3 text-sm leading-7 text-[#405673]">{project.summary}</p>
     {detailed && <ul className="mt-4 space-y-2 text-sm leading-6 text-[#405673]">{project.scope.map(item=><li key={item} className="border-l border-[#CFDCE9] pl-3">{item}</li>)}</ul>}
     {project.url ? <a href={project.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">{project.action} <ArrowUpRight size={16}/></a> : <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0759D6]">Discuss a similar project <ArrowUpRight size={16}/></Link>}
-  </article>;
+  </div></article>;
 }
 
 export default function Projects({ detailed = false }) {
@@ -127,7 +127,7 @@ export default function Projects({ detailed = false }) {
         <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Selected work</p><h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-5xl">{detailed ? "Websites and client work" : "Explore our work."}</h2><p className="mt-4 text-base leading-7 text-[#405673]">Published website examples and client solutions. Prototypes and independent demos are identified separately; a published link does not imply a commissioned engagement.</p></div>
         {!detailed && <Link href="/projects" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-[#CFDCE9] px-5 py-3 text-sm font-semibold text-[#102744]">View all projects <ArrowUpRight size={16}/></Link>}
       </div>
-      {!detailed ? <div className="grid gap-8 md:grid-cols-2">{websites.filter(project=>project.image).slice(0,3).map((project,index)=><div key={project.title} className={index===0 ? "md:col-span-2" : ""}><ProjectCard project={project}/></div>)}</div> : <>
+      {!detailed ? <div className="grid gap-12 md:grid-cols-2">{websites.filter(project=>project.image).slice(0,3).map((project,index)=><div key={project.title} className={index===0 ? "md:col-span-2" : ""}><ProjectCard project={project} feature={index===0}/></div>)}</div> : <>
         <div className="mb-12 border-l-2 border-[#0759D6] bg-[#FCFAF6] p-6 sm:p-9" data-creto-client-work>
           <p className="text-xs font-semibold uppercase tracking-wider text-[#0759D6]">Client work · Membership solution</p>
           <h3 className="mt-3 text-2xl font-semibold text-[#102744]">RipTides Grill &amp; Bar</h3>
