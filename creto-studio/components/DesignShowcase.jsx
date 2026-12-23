@@ -90,14 +90,14 @@ export default function DesignShowcase({ preview = false }) {
   const designs = preview ? featured.map(name => allDesigns.find(design => design.name === name)).filter(Boolean) : allDesigns;
   return <section id="design-showcase" data-creto-design-concepts className="scroll-mt-28 bg-transparent px-6 py-16 sm:py-24 lg:px-8">
     <div className="mx-auto max-w-7xl">
-      <div className="mb-9 max-w-3xl">
+      <div className="mb-12 max-w-4xl">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#0759D6]">Independent design concepts</p>
-        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-5xl">Design explorations.</h2>
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#102744] sm:text-6xl">Design explorations.</h2>
         <p className="mt-5 text-base leading-7 text-[#405673]">Explore design concepts across our services. These are independent visual studies, not commissioned client projects, official business websites, live products or endorsements. Dashboard figures and other example content are illustrative, not actual client results.</p>
       </div>
-      {preview ? <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{designs.map(design=><article key={design.name} data-creto-design-service={design.service} className="group flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
+      {preview ? <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">{designs.map((design,index)=><article key={design.name} data-creto-design-service={design.service} className={`group flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4 ${index===0 ? "md:col-span-2" : ""}`}>
           <a href={design.image} target="_blank" rel="noreferrer" aria-label={`View full-size ${design.name} concept image`} className="block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0759D6]">
-            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"/></div>
+            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes={index===0 ? "90vw" : "(max-width: 767px) 90vw, 45vw"} className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"/></div>
           </a>
           <span className="mt-4 w-fit rounded-md border border-[#BBD8ED] bg-[#E6F3FB] px-3 py-1.5 text-xs font-semibold text-[#0759D6]">{design.service}</span>
           <h3 className="mt-3 text-xl font-semibold text-[#102744]">{design.name}</h3>
@@ -106,7 +106,7 @@ export default function DesignShowcase({ preview = false }) {
           <p className="mt-3 text-xs text-[#526278]">{design.url ? "Independent website concept · Created using Manus" : "Independent visual mockup · Illustrative content"}</p>
           <a href={design.image} target="_blank" rel="noreferrer" aria-label={`Enlarge ${design.name} concept image`} className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold text-[#0759D6]">View design <Maximize2 size={16} aria-hidden="true"/></a>
           {design.url && <a href={design.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-xs text-[#405673] hover:underline">External concept (if available) <ArrowUpRight size={14} aria-hidden="true"/></a>}
-        </article>)}</div> : <FilterableGrid label="Filter design concepts by service" gridClass="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" items={designs.map(design=>({key:design.name,category:design.service,content:<article key={design.name} data-creto-design-service={design.service} className="group flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
+        </article>)}</div> : <FilterableGrid label="Filter design concepts by service" gridClass="grid gap-x-8 gap-y-12 md:grid-cols-2" items={designs.map((design,index)=>({key:design.name,category:design.service,content:<article key={design.name} data-creto-design-service={design.service} className="group flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
           <a href={design.image} target="_blank" rel="noreferrer" aria-label={`View full-size ${design.name} concept image`} className="block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0759D6]">
             <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]"/></div>
           </a>
