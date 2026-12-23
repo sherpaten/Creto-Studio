@@ -81,7 +81,7 @@ export default function Navbar() {
             {links.map((link) => {
               const active = pathname === link.href || (link.href === "/services" && pathname.startsWith("/services/"));
               return (
-                <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={`text-[15px] font-bold transition-colors ${active ? "text-[#0759D6]" : "text-[#26354A] hover:text-[#0759D6]"}`}>
+                <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={`relative py-3 text-[15px] font-bold transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-current after:origin-left motion-safe:after:transition-transform ${active ? "text-[#0759D6] after:scale-x-100" : "text-[#26354A] hover:text-[#0759D6] after:scale-x-0 hover:after:scale-x-100"}`}>
                   {link.label}
                 </Link>
               );
@@ -89,7 +89,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button onClick={toggleMusic} aria-label={musicMuted ? "Play background music" : "Pause background music"} className="text-[#26354A] transition hover:text-[#0759D6]">
+            <button onClick={toggleMusic} aria-label={musicMuted ? "Play background music" : "Pause background music"} aria-pressed={!musicMuted} className="flex min-h-11 min-w-11 items-center justify-center text-[#26354A] transition hover:text-[#0759D6]">
               {musicMuted ? <Music2 size={19} /> : <Music size={19} />}
             </button>
             <MagneticButton>
@@ -104,7 +104,7 @@ export default function Navbar() {
               aria-label="Open navigation"
               aria-expanded={open}
               aria-controls="creto-mobile-navigation"
-              className="rounded-lg p-2 text-[#17243A] xl:hidden"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-[#17243A] xl:hidden"
             >
               <Menu size={25} />
             </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          <nav aria-label="Mobile page links" className="flex min-h-0 flex-1 flex-col justify-center gap-4 py-10 sm:gap-5">
+          <nav aria-label="Mobile page links" className="flex flex-1 flex-col justify-start gap-2 py-6 sm:gap-4 sm:py-10">
             {links.map((link) => {
               const active = pathname === link.href || (link.href === "/services" && pathname.startsWith("/services/"));
               return (
