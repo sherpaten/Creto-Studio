@@ -80,10 +80,10 @@ export default function PackagesExperience() {
     <section className="creto-package-atmosphere relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-6 sm:pt-36 sm:pb-20">
       <div className="creto-package-background" aria-hidden="true"/>
       <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="max-w-5xl">
           <p className="creto-package-kicker text-xs font-bold uppercase tracking-[.24em]">Packages &amp; pricing</p>
-          <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-.045em] sm:text-6xl">Find the right <span className="text-[#0759D6]">package.</span></h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#405673]">Flexible packages for your business, from establishing a professional website to developing a consistent digital presence.</p>
+          <h1 className="mt-4 creto-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-6xl lg:text-7xl">Find the right <span className="text-[#0759D6]">package.</span></h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#405673]">Flexible packages for your business, from establishing a professional website to developing a consistent digital presence.</p>
         </div>
         <div id="choose-market" className="mx-auto mt-7 max-w-2xl scroll-mt-28 text-center">
           <p className="text-xs font-semibold text-[#405673]">Choose your business location to view pricing</p>
@@ -115,15 +115,15 @@ export default function PackagesExperience() {
       <section className="border-y border-[#CFDCE9] bg-transparent px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Find the right fit</p><h2 className="mt-4 text-3xl font-semibold text-[#102744] sm:text-4xl">Compare the packages at a glance.</h2><p className="mt-4 text-sm leading-7 text-[#405673]">A quick overview of how each option supports a different part of your digital presence.</p></div>
-          <div className="mt-9 overflow-x-auto rounded-2xl border border-[#CFDCE9]">
+          <div tabIndex={0} role="region" aria-label="Package comparison table" className="mt-9 overflow-x-auto rounded-2xl border border-[#CFDCE9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0759D6]">
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-              <thead className="bg-white/75"><tr><th className="p-4 font-semibold text-[#102744]">Package</th>{comparison.map(p=><th key={p.id} className="p-4 font-semibold text-[#102744]">{p.name}</th>)}</tr></thead>
+              <caption className="sr-only">Package comparison for {market.label}</caption><thead className="bg-white/75"><tr><th scope="col" className="p-4 font-semibold text-[#102744]">Package</th>{comparison.map(p=><th scope="col" key={p.id} className="p-4 font-semibold text-[#102744]">{p.name}</th>)}</tr></thead>
               <tbody className="divide-y divide-white/10 bg-[#FCFAF6]">
-                <tr><th className="p-4 font-medium text-[#405673]">Price</th>{comparison.map(p=><td key={p.id} className="p-4 font-semibold text-[#0759D6]">{market.currency} {p.price}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-[#405673]">Meta ad budget</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.breakdown ? market.currency+" "+p.breakdown[1].amount+" included" : "Not included"}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-[#405673]">Billing</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.unit}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-[#405673]">Main focus</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.category}</td>)}</tr>
-                <tr><th className="p-4 font-medium text-[#405673]">Best for</th>{comparison.map(p=><td key={p.id} className="max-w-[190px] p-4 text-xs leading-6 text-[#405673]">{p.best}</td>)}</tr>
+                <tr><th scope="row" className="p-4 font-medium text-[#405673]">Price</th>{comparison.map(p=><td key={p.id} className="p-4 font-semibold text-[#0759D6]">{market.currency} {p.price}</td>)}</tr>
+                <tr><th scope="row" className="p-4 font-medium text-[#405673]">Meta ad budget</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.breakdown ? market.currency+" "+p.breakdown[1].amount+" included" : "Not included"}</td>)}</tr>
+                <tr><th scope="row" className="p-4 font-medium text-[#405673]">Billing</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.unit}</td>)}</tr>
+                <tr><th scope="row" className="p-4 font-medium text-[#405673]">Main focus</th>{comparison.map(p=><td key={p.id} className="p-4 text-[#405673]">{p.category}</td>)}</tr>
+                <tr><th scope="row" className="p-4 font-medium text-[#405673]">Best for</th>{comparison.map(p=><td key={p.id} className="max-w-[190px] p-4 text-xs leading-6 text-[#405673]">{p.best}</td>)}</tr>
               </tbody>
             </table>
           </div>
