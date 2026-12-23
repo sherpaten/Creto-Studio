@@ -26,7 +26,7 @@ export default function Team() {
           {members.map((m) => (
             <motion.article key={m.name} variants={fadeUp} className="group overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#278FEA]/50">
               <div className="relative aspect-[4/5] overflow-hidden bg-[#FCFAF6]">
-                <Image src={m.photo} alt={m.name} width={640} height={800} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} loading="lazy" className="h-full w-full object-cover object-[center_15%] grayscale transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
+                <Image src={m.photo} alt={m.name} width={640} height={800} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} loading="lazy" className="h-full w-full object-cover object-[center_15%] grayscale transition duration-700 motion-safe:group-hover:scale-[1.04] group-hover:grayscale-0" />
               </div>
               <div className="p-5 sm:p-6">
                 <h3 className="text-base font-bold leading-snug text-[#102744] sm:text-lg">{m.name}</h3>
@@ -44,7 +44,7 @@ export default function Team() {
             {[{ id: "developer-01", name: "Naruto Rai", role: "Full Stack Developer", experience: "3 years", company: "Pagoda Labs", photo: "/freelancer.jpeg" }].map((member) => (
               <motion.article key={member.id} variants={fadeUp} className="group overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#278FEA]/50">
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#FCFAF6]">
-                  <Image src={member.photo} alt={member.name || member.role} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} className="object-cover object-[center_25%] grayscale transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
+                  <Image src={member.photo} alt={member.name || member.role} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw" quality={78} className="object-cover object-[center_25%] grayscale transition duration-700 motion-safe:group-hover:scale-[1.04] group-hover:grayscale-0" />
                 </div>
                 <div className="p-5 sm:p-6">
                 {member.name && <h4 className="font-display text-xl font-bold text-[#102744] mb-2">{member.name}</h4>}

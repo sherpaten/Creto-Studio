@@ -97,7 +97,7 @@ export default function DesignShowcase({ preview = false }) {
       </div>
       {preview ? <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{designs.map(design=><article key={design.name} data-creto-design-service={design.service} className="flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
           <a href={design.image} target="_blank" rel="noreferrer" aria-label={`View full-size ${design.name} concept image`} className="block rounded-md">
-            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain"/></div>
+            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]"/></div>
           </a>
           <span className="mt-4 w-fit rounded-md border border-[#BBD8ED] bg-[#E6F3FB] px-3 py-1.5 text-xs font-semibold text-[#0759D6]">{design.service}</span>
           <h3 className="mt-3 text-xl font-semibold text-[#102744]">{design.name}</h3>
@@ -108,7 +108,7 @@ export default function DesignShowcase({ preview = false }) {
           {design.url && <a href={design.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 w-fit items-center gap-2 text-xs text-[#405673] hover:underline">External concept (if available) <ArrowUpRight size={14} aria-hidden="true"/></a>}
         </article>)}</div> : <FilterableGrid label="Filter design concepts by service" gridClass="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" items={designs.map(design=>({key:design.name,category:design.service,content:<article key={design.name} data-creto-design-service={design.service} className="flex min-w-0 flex-col border-t border-[#CFDCE9] pt-4">
           <a href={design.image} target="_blank" rel="noreferrer" aria-label={`View full-size ${design.name} concept image`} className="block rounded-md">
-            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain"/></div>
+            <div className="creto-concept-mockup relative aspect-[16/10] overflow-hidden rounded-md bg-[#FCFAF6]"><Image quality={75} src={design.image} alt={design.name+" — "+design.service+" independent concept"} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 33vw" className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]"/></div>
           </a>
           <span className="mt-4 w-fit rounded-md border border-[#BBD8ED] bg-[#E6F3FB] px-3 py-1.5 text-xs font-semibold text-[#0759D6]">{design.service}</span>
           <h3 className="mt-3 text-xl font-semibold text-[#102744]">{design.name}</h3>

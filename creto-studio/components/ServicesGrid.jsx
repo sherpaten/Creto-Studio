@@ -16,7 +16,7 @@ export default function ServicesGrid() {
         <p className="mt-4 text-base leading-7 text-[#405673]">Strategy, design, engineering and digital growth — connected around your business needs.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        {services.map(({slug,icon:Icon,title,desc},index)=><article key={slug} data-creto-home-service className="creto-compact-card creto-premium-card flex flex-col rounded-2xl border p-5 sm:p-6">
+        {services.map(({slug,icon:Icon,title,desc},index)=><article key={slug} data-creto-home-service className="creto-compact-card creto-premium-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-1 flex flex-col rounded-2xl border p-5 sm:p-6">
           <div className="flex items-center justify-between"><span className="creto-compact-icon"><Icon size={25} aria-hidden="true"/></span><span className="text-xs font-medium text-[#0759D6]">0{index+1} / SERVICE</span></div>
           <h3 className="mt-4 text-xl font-bold text-[#102744]">{title}</h3>
           <p className="mt-2 flex-1 text-sm leading-6 text-[#405673]">{desc}</p>
