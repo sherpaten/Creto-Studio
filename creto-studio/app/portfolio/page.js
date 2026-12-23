@@ -54,7 +54,7 @@ export default function PortfolioPage() {
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[.24em] text-[#0759D6]">Creto Studio · Business portfolio</p>
-              <h1 className="mt-6 max-w-4xl creto-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Digital thinking.<br/><span className="text-[#0759D6]">Made practical.</span></h1>
+              <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">Digital thinking.<br/><span className="text-[#0759D6]">Made practical.</span></h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[#405673]">We bring strategy, design and technology together to help businesses and organisations build a stronger digital presence, create useful products and connect with their audiences.</p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/contact?source=portfolio" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0759D6] to-[#0878E8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/30">Discuss a project <ArrowUpRight size={17}/></Link>
@@ -64,7 +64,7 @@ export default function PortfolioPage() {
             </div>
             <div className="rounded-[2rem] border border-[#CFDCE9] bg-white/75 p-7 shadow-2xl backdrop-blur-sm sm:p-9">
               <div className="flex items-center justify-between border-b border-[#CFDCE9] pb-5"><span className="text-xs font-bold uppercase tracking-[.2em] text-[#405673]">Our capabilities</span><Sparkles className="text-[#0759D6]" size={21}/></div>
-              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 pt-6">
+              <div className="grid grid-cols-2 gap-3 pt-6">
                 {[[Layers3,"Digital products"],[Palette,"Creative design"],[BrainCircuit,"Smart technology"],[TrendingUp,"Digital growth"]].map(([Icon,label])=><div key={label} className="rounded-2xl border border-[#CFDCE9] bg-white/75 p-5"><Icon className="mb-8 text-[#0759D6]" size={22}/><p className="text-sm font-semibold text-[#102744]">{label}</p></div>)}
               </div>
               <p className="mt-6 text-sm leading-7 text-[#405673]">One collaborative studio for connected digital work — with the right scope shaped around each project.</p>
@@ -74,7 +74,7 @@ export default function PortfolioPage() {
 
         <nav aria-label="Portfolio sections" className="sticky top-[76px] z-30 border-b border-[#CFDCE9] bg-[#FCFAF6] backdrop-blur">
           <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-6 py-3 text-xs font-semibold text-[#405673] sm:gap-8">
-            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="inline-flex min-h-11 items-center whitespace-nowrap transition hover:text-[#0759D6] hover:underline underline-offset-4">{label}</a>)}
+            {[["Studio","#studio"],["Services","#services"],["Work","#selected-work"],["Approach","#approach"],["Enquire","#enquire"]].map(([label,href])=><a key={href} href={href} className="whitespace-nowrap transition hover:text-[#0759D6]">{label}</a>)}
           </div>
         </nav>
 
@@ -96,7 +96,7 @@ export default function PortfolioPage() {
               {services.map(({title,text:body,Icon,group},i)=>{
                 const slug=["web-development","ecommerce","mobile-app-development","ui-ux-design","ai-software","digital-marketing","social-media-management"][i];
                 const detail=serviceContent[slug];
-                return <article key={title} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-6 sm:p-7">
+                return <article key={title} data-creto-service-card className="creto-compact-card creto-premium-card rounded-2xl border p-5">
                   <div className="flex items-center justify-between gap-2"><span className="creto-compact-icon"><Icon size={22} aria-hidden="true"/></span><span className="text-[10px] font-bold uppercase tracking-wider text-[#0759D6]">{group}</span></div>
                   <h3 className="mt-4 text-lg font-bold text-[#102744]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#405673]">{body}</p>
                   <details className="creto-service-details mt-4"><summary className="creto-read-link"><span className="creto-read-more">Read more</span><span className="creto-read-less">Read less</span><span className="creto-detail-chevron" aria-hidden="true">⌄</span><span className="sr-only"> about {title}</span></summary><div className="border-t border-[#CFDCE9] pt-4"><p className="text-sm leading-6 text-[#405673]">{detail.desc}</p><ul className="mt-3 space-y-2">{detail.items.map(item=><li key={item} className="flex gap-2 text-sm leading-6 text-[#405673]"><span aria-hidden="true" className="text-[#0759D6]">•</span>{item}</li>)}</ul><Link href={`/services/${slug}`} className="creto-read-link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0759D6]">View full service page <ArrowUpRight size={16} aria-hidden="true"/></Link></div></details>
