@@ -19,7 +19,7 @@ export default function Hero() {
       <figure className="overflow-hidden rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] text-[#17243A]" data-creto-editorial-feature>
         <div className="flex items-center justify-between gap-4 border-b border-[#E5DED3] px-5 py-4 text-xs font-medium"><span>Featured website</span><span className="text-[#0759D6]">Community & wellness</span></div>
         <div className="relative aspect-[1901/882] bg-[#FCFAF6]">
-          <Image preload src="/CretoStudio.png" alt="Zero Point Meditation Center project preview" fill sizes="(max-width: 1023px) 90vw, 42vw" quality={78} className="object-contain" />
+          <Image preload src="/CretoStudio.png" alt="Zero Point Meditation Center project preview" fill sizes="(max-width: 1023px) 90vw, 42vw" quality={78} className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-[1.025]" />
         </div>
         <figcaption className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:p-6"><div><h2 className="text-xl font-semibold">Zero Point Meditation Center</h2><p className="mt-1 text-sm text-[#526278]">Programmes, teachings and community information.</p></div><a href="https://www.zeropointmeditationcenter.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0759D6]">Visit website <ArrowUpRight size={16}/></a></figcaption>
       </figure>
