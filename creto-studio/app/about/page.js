@@ -35,10 +35,10 @@ export default function AboutPage() {
       />
       <main id="main-content" tabIndex={-1}>
         <section className="relative overflow-hidden bg-transparent py-16 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[.95fr_1.05fr] lg:gap-16 lg:px-8">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:px-8">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-[#0759D6]">Who we are</p>
-              <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-[#102744] sm:text-4xl">Good technology starts with understanding people.</h2>
+              <h2 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-[#102744] sm:text-6xl">Good technology starts with understanding people.</h2>
               <p className="mt-6 text-base leading-8 text-[#405673]">Creto Studio is a digital creative and technology studio based in Nepal. We work across web development, e-commerce, mobile applications, user experience, custom software and digital growth. Our work is grounded in a simple idea: technology should make things clearer, easier and more useful.</p>
               <p className="mt-4 text-base leading-8 text-[#405673]">Every organisation has its own goals, customers and constraints. We take time to understand those details, then bring the right mix of creative thinking and technical execution to the project. The result is work shaped around a real purpose—not a one-size-fits-all template.</p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -56,7 +56,7 @@ export default function AboutPage() {
             </div>
             <div className="relative">
               <div className="absolute -inset-4 rounded-[2rem] border border-[#38AFFF]/20" />
-              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-[#CFDCE9] bg-[#FCFAF6]">
                 <Image
                   src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80"
                   alt="A collaborative team working together around a table"
@@ -86,11 +86,11 @@ export default function AboutPage() {
               <h2 className="text-3xl font-bold leading-tight text-[#102744] sm:text-4xl">A clear process, built around collaboration.</h2>
               <p className="mt-5 text-base leading-8 text-[#405673]">Good digital work comes from asking the right questions, communicating openly and making considered decisions. We keep you close to the process, explain the choices being made and make the next steps clear.</p>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            <div className="mt-12 divide-y divide-[#CFDCE9] border-y border-[#CFDCE9]">
               {commitments.map((item) => (
-                <article key={item.number} className="rounded-2xl border border-[#CFDCE9] bg-[#FCFAF6] p-6 sm:p-8">
-                  <p className="text-sm font-semibold text-[#0759D6]">{item.number}</p>
-                  <h3 className="mt-3 text-xl font-semibold text-[#102744]">{item.title}</h3>
+                <article key={item.number} className="grid gap-4 py-8 sm:grid-cols-[.2fr_1fr_1.2fr] sm:items-start">
+                  <p className="text-4xl font-semibold text-[#0759D6]">{item.number}</p>
+                  <h3 className="text-2xl font-semibold text-[#102744]">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-[#405673]">{item.text}</p>
                 </article>
               ))}
