@@ -167,7 +167,7 @@ export default function About() {
                 <p className="font-mono text-sm text-[#0759D6] mt-2">Freelance collaborator</p>
                 <dl className="font-mono text-sm text-[#405673] mt-5 space-y-2">
                   <div><dt className="inline font-semibold">Experience: </dt><dd className="inline">{member.experience}</dd></div>
-                  <div><dt className="inline font-semibold">Professional affiliation: </dt><dd className="inline">{member.company}</dd></div>
+                  <div><dt className="inline font-semibold">Previously worked at: </dt><dd className="inline">{member.company}</dd></div>
                 </dl>
               </motion.article>
             ))}
